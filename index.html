@@ -19,491 +19,162 @@
 <style>
   @font-face{font-family:"Quicksand";src:url("fonts/quicksand-regular.woff2?v=3") format("woff2");font-weight:300 500;font-style:normal;font-display:swap}
   @font-face{font-family:"Quicksand";src:url("fonts/quicksand-bold.woff2?v=3") format("woff2");font-weight:600 800;font-style:normal;font-display:swap}
-  :root {
-    /* Morning dew (light) */
-    --ground:      #F0FFE0;
-    --surface:     #FAFFF5;
-    --ink:         #0A0A0A;
-    --ink-2:       #262626;
-    --ink-3:       #404040;
-    --hairline:    #D3D3D3;
-    --hairline-2:  #E6EEEE;
-    --accent:      #AFEEEE;
-    --accent-ink:  #0A5555;
-    --chip-bg:     #DDF6E0;
-    --chip-ink:    #24563A;
-    --band: linear-gradient(90deg, #AFEEEE 0%, #ADEBB3 55%, #C4C4C4 100%);
-    --glow: radial-gradient(60% 60% at 50% 0%, rgba(175,238,238,.6) 0%, rgba(173,235,179,.3) 45%, rgba(240,255,224,0) 100%);
-
-    --sans: "Quicksand", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    --mono: ui-monospace, "Roboto Mono", SFMono-Regular, Menlo, Consolas, monospace;
-
-    --col: 1120px;
-    --gutter: clamp(20px, 5vw, 56px);
-  }
-
-  /* Tokyo sunset (dark) */
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground:     #0F1A1B;
-      --surface:    #162324;
-      --ink:        #E8F7F6;
-      --ink-2:      #C4D6D6;
-      --ink-3:      #9DB3B3;
-      --hairline:   #2B3C3D;
-      --hairline-2: #213031;
-      --accent:     #AFEEEE;
-      --accent-ink: #AFEEEE;
-      --chip-bg:    #1D3A32;
-      --chip-ink:   #ADEBB3;
-      --band: linear-gradient(90deg, #AFEEEE 0%, #ADEBB3 55%, #C4C4C4 100%);
-      --glow: radial-gradient(60% 60% at 50% 0%, rgba(175,238,238,.22) 0%, rgba(173,235,179,.1) 45%, rgba(15,26,27,0) 100%);
-    }
-  }
-
-  :root[data-theme="dark"] {
-    --ground:     #0F1A1B;
-    --surface:    #162324;
-    --ink:        #E8F7F6;
-    --ink-2:      #C4D6D6;
-    --ink-3:      #9DB3B3;
-    --hairline:   #2B3C3D;
-    --hairline-2: #213031;
-    --accent:     #AFEEEE;
-    --accent-ink: #AFEEEE;
-    --chip-bg:    #1D3A32;
-    --chip-ink:   #ADEBB3;
-    --band: linear-gradient(90deg, #AFEEEE 0%, #ADEBB3 55%, #C4C4C4 100%);
-    --glow: radial-gradient(60% 60% at 50% 0%, rgba(175,238,238,.22) 0%, rgba(173,235,179,.1) 45%, rgba(15,26,27,0) 100%);
-  }
-
+</style>
+<style>
   * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    border-top: 5px solid transparent;
-    border-image: var(--band) 1;
-    background: var(--ground);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 17px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  .wrap {
-    max-width: var(--col);
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-  }
-
-  a { color: var(--accent-ink); text-decoration: none; }
+  body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--ink); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 3px;
-  }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  h1, h2, h3, p { margin: 0; }
 
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin: 0;
-  }
+  .shell { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px);
+           max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
 
-  /* ---------- Hero ---------- */
+  /* ---------- Left rail ---------- */
+  .rail { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 48px 0 32px;
+          display: flex; flex-direction: column; gap: 26px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .rail h1 { margin: 10px 0 8px; font-size: 2.1rem; line-height: 1.05; letter-spacing: -.035em; }
+  .roles { font-size: .95rem; line-height: 1.45; }
+  .rail nav { display: flex; flex-direction: column; gap: 2px; }
+  .rail nav a { padding: 5px 12px; border-left: 2px solid var(--hairline-2); font-size: .92rem; }
+  .rail nav a[aria-current="true"] { border-left-color: var(--ink); font-weight: 700; }
+  .rail .links { display: flex; flex-direction: column; gap: 4px; font-size: .86rem; overflow-wrap: anywhere; }
+  .rail .links .eyebrow { margin-bottom: 4px; }
 
-  .hero {
-    background: var(--glow);
-    padding: clamp(68px, 10vh, 124px) var(--gutter) clamp(44px, 6vh, 68px);
-    text-align: center;
-  }
+  /* ---------- Main ---------- */
+  main { padding: 48px 0 0; min-width: 0; }
+  .intro .positioning { font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.4; letter-spacing: -.02em; max-width: 34ch; font-weight: 700; }
+  .steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; border: 1px solid var(--hairline); border-radius: 999px; padding: 5px 13px; font-size: .84rem; }
+  .steps li::before { content: counter(s) ". "; font-weight: 700; }
 
-  .hero h1 {
-    margin: 22px 0 0;
-    font-size: clamp(2.6rem, 7.2vw, 5rem);
-    font-weight: 700;
-    letter-spacing: -0.038em;
-    line-height: 1.02;
-    text-wrap: balance;
-  }
+  section { padding-top: 72px; scroll-margin-top: 8px; }
+  .sec-head { margin-bottom: 24px; }
+  .sec-head h2 { margin-top: 8px; font-size: clamp(1.5rem, 2.8vw, 2rem); line-height: 1.15; letter-spacing: -.03em; }
+  .lede { margin-top: 10px; max-width: 60ch; }
 
-  .roles {
-    margin: 20px auto 0;
-    font-size: clamp(1.0625rem, 2.3vw, 1.375rem);
-    font-weight: 400;
-    letter-spacing: -0.014em;
-    color: var(--ink-2);
-    max-width: 30ch;
-    text-wrap: balance;
-  }
-  .roles .sep { color: var(--hairline); font-weight: 400; padding: 0 3px; }
+  /* ---------- What I do: stacked, read top to bottom ---------- */
+  .flow { list-style: none; margin: 0; padding: 0; border: 1px solid var(--ink); border-radius: 14px; overflow: hidden; }
+  .flow li { display: grid; grid-template-columns: 44px 210px minmax(0, 1fr); gap: 16px; padding: 20px 22px; align-items: start; }
+  .flow li + li { border-top: 1px solid var(--hairline); }
+  .flow .n { width: 30px; height: 30px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+  .flow h3 { font-size: 1.05rem; line-height: 1.35; padding-top: 3px; }
+  .flow p { padding-top: 3px; }
+  .flow .tools { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11.5px; }
 
-  .positioning {
-    margin: 30px auto 0;
-    max-width: 64ch;
-    font-size: 1.0625rem;
-    color: var(--ink-2);
-    text-wrap: pretty;
-  }
+  /* ---------- Project cards ---------- */
+  .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .row { border: 1px solid var(--hairline); border-radius: 14px; padding: 22px; }
+  .row.feature { grid-column: 1 / -1; border-color: var(--ink); }
+  .yr, .ref { font-family: var(--mono); font-size: 11.5px; }
+  .row h3 { margin: 6px 0 2px; font-size: 1.15rem; line-height: 1.28; letter-spacing: -.02em; }
+  .row .ref { display: block; }
+  .row p.summary { margin-top: 14px; font-size: .95rem; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 700; font-size: .88rem; }
+  details p { margin-top: 10px; font-size: .93rem; }
+  code { font-family: var(--mono); font-size: .86em; background: var(--chip-bg); padding: 1px 5px; border-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .chips li { font-family: var(--mono); font-size: 11px; background: var(--chip-bg); padding: 3px 8px; border-radius: 5px; }
 
-  .method {
-    margin: 26px auto 0;
-    max-width: 66ch;
-    font-family: var(--sans);
-    font-size: 12.5px;
-    line-height: 1.9;
-    color: var(--ink-3);
-    letter-spacing: 0.01em;
-  }
-  .method b { color: var(--ink-2); font-weight: 400; }
-  .method .arrow { color: var(--accent); padding: 0 2px; }
+  /* ---------- Tooling and docs ---------- */
+  .stack { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+  .stack-row { border-top: 1px solid var(--hairline); padding: 16px 0; }
+  .stack-row dt { font-weight: 700; font-size: .95rem; }
+  .stack-row dd { margin: 4px 0 0; font-family: var(--mono); font-size: 12px; line-height: 1.9; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .w-item { border-top: 1px solid var(--hairline); padding-top: 16px; }
+  .w-item .fig { display: block; font-size: 1.35rem; font-weight: 700; }
+  .w-item h3 { margin-top: 8px; font-size: .95rem; }
+  .w-item p { margin-top: 6px; font-size: .92rem; }
+  footer { margin-top: 80px; border-top: 1px solid var(--hairline); padding: 28px 0 56px; font-size: .86rem; }
 
-  /* ---------- Metric band ---------- */
-
-  .metrics {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    margin: clamp(44px, 6vh, 72px) 0 0;
-    background: var(--hairline);
-    border: 1px solid var(--hairline);
-    border-radius: 14px;
-    overflow: hidden;
-  }
-  .metric {
-    background: var(--surface);
-    padding: 26px 20px 24px;
-    text-align: center;
-  }
-  .metrics.six { grid-template-columns: repeat(6, 1fr); }
-  .metrics.six .metric { padding: 22px 12px 20px; }
-  .metrics.six .fig { font-size: clamp(1.375rem, 2.6vw, 1.75rem); }
-  .metrics.six .cap { font-size: 11.5px; margin-top: 9px; }
-  .metric .fig {
-    display: block;
-    font-size: clamp(1.75rem, 4vw, 2.4rem);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-  }
-  .metric .fig sup {
-    font-size: 0.55em;
-    font-weight: 400;
-    top: -0.55em;
-  }
-  .metric .cap {
-    display: block;
-    margin-top: 11px;
-    font-size: 12.5px;
-    line-height: 1.4;
-    color: var(--ink-3);
-    text-wrap: balance;
-  }
-
-  /* ---------- Sections ---------- */
-
-  section.wrap { padding-top: clamp(60px, 8.5vh, 104px); }
-
-  .sec-head { margin-bottom: 34px; }
-  .sec-head h2 {
-    margin: 14px 0 0;
-    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.12;
-    text-wrap: balance;
-  }
-  .sec-head p.lede {
-    margin: 12px 0 0;
-    max-width: 62ch;
-    color: var(--ink-3);
-    font-size: 1rem;
-  }
-
-  /* ---------- Capability columns ---------- */
-
-  .caps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(24px, 3.5vw, 44px);
-  }
-  .cap-col { border-top: 2px solid var(--accent); padding-top: 18px; }
-  .cap-col h3 {
-    margin: 0;
-    font-size: 1.0625rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
-  .cap-col p {
-    margin: 10px 0 0;
-    font-size: 0.9375rem;
-    color: var(--ink-3);
-  }
-
-  /* ---------- Project rows ---------- */
-
-  .rows { border-top: 1px solid var(--hairline); }
-
-  .row {
-    display: grid;
-    grid-template-columns: 266px 1fr;
-    gap: clamp(20px, 4vw, 56px);
-    padding: 34px 0;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .row-meta { padding-top: 3px; }
-  .row-meta .yr {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-3);
-    letter-spacing: 0.02em;
-  }
-  .row-meta h3 {
-    margin: 9px 0 0;
-    font-size: 1.1875rem;
-    font-weight: 700;
-    letter-spacing: -0.022em;
-    line-height: 1.24;
-    text-wrap: balance;
-  }
-  .row-meta .ref {
-    display: block;
-    margin-top: 9px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    color: var(--ink-3);
-  }
-
-  .row-body p {
-    margin: 0;
-    color: var(--ink-2);
-    font-size: 1rem;
-    max-width: 64ch;
-  }
-  .row-body p.result {
-    margin-top: 13px;
-    font-size: 0.9375rem;
-    color: var(--ink);
-    max-width: 64ch;
-  }
-  .row-body p.result strong {
-    font-weight: 700;
-    color: var(--accent-ink);
-  }
-  .row-body code {
-    font-family: var(--mono);
-    font-size: 0.86em;
-    background: var(--chip-bg);
-    color: var(--chip-ink);
-    padding: 1px 5px;
-    border-radius: 4px;
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 18px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .chips li {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.01em;
-    background: var(--chip-bg);
-    color: var(--chip-ink);
-    padding: 4px 9px;
-    border-radius: 5px;
-    white-space: nowrap;
-  }
-
-  /* ---------- Stack ---------- */
-
-  .stack { border-top: 1px solid var(--hairline); margin: 0; }
-  .stack-row {
-    display: grid;
-    grid-template-columns: 266px 1fr;
-    gap: clamp(20px, 4vw, 56px);
-    padding: 22px 0;
-    border-bottom: 1px solid var(--hairline-2);
-    align-items: baseline;
-  }
-  .stack-row dt {
-    font-size: 0.9375rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  .stack-row dd {
-    margin: 0;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 2;
-    color: var(--ink-2);
-  }
-  .stack-row dd span.d { color: var(--hairline); padding: 0 4px; }
-
-  /* ---------- Enablement / footer ---------- */
-
-  .three {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(24px, 3.5vw, 44px);
-  }
-  .w-item { border-top: 1px solid var(--hairline); padding-top: 18px; }
-  .w-item .fig {
-    display: block;
-    font-size: 1.6875rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.1;
-  }
-  .w-item h3 {
-    margin: 10px 0 0;
-    font-size: 0.9375rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  .w-item p {
-    margin: 8px 0 0;
-    font-size: 0.9375rem;
-    color: var(--ink-3);
-  }
-
-  footer {
-    margin-top: clamp(68px, 9vh, 108px);
-    border-top: 1px solid var(--hairline);
-    padding: 40px 0 68px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px 40px;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-  footer .name {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  footer .meta {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    color: var(--ink-3);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-  }
-
-  @media (max-width: 940px) {
-    .metrics { grid-template-columns: repeat(2, 1fr); }
-    .metrics.six { grid-template-columns: repeat(3, 1fr); }
-    .caps, .three { grid-template-columns: 1fr; gap: 26px; }
-  }
-
-  @media (max-width: 720px) {
-    body { font-size: 16px; }
-    .row, .stack-row { grid-template-columns: 1fr; gap: 14px; }
-    .stack-row { padding: 18px 0; }
-    .method { text-align: left; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
+  @media (max-width: 1100px) { .rows, .stack, .three { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) {
+    .shell { display: block; }
+    .rail { position: static; height: auto; padding: 32px 0 0; }
+    .rail nav, .rail .links .eyebrow { display: none; }
+    .rail .links { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; text-decoration: underline; }
+    .rail { gap: 12px; }
+    main { padding-top: 32px; }
+    section { padding-top: 56px; }
+    .flow li { grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; padding: 18px 16px; }
+    .flow li p { grid-column: 2; }
   }
 </style>
 <link rel="stylesheet" href="theme.css?v=4">
 <link rel="preload" href="fonts/quicksand-regular.woff2?v=3" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site-nav.css?v=3">
+<style>body{padding-top:0}</style>
 </head>
 <body>
+<div class="shell">
 
-<main>
-
-  <header class="hero wrap">
-    <p class="eyebrow">Austin, Texas &nbsp;·&nbsp; Healthcare IT</p>
-    <h1>Khadijah Ellis</h1>
-    <p class="roles">AI Architect <span class="sep">/</span> IT Systems Engineer &amp; Administrator</p>
-    <p class="positioning">
-      I build the automation and identity infrastructure that runs an IT organization. I focus on
-      the seams between systems, where most IT operations break.
-    </p>
-    <p class="method">
-      <b>Find the manual process</b><span class="arrow">→</span><b>design a repeatable workflow</b><span class="arrow">→</span><b>automate what can be automated</b><span class="arrow">→</span><b>document it so others can run it</b><span class="arrow">→</span><b>add governance</b>
-    </p>
-
-    <div class="metrics">
-      <div class="metric">
-        <span class="fig">12</span>
-        <span class="cap">Epic-level programs delivered</span>
-      </div>
-      <div class="metric">
-        <span class="fig">100<sup>+</sup></span>
-        <span class="cap">Technical docs, runbooks &amp; specs authored</span>
-      </div>
-      <div class="metric">
-        <span class="fig">3</span>
-        <span class="cap">MDM platforms unified into one asset system</span>
-      </div>
-      <div class="metric">
-        <span class="fig">5</span>
-        <span class="cap">Automation platforms integrated or migrated</span>
-      </div>
+  <header class="rail">
+    <div>
+      <p class="eyebrow">Austin, Texas · Healthcare IT</p>
+      <h1>Khadijah Ellis</h1>
+      <p class="roles">AI Architect / IT Systems Engineer &amp; Administrator</p>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#practice">What I do</a>
+      <a href="#ai-automation">AI &amp; automation</a>
+      <a href="#systems">Systems engineering</a>
+      <a href="#jira">Jira administration</a>
+      <a href="#tooling">Tooling</a>
+      <a href="#docs">Documentation</a>
+    </nav>
+    <div class="links">
+      <p class="eyebrow">More projects</p>
+      <a href="encoder-gpt/">Encoder GPT on AWS</a>
+      <a href="interior-design-system/">Interior Design System</a>
+      <a href="https://github.com/klosetk/it-automation-portfolio">Architecture write-ups</a>
+    </div>
+    <div class="links">
+      <p class="eyebrow">Contact</p>
+      <a href="mailto:khadijah.ellis@protonmail.com">khadijah.ellis@protonmail.com</a>
+      <a href="https://www.linkedin.com/in/khadijah-ellis-3a1a03b1/">LinkedIn</a>
+      <a href="https://github.com/klosetk">github.com/klosetk</a>
     </div>
   </header>
 
-  <nav class="sn-static wrap" aria-label="Navigation menu">
-    <div class="sn-card">
-      <div class="sn-head">
-        <p class="sn-title">Navigation menu</p>
-        <details class="sn-more"><summary>More projects</summary><div class="sn-drop"><a href="./" aria-current="page"><strong>Portfolio home</strong><span class="d">IT automation, identity, and Jira administration</span></a><a href="encoder-gpt/"><strong>Encoder GPT on AWS</strong><span class="d">AI platform: Bedrock, Lambda, Terraform</span></a><a href="interior-design-system/"><strong>Interior Design System</strong><span class="d">AI prompt architecture, tested on a loft</span></a><a href="https://github.com/klosetk/it-automation-portfolio" target="_blank" rel="noopener noreferrer"><strong>Architecture write-ups</strong><span class="d">IT automation write-ups on GitHub</span></a></div></details>
-      </div>
-      <div class="sn-links"><a href="#practice">Practice</a><a href="#ai-automation">AI &amp; automation</a><a href="#systems">Systems engineering</a><a href="#jira">Jira administration</a><a href="#tooling">Tooling</a><a href="#docs">Documentation</a></div>
-    </div>
-  </nav>
-
-  <section class="wrap" id="practice">
-    <div class="sec-head">
-      <p class="eyebrow">Practice</p>
-      <h2>Three layers of the same problem</h2>
+  <main>
+    <div class="intro">
+      <p class="positioning">I build the automation and identity infrastructure that runs an IT organization. I focus on the seams between systems, where most IT operations break.</p>
+      <ol class="steps">
+        <li>Find the manual process</li><li>Design a repeatable workflow</li><li>Automate what can be automated</li><li>Document it so others can run it</li><li>Add governance</li>
+      </ol>
     </div>
 
-    <div class="caps">
-      <div class="cap-col">
-        <h3>AI systems &amp; agents</h3>
-        <p>
-          Agent architecture and prompt design for production ticket triage: intent taxonomies,
-          routing logic, calibration examples, and an evaluation loop for sparse or ambiguous
-          tickets.
-        </p>
+    <section id="practice">
+      <div class="sec-head">
+        <p class="eyebrow">What I do</p>
+        <h2>Three kinds of work that build on each other</h2>
       </div>
-      <div class="cap-col">
-        <h3>Automation engineering</h3>
-        <p>
-          Workflow orchestration in n8n and Jira Automation across HRIS, ITSM, MDM, directory, and
-          logistics APIs, with error handling and idempotent writes to systems of record.
-        </p>
-      </div>
-      <div class="cap-col">
-        <h3>Identity, endpoint &amp; infrastructure</h3>
-        <p>
-          Intune and Entra ID tenant administration, Autopilot provisioning, macOS and iOS MDM, RBAC
-          and SSO architecture, unified communications, and the audit work that keeps it defensible.
-        </p>
-      </div>
-    </div>
-  </section>
+      <ol class="flow">
+        <li>
+          <span class="n">1</span>
+          <h3>Set up people and devices</h3>
+          <p>Who someone is, what they can access, and a laptop or phone that is ready and secure.
+            <span class="tools">Intune · Entra ID · Autopilot · macOS &amp; iOS MDM · SSO · RBAC</span></p>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <h3>Connect the systems</h3>
+          <p>Workflows that pass information between HR, help desk, device, and shipping tools, so nobody retypes it.
+            <span class="tools">n8n · Jira Automation · REST APIs</span></p>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <h3>Add AI where judgment is needed</h3>
+          <p>Agents that read incoming tickets, sort and route them, and write the first triage notes.
+            <span class="tools">Atlassian Rovo · prompt design · evaluation</span></p>
+        </li>
+      </ol>
+    </section>
 
-  <section class="wrap" id="ai-automation">
+    <section id="ai-automation">
     <div class="sec-head">
       <p class="eyebrow">Selected work &nbsp;·&nbsp; AI &amp; automation architecture</p>
       <h2>Systems that decide, route, and provision on their own</h2>
@@ -511,194 +182,168 @@
 
     <div class="rows">
 
-      <article class="row">
-        <div class="row-meta">
-          <span class="yr">2026</span>
+      <article class="row feature">
+        <span class="yr">2026</span>
           <h3><a href="encoder-gpt/">Encoder GPT on AWS</a></h3>
           <span class="ref">Personal project · builder</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Rebuilt my OpenAI ICD-10 coding assistant as a production-style AI service: Bedrock RAG
+        <p class="summary">Rebuilt my OpenAI ICD-10 coding assistant as a production-style AI service: Bedrock RAG
             behind automatic PHI redaction, a containerized Lambda, and every resource defined in
-            Terraform. Deploys must pass an accuracy eval and a monitored canary, or they roll back.
-          </p>
+            Terraform.</p>
+        <details><summary>Details</summary>
+          <p>Deploys must pass an accuracy eval and a monitored canary, or they roll back.</p>
           <p class="result">
             Added a <strong>persistent on-call AI agent</strong> (OpenClaw on EC2) whose IAM role is
             read-only plus one write: rolling back a bad deploy. <a href="encoder-gpt/">Read the case study &rarr;</a>
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>Amazon Bedrock</li><li>AWS Lambda</li><li>Terraform</li><li>RAG</li><li>GitHub Actions</li><li>OpenClaw</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2024–2026</span>
+        <span class="yr">2024–2026</span>
           <h3>AI-Driven Triage &amp; Resolution Intelligence</h3>
           <span class="ref">Program owner</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Designed and shipped the help desk's automated triage layer: an Atlassian Rovo agent
-            that raises tickets and writes triage notes as first-line support. Built the intent
+        <p class="summary">Designed and shipped the help desk's automated triage layer: an Atlassian Rovo agent
+            that raises tickets and writes triage notes as first-line support.</p>
+        <details><summary>Details</summary>
+          <p>Built the intent
             taxonomy, then rewrote the agent's system prompt after diagnosing a conflict between
-            "use judgment" and "don't invent facts" that was producing inconsistent output.
-          </p>
+            "use judgment" and "don't invent facts" that was producing inconsistent output.</p>
           <p class="result">
             Extended into <strong>morning and evening SLA reporting</strong>: automated digests of
             at-risk, resolved, and aging tickets. Caught a JQL scoping defect that had been silently
             excluding resolved work from the metrics.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>Atlassian Rovo</li><li>Jira Automation</li><li>JSM</li><li>JQL</li><li>n8n</li><li>Prompt architecture</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2026</span>
+        <span class="yr">2026</span>
           <h3>Zapier → n8n Platform Migration</h3>
           <span class="ref">5 epics · lead engineer</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Moved the employee lifecycle automation stack off Zapier onto self-hosted n8n, sequenced
+        <p class="summary">Moved the employee lifecycle automation stack off Zapier onto self-hosted n8n, sequenced
             by blast radius: credentials and infrastructure first, then low-risk communication
             templates, then the high-risk builds (deprovision trigger, equipment-return generator,
-            onboarding invitations), then webhook cutover and decommission.
-          </p>
+            onboarding invitations), then webhook cutover and decommission.</p>
+        <details><summary>Details</summary>
           <p class="result">
             Retired a <strong>third-party dependency</strong> from the critical path of every hire
             and departure. Each replaced workflow was documented before its predecessor was
             disabled.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>n8n</li><li>Zapier</li><li>Jira webhooks</li><li>JavaScript</li><li>REST APIs</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2026</span>
+        <span class="yr">2026</span>
           <h3>Offboarding Automation Rebuild</h3>
           <span class="ref">Architecture &amp; implementation</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Replaced a BetterCloud-based deprovisioning process with a three-workflow n8n
+        <p class="summary">Replaced a BetterCloud-based deprovisioning process with a three-workflow n8n
             architecture: a main flow with a Slack approval gate and Jira-tracked data retention, a
-            response handler for approvals and denials, and an error handler. Delivered with an
-            implementation plan, credential matrix, risk register, and architecture diagram.
-          </p>
+            response handler for approvals and denials, and an error handler.</p>
+        <details><summary>Details</summary>
+          <p>Delivered with an
+            implementation plan, credential matrix, risk register, and architecture diagram.</p>
           <p class="result">
             Turned an <strong>irreversible automated action</strong> into a reviewable one, with
             account state recoverable for 30 days after the trigger fires.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>n8n</li><li>Slack API</li><li>Google Workspace Admin</li><li>Jira API</li><li>Mermaid</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2026</span>
+        <span class="yr">2026</span>
           <h3>MDM → Jira Assets Integration</h3>
           <span class="ref">10 stories · program owner</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Built IT asset lifecycle management from scratch. Designed the JSM Assets object schema and attribute model, then used n8n as the integration hub pulling devices from
+        <p class="summary">Built IT asset lifecycle management from scratch.</p>
+        <details><summary>Details</summary>
+          <p>Designed the JSM Assets object schema and attribute model, then used n8n as the integration hub pulling devices from
             Kandji/Iru (macOS), Intune and Entra ID (Windows), and MaaS360 (mobile), with eleven
             lifecycle states and automatic asset linking on onboarding and offboarding tickets.
-            Presented the finished system in a working demo to IT leadership.
-          </p>
+            Presented the finished system in a working demo to IT leadership.</p>
           <p class="result">
             Replaced spreadsheet tracking with a <strong>single queryable system of record</strong>
             for laptops, desktops, phones, tablets, hotspots, and peripherals.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>JSM Assets</li><li>AQL</li><li>n8n</li><li>Kandji / Iru</li><li>Microsoft Graph</li><li>MaaS360 API</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2026</span>
+        <span class="yr">2026</span>
           <h3>Google Workspace Directory Lookup Service</h3>
           <span class="ref">Design &amp; build</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Built a serverless API on Cloud Run that exposes user profile data from the Google Admin
-            SDK through a read-only service account scoped to Drive, users, and groups.
-          </p>
+        <p class="summary">Built a serverless API on Cloud Run that exposes user profile data from the Google Admin
+            SDK through a read-only service account scoped to Drive, users, and groups.</p>
+        <details><summary>Details</summary>
           <p class="result">
             Centralized directory access behind <strong>one auditable, least-privilege
             endpoint</strong>, so downstream automations could resolve identity without each holding
             admin credentials.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>Google Cloud Run</li><li>Admin SDK</li><li>Service accounts</li><li>Python</li><li>OAuth scopes</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2025–2026</span>
+        <span class="yr">2025–2026</span>
           <h3>Equipment Return Automation</h3>
           <span class="ref">FedEx RMA &amp; QR pack-and-ship</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Automated equipment recovery. An offboarding ticket transition created an RMA through
+        <p class="summary">Automated equipment recovery.</p>
+        <details><summary>Details</summary>
+          <p>An offboarding ticket transition created an RMA through
             the FedEx API, generated a pack-and-ship QR label, and sent the departing employee a
             branded return email with their asset list, deadline, tracking number, and nearest
             drop-off location. After two earlier template versions, added a manual-trigger path for
-            edge cases and extended it to a second facility.
-          </p>
+            edge cases and extended it to a second facility.</p>
           <p class="result">
             Removed the coordinator from the loop on <strong>every routine device return</strong>.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>FedEx API</li><li>n8n</li><li>HTML email</li><li>Jira Assets</li><li>Webhooks</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2024–2025</span>
+        <span class="yr">2024–2025</span>
           <h3>Cross-Platform Data &amp; Task Automation</h3>
           <span class="ref">Python in production workflows</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Wrote Python inside automation workflows to parse structured text into per-employee task
+        <p class="summary">Wrote Python inside automation workflows to parse structured text into per-employee task
             records (isolating the correct paragraph, excluding headers and unrelated blocks), then
-            looped the output into individual Trello cards instead of one combined card. Built a
+            looped the output into individual Trello cards instead of one combined card.</p>
+        <details><summary>Details</summary>
+          <p>Built a
             Gmail-to-Drive invoice pipeline that identified attachments, retrieved the matching
-            file, and reconciled it against a financial transaction.
-          </p>
+            file, and reconciled it against a financial transaction.</p>
           <p class="result">
             Established the pattern used since: <strong>parse, filter, match, transform</strong>.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>Python</li><li>Zapier</li><li>Trello API</li><li>Gmail API</li><li>Google Drive API</li><li>Docs → PDF</li>
           </ul>
-        </div>
       </article>
 
     </div>
   </section>
 
-  <section class="wrap" id="systems">
+    <section id="systems">
     <div class="sec-head">
       <p class="eyebrow">Selected work &nbsp;·&nbsp; Systems engineering &amp; administration</p>
       <h2>Fleet, identity, and the audits that hold them together</h2>
@@ -707,297 +352,239 @@
     <div class="rows">
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2026</span>
+        <span class="yr">2026</span>
           <h3>Intune &amp; Entra ID Tenant Audit</h3>
           <span class="ref">4-phase program · 13 stories</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Exported a PowerShell inventory, then parsed Intune Management Extension logs across
+        <p class="summary">Exported a PowerShell inventory, then parsed Intune Management Extension logs across
             affected devices to find policy loops, cross-referencing high-frequency policy IDs to
-            isolate root causes. Fixed broken app detection rules, scripts missing exit codes,
-            looping proactive remediations, and duplicate user-plus-device group assignments.
-          </p>
+            isolate root causes.</p>
+        <details><summary>Details</summary>
+          <p>Fixed broken app detection rules, scripts missing exit codes,
+            looping proactive remediations, and duplicate user-plus-device group assignments.</p>
           <p class="result">
             Produced <strong>per-device findings reports and a tenant-level audit</strong>, removed
             stale and unassigned policies, and documented the remaining configuration.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>Microsoft Intune</li><li>Entra ID</li><li>PowerShell</li><li>Microsoft Graph</li><li>IME log analysis</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2025–2026</span>
+        <span class="yr">2025–2026</span>
           <h3>Endpoint Provisioning &amp; Standardization</h3>
           <span class="ref">Engineering lead</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Solved OEM bloatware on new hardware by validating an Autopilot plus Intune Fresh Start
-            cloud-download provisioning path. Packaged a Win32 app that enforces a standardized
+        <p class="summary">Solved OEM bloatware on new hardware by validating an Autopilot plus Intune Fresh Start
+            cloud-download provisioning path.</p>
+        <details><summary>Details</summary>
+          <p>Packaged a Win32 app that enforces a standardized
             wallpaper and lock screen and repairs shortcut icons, with install and detection
             scripts, icon assets, and a sixteen-step pilot-to-release runbook. Authored the macOS
-            and Windows build guides behind every new-hire device.
-          </p>
+            and Windows build guides behind every new-hire device.</p>
           <p class="result">
             Root-caused two field defects: a timezone script's own service-restart <strong>race
             condition</strong>, and a black screen at login traced to winlogon triggering hibernate
             on session disconnect.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>Windows Autopilot</li><li>Win32 packaging</li><li>PowerShell</li><li>Intune</li><li>Kandji</li><li>Event log forensics</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2025–2026</span>
+        <span class="yr">2025–2026</span>
           <h3>MDM Consolidation</h3>
           <span class="ref">MaaS360 → Intune + Iru</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Sunset a legacy mobile MDM across the iPhone and iPad fleet: removed management
+        <p class="summary">Sunset a legacy mobile MDM across the iPhone and iPad fleet: removed management
             controls, cleared devices stuck in pending-control-removal through check-in and Apple
             Business Manager server reassignment, re-enrolled them in the new platform, and
-            deprecated the three legacy sync workflows feeding the asset system.
-          </p>
+            deprecated the three legacy sync workflows feeding the asset system.</p>
+        <details><summary>Details</summary>
           <p class="result">
             Collapsed <strong>three MDM platforms into two</strong> and mapped mobile device data
             (IMEI, carrier, number) from dual-SIM API responses into the asset schema.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>MaaS360</li><li>Iru / Kandji</li><li>Apple Business Manager</li><li>Intune</li><li>iOS / Android</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2024–2026</span>
+        <span class="yr">2024–2026</span>
           <h3>Access Governance &amp; RBAC Architecture</h3>
           <span class="ref">Longest-running program</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Role and permission design for clinical and operational staff: a permission glossary and
+        <p class="summary">Role and permission design for clinical and operational staff: a permission glossary and
             role matrix for the EHR, local role group scaffolding, provisioning specifications by
-            job function, and user activity audits. Extended into an inventory of every application
+            job function, and user activity audits.</p>
+        <details><summary>Details</summary>
+          <p>Extended into an inventory of every application
             outside SSO and a read-only role design derived from a 1,647-permission contact-center
-            export.
-          </p>
+            export.</p>
           <p class="result">
             Turned <strong>ad-hoc access grants into a documented model</strong> that provisioning
             automation could execute against.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>RBAC design</li><li>SSO / SAML</li><li>Google Workspace</li><li>Genesys Cloud</li><li>Access reviews</li><li>athenaOne</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2024–2026</span>
+        <span class="yr">2024–2026</span>
           <h3>Unified Communications</h3>
           <span class="ref">RingCentral &amp; Genesys Cloud</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Owned telephony configuration: IVR call trees, queue wait and overflow routing, number
+        <p class="summary">Owned telephony configuration: IVR call trees, queue wait and overflow routing, number
             inventory, pod-based inbound call management for clinical teams, and call-quality
-            diagnostics built on jitter, packet loss, packet ordering, and MOS. Traced a missed-call
-            defect on the main member queue to unregistered IP devices.
-          </p>
+            diagnostics built on jitter, packet loss, packet ordering, and MOS.</p>
+        <details><summary>Details</summary>
+          <p>Traced a missed-call
+            defect on the main member queue to unregistered IP devices.</p>
           <p class="result">
             Ran a <strong>license rationalization</strong> from seven weeks of combined call-volume
             data and authored the operational guidance clinical teams provision against.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>RingCentral</li><li>Genesys Cloud</li><li>IVR design</li><li>VoIP QoS / MOS</li><li>Usage analytics</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">2025–2026</span>
+        <span class="yr">2025–2026</span>
           <h3>Office Buildout &amp; De-staging</h3>
           <span class="ref">New office · program owner</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Planned and ran a new office's technology deployment: equipment staged ahead, then device swaps, enrollment, and on-site support across the week. Ran its closure two
+        <p class="summary">Planned and ran a new office's technology deployment: equipment staged ahead, then device swaps, enrollment, and on-site support across the week.</p>
+        <details><summary>Details</summary>
+          <p>Ran its closure two
             years later: full hardware inventory, carrier sell-back submission, freight coordination
-            for conference-room AV, and site clearance confirmation.
-          </p>
+            for conference-room AV, and site clearance confirmation.</p>
           <p class="result">
             Covered both ends of the lifecycle, with <strong>every asset reconciled</strong> against
             the system of record.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>Asset reconciliation</li><li>Vendor management</li><li>AV / conferencing</li><li>Logistics</li>
           </ul>
-        </div>
       </article>
 
     </div>
   </section>
 
-  <section class="wrap" id="jira">
+    <section id="jira">
     <div class="sec-head">
       <p class="eyebrow">Platform administration</p>
       <h2>Jira administration: IT Help Desk</h2>
       <p class="lede">
         Project administrator for the organization's IT service desk, a team-managed Jira Service
         Management project I own from request schema through workflow, SLAs, queues, and the
-        automation that routes every ticket.
+        automation that routes every ticket. 3.7k tickets resolved.
       </p>
     </div>
 
-    <div class="metrics six">
-      <div class="metric">
-        <span class="fig">11</span>
-        <span class="cap">Request types</span>
-      </div>
-      <div class="metric">
-        <span class="fig">13</span>
-        <span class="cap">Workflow statuses</span>
-      </div>
-      <div class="metric">
-        <span class="fig">10</span>
-        <span class="cap">Global transitions</span>
-      </div>
-      <div class="metric">
-        <span class="fig">4</span>
-        <span class="cap">SLA metrics</span>
-      </div>
-      <div class="metric">
-        <span class="fig">11</span>
-        <span class="cap">JQL queues</span>
-      </div>
-      <div class="metric">
-        <span class="fig">3.7k</span>
-        <span class="cap">Tickets resolved</span>
-      </div>
-    </div>
-
-    <div class="rows" style="margin-top: 34px;">
+    <div class="rows">
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">Schema</span>
+        <span class="yr">Schema</span>
           <h3>Request types &amp; field architecture</h3>
           <span class="ref">11 project-scoped types</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Designed the request catalog: help desk support, app access, equipment orders,
+        <p class="summary">Designed the request catalog: help desk support, app access, equipment orders,
             onboarding variants for full-time, clinical, and contract staff, offboarding, leave of
-            absence, and internal application support. Built the fields each type collects: a
+            absence, and internal application support.</p>
+        <details><summary>Details</summary>
+          <p>Built the fields each type collects: a
             required department picker across 29 organizational units, urgency, role and reporting
             manager, a support category taxonomy, and an Assets object field that binds a ticket to
-            the requester's device record.
-          </p>
+            the requester's device record.</p>
           <p class="result">
             Also handled the <strong>deprecation side of the catalog</strong>: retired request types
             as processes moved to HR-owned systems, restricted access by group, and wrote a redirect
             into each type's description so requesters were sent to the right place instead of a
             dead form.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>JSM request types</li><li>Custom fields</li><li>Assets object fields</li><li>Permission scoping</li><li>Field configuration</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">Workflow</span>
+        <span class="yr">Workflow</span>
           <h3>Status model, approvals &amp; SLAs</h3>
           <span class="ref">13 statuses · 3 categories</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Built a workflow that models how requests actually stall, not just how they start and
-            finish. It spans all three status categories, with three approval gates (pending
+        <p class="summary">Built a workflow that models how requests actually stall, not just how they start and
+            finish.</p>
+        <details><summary>Details</summary>
+          <p>It spans all three status categories, with three approval gates (pending
             approval, awaiting HR, awaiting supervising manager) and explicit wait states for
             third-party dependencies, user response, and blocked work, so aging tickets are
-            attributable.
-          </p>
+            attributable.</p>
           <p class="result">
             Instrumented with SLAs for <strong>time to first response, time to done, time to triage
             normal change, and a pause clock</strong> that stops the timer while work sits with the
             requester or a vendor.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>Workflow design</li><li>Approval steps</li><li>SLA configuration</li><li>Status categories</li><li>Resolution mapping</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">Automation</span>
+        <span class="yr">Automation</span>
           <h3>Triage classification &amp; overflow routing</h3>
           <span class="ref">4-stage rule chain</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Routing runs on a single-select <code>Support Domain</code> field with nine values: EMR
+        <p class="summary">Routing runs on a single-select <code>Support Domain</code> field with nine values: EMR
             systems, endpoint and MDM, identity and access, SaaS applications, hardware, security,
-            major incident, service request, and procurement. A chain of automation rules writes and
+            major incident, service request, and procurement.</p>
+        <details><summary>Details</summary>
+          <p>A chain of automation rules writes and
             acts on it: the triage agent classifies the domain on create, posts an impact and risk
             comment, routes on domain, and posts a resolution summary from worklogs and change
-            history once the ticket closes.
-          </p>
+            history once the ticket closes.</p>
           <p class="result">
             Routing uses an <strong>overflow delegation model</strong> rather than round-robin. I
             hold every domain as the cross-domain administrator, and work reaches the IAM, endpoint,
             EMR, or procurement specialist only once my open count crosses a threshold. The
             automation encodes the real team structure instead of assuming a flat bench.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>Jira Automation</li><li>Atlassian Rovo</li><li>Smart values</li><li>Conditional routing</li><li>Workload thresholds</li>
           </ul>
-        </div>
       </article>
 
       <article class="row">
-        <div class="row-meta">
-          <span class="yr">Queues</span>
+        <span class="yr">Queues</span>
           <h3>Queue architecture</h3>
           <span class="ref">11 JQL-backed views</span>
-        </div>
-        <div class="row-body">
-          <p>
-            Queues are organized on three dimensions (criticality, operational domain, and
-            lifecycle), each a JQL filter over the classification the automation produced. Major
+        <p class="summary">Queues are organized on three dimensions (criticality, operational domain, and
+            lifecycle), each a JQL filter over the classification the automation produced.</p>
+        <details><summary>Details</summary>
+          <p>Major
             incident and security sort newest and highest-priority first. Domain queues sort by
             priority, then creation date, so nothing ages out unseen. The hardware queue layers
             keyword detection over domain classification to catch tickets the classifier
-            under-filled.
-          </p>
+            under-filled.</p>
           <p class="result">
             The design <strong>separates routing from visibility</strong>: automation owns
             assignment, and queues are a read layer, so nobody sorts a queue to decide who works
             what.
           </p>
-          <ul class="chips">
+        </details>
+        <ul class="chips">
             <li>JQL</li><li>Queue design</li><li>statusCategory logic</li><li>Operational reporting</li>
           </ul>
-        </div>
       </article>
 
     </div>
   </section>
 
-  <section class="wrap" id="tooling">
+    <section id="tooling">
     <div class="sec-head">
       <p class="eyebrow">Platforms</p>
       <h2>Tooling</h2>
@@ -1031,7 +618,7 @@
     </dl>
   </section>
 
-  <section class="wrap" id="docs">
+    <section id="docs">
     <div class="sec-head">
       <p class="eyebrow">Documentation &amp; enablement</p>
       <h2>A system nobody else can run isn't finished</h2>
@@ -1068,19 +655,27 @@
     </div>
   </section>
 
-  <footer class="wrap">
-    <span class="name">Khadijah Ellis</span>
-    <span class="meta">
-      <a href="https://github.com/klosetk">github.com/klosetk</a>
-      <a href="https://github.com/klosetk/it-automation-portfolio">Architecture write-ups</a>
-      <a href="https://www.linkedin.com/in/khadijah-ellis-3a1a03b1/">LinkedIn</a>
-      <a href="mailto:khadijah.ellis@protonmail.com">khadijah.ellis@protonmail.com</a>
-      <span>Austin, Texas</span>
-      <span>Healthcare IT</span>
-    </span>
-  </footer>
+    <footer>Khadijah Ellis &nbsp;·&nbsp; Austin, Texas &nbsp;·&nbsp; Healthcare IT</footer>
+  </main>
+</div>
 
-</main>
-<script src="site-nav.js?v=3"></script>
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.rail nav a'));
+  function update() {
+    var cur = -1;
+    links.forEach(function (a, i) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el.getBoundingClientRect().top <= 160) cur = i;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = links.length - 1;
+    links.forEach(function (a, i) {
+      if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
 </body>
 </html>

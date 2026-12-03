@@ -238,6 +238,11 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
+  .proof { list-style: none; max-width: 720px; margin: 32px auto 0; padding: 0; text-align: left;
+           border: 1px solid var(--hairline); border-radius: 14px; }
+  .proof li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 18px; padding: 15px 20px; font-size: .95rem; }
+  .proof li + li { border-top: 1px solid var(--hairline-2); }
+  @media (max-width: 600px) { .proof li { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="../theme.css?v=4">
 <link rel="stylesheet" href="../site-nav.css?v=3">
@@ -253,12 +258,12 @@
       structured brief, prompts from it, and scores every render against it. Tested end to end on
       a 320 sq ft brick-and-timber loft.
     </p>
-    <div class="metrics">
-      <div class="metric"><span class="fig">6</span><span class="cap">Pillars in the design brief</span></div>
-      <div class="metric"><span class="fig">3</span><span class="cap">Prompt iterations, each driven by an audit</span></div>
-      <div class="metric"><span class="fig">91%</span><span class="cap">Final render's match to the brief (manual audit, 40 of 44 checks)</span></div>
-      <div class="metric"><span class="fig" id="m-count">19</span><span class="cap">Pieces specified and shoppable in the loft case study</span></div>
-    </div>
+    <ul class="proof">
+      <li><b>1. Brief</b><span>Six pillars define the design before any image is made.</span></li>
+      <li><b>2. Iterate</b><span>Three prompt iterations, each driven by an audit.</span></li>
+      <li><b>3. Score</b><span>The final render matched 91% of the brief (manual audit, 40 of 44 checks).</span></li>
+      <li><b>4. Shop</b><span><span id="m-count">19</span> pieces specified and shoppable in the loft case study.</span></li>
+    </ul>
     <a class="back" href="../">&larr; Back to portfolio</a>
   </header>
 

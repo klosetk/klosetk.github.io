@@ -299,6 +299,11 @@
     .try { grid-template-columns: 1fr; }
     .try-in { border-right: 0; border-bottom: 1px solid var(--hairline); }
   }
+  .proof { list-style: none; max-width: 720px; margin: 32px auto 0; padding: 0; text-align: left;
+           border: 1px solid var(--hairline); border-radius: 14px; }
+  .proof li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 18px; padding: 15px 20px; font-size: .95rem; }
+  .proof li + li { border-top: 1px solid var(--hairline-2); }
+  @media (max-width: 600px) { .proof li { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="../theme.css?v=4">
 <link rel="stylesheet" href="../site-nav.css?v=3">
@@ -323,12 +328,12 @@
       <span><b>REGION</b>us-east-2</span>
     </div>
     <div><span class="status live">Live on AWS (us-east-2)</span></div>
-    <div class="metrics">
-      <div class="metric"><span class="fig">0</span><span class="cap">API keys in code or config. Access is IAM roles only</span></div>
-      <div class="metric"><span class="fig">85%</span><span class="cap">Eval accuracy a new version must reach before any traffic</span></div>
-      <div class="metric"><span class="fig">1</span><span class="cap">Write permission for the on-call agent: roll back</span></div>
-      <div class="metric"><span class="fig">4</span><span class="cap">Real deployment blockers diagnosed and fixed in code</span></div>
-    </div>
+    <ul class="proof">
+      <li><b>No stored keys</b><span>Access is through IAM roles only. No API keys in code or config.</span></li>
+      <li><b>Accuracy gate</b><span>A new version must reach 85% eval accuracy before it gets any traffic.</span></li>
+      <li><b>Limited agent</b><span>The on-call agent has one write permission: roll back.</span></li>
+      <li><b>Real debugging</b><span>Four deployment blockers diagnosed and fixed in code.</span></li>
+    </ul>
     <div class="cta">
       <a href="https://github.com/klosetk/encoder-gpt" target="_blank" rel="noopener noreferrer">View the code on GitHub &rarr;</a>
       <a href="https://github.com/klosetk/encoder-gpt/blob/main/RUNBOOK.md" target="_blank" rel="noopener noreferrer">Read the runbook</a>
