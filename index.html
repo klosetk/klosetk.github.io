@@ -2,13 +2,13 @@
 <html lang="en" data-page="aqua">
 <head>
 <meta charset="utf-8">
-<title>Khadijah Ellis | IT Systems Engineer &amp; Automation Architect</title>
+<title>Khadijah Ellis | AI Architect / IT Systems Engineer &amp; Administrator</title>
 <meta name="description" content="Portfolio of Khadijah Ellis: IT automation, AI agents, identity and endpoint engineering, and Jira administration.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://klosetk.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://klosetk.github.io/">
-<meta property="og:title" content="Khadijah Ellis | IT Systems Engineer &amp; Automation Architect">
+<meta property="og:title" content="Khadijah Ellis | AI Architect / IT Systems Engineer &amp; Administrator">
 <meta property="og:description" content="Portfolio of Khadijah Ellis: IT automation, AI agents, identity and endpoint engineering, and Jira administration.">
 <meta property="og:image" content="https://klosetk.github.io/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
@@ -111,8 +111,27 @@
 <link rel="stylesheet" href="theme.css?v=4">
 <link rel="preload" href="fonts/quicksand-regular.woff2?v=3" as="font" type="font/woff2" crossorigin>
 <style>body{padding-top:0}</style>
+<style>
+  .intro .positioning { font-size: clamp(1.1rem, 1.7vw, 1.3rem); max-width: 56ch; line-height: 1.45; }
+  .steps { margin-top: 14px; gap: 2px 8px; }
+  .steps li { border: 0; border-radius: 0; padding: 0; font-size: .84rem; }
+  .steps li + li::before { content: "→ " counter(s) ". "; }
+  #practice { padding-top: 40px; }
+  #practice + section { padding-top: 48px; }
+  .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flow li, .flow li + li { display: block; padding: 16px 18px; border-top: 0; }
+  .flow li + li { border-left: 1px solid var(--hairline); }
+  .flow p { margin-top: 6px; font-size: .92rem; }
+  @media (max-width: 1100px) {
+    .flow { grid-template-columns: minmax(0, 1fr); }
+    .flow li + li { border-left: 0; border-top: 1px solid var(--hairline); }
+  }
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shared.css?v=1">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="shell">
 
   <header class="rail">
@@ -143,7 +162,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <div class="intro">
       <p class="positioning">I build the automation and identity infrastructure that runs an IT organization. I focus on the seams between systems, where most IT operations break.</p>
       <ol class="steps">
@@ -154,28 +173,22 @@
     <section id="practice">
       <div class="sec-head">
         <p class="eyebrow">What I do</p>
-        <h2>Three kinds of work that build on each other</h2>
+        <h2>Three connected kinds of work</h2>
       </div>
-      <ol class="flow">
+      <ul class="flow">
         <li>
-          <span class="n">1</span>
-          <h3>Set up people and devices</h3>
-          <p>Who someone is, what they can access, and a laptop or phone that is ready and secure.
-            <span class="tools">Intune · Entra ID · Autopilot · macOS &amp; iOS MDM · SSO · RBAC</span></p>
-        </li>
-        <li>
-          <span class="n">2</span>
-          <h3>Connect the systems</h3>
-          <p>Workflows that pass information between HR, help desk, device, and shipping tools, so nobody retypes it.
-            <span class="tools">n8n · Jira Automation · REST APIs</span></p>
-        </li>
-        <li>
-          <span class="n">3</span>
           <h3>Add AI where judgment is needed</h3>
           <p>Agents that read incoming tickets, sort and route them, and write the first triage notes.
-            <span class="tools">Atlassian Rovo · prompt design · evaluation</span></p>
-        </li>
-      </ol>
+            <span class="tools">Atlassian Rovo · prompt design · evaluation</span></p></li>
+        <li>
+          <h3>Connect the systems</h3>
+          <p>Workflows that pass information between HR, help desk, device, and shipping tools, so nobody retypes it.
+            <span class="tools">n8n · Jira Automation · REST APIs</span></p></li>
+        <li>
+          <h3>Set up people and devices</h3>
+          <p>Who someone is, what they can access, and a laptop or phone that is ready and secure.
+            <span class="tools">Intune · Entra ID · Autopilot · macOS &amp; iOS MDM · SSO · RBAC</span></p></li>
+      </ul>
     </section>
 
     <section id="ai-automation">
@@ -193,7 +206,7 @@
         <p class="summary">Rebuilt my OpenAI ICD-10 coding assistant as a production-style AI service: Bedrock RAG
             behind automatic PHI redaction, a containerized Lambda, and every resource defined in
             Terraform.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Encoder GPT on AWS</span></summary>
           <p>Deploys must pass an accuracy eval and a monitored canary, or they roll back.</p>
           <p class="result">
             Added a <strong>persistent on-call AI agent</strong> (OpenClaw on EC2) whose IAM role is
@@ -211,7 +224,7 @@
           <span class="ref">Program owner</span>
         <p class="summary">Designed and shipped the help desk's automated triage layer: an Atlassian Rovo agent
             that raises tickets and writes triage notes as first-line support.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about AI-Driven Triage &amp; Resolution Intelligence</span></summary>
           <p>Built the intent
             taxonomy, then rewrote the agent's system prompt after diagnosing a conflict between
             "use judgment" and "don't invent facts" that was producing inconsistent output.</p>
@@ -234,7 +247,7 @@
             by blast radius: credentials and infrastructure first, then low-risk communication
             templates, then the high-risk builds (deprovision trigger, equipment-return generator,
             onboarding invitations), then webhook cutover and decommission.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Zapier → n8n Platform Migration</span></summary>
           <p class="result">
             Retired a <strong>third-party dependency</strong> from the critical path of every hire
             and departure. Each replaced workflow was documented before its predecessor was
@@ -253,7 +266,7 @@
         <p class="summary">Replaced a BetterCloud-based deprovisioning process with a three-workflow n8n
             architecture: a main flow with a Slack approval gate and Jira-tracked data retention, a
             response handler for approvals and denials, and an error handler.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Offboarding Automation Rebuild</span></summary>
           <p>Delivered with an
             implementation plan, credential matrix, risk register, and architecture diagram.</p>
           <p class="result">
@@ -271,7 +284,7 @@
           <h3>MDM → Jira Assets Integration</h3>
           <span class="ref">10 stories · program owner</span>
         <p class="summary">Built IT asset lifecycle management from scratch.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about MDM → Jira Assets Integration</span></summary>
           <p>Designed the JSM Assets object schema and attribute model, then used n8n as the integration hub pulling devices from
             Kandji/Iru (macOS), Intune and Entra ID (Windows), and MaaS360 (mobile), with eleven
             lifecycle states and automatic asset linking on onboarding and offboarding tickets.
@@ -292,7 +305,7 @@
           <span class="ref">Design &amp; build</span>
         <p class="summary">Built a serverless API on Cloud Run that exposes user profile data from the Google Admin
             SDK through a read-only service account scoped to Drive, users, and groups.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Google Workspace Directory Lookup Service</span></summary>
           <p class="result">
             Centralized directory access behind <strong>one auditable, least-privilege
             endpoint</strong>, so downstream automations could resolve identity without each holding
@@ -309,7 +322,7 @@
           <h3>Equipment Return Automation</h3>
           <span class="ref">FedEx RMA &amp; QR pack-and-ship</span>
         <p class="summary">Automated equipment recovery.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Equipment Return Automation</span></summary>
           <p>An offboarding ticket transition created an RMA through
             the FedEx API, generated a pack-and-ship QR label, and sent the departing employee a
             branded return email with their asset list, deadline, tracking number, and nearest
@@ -331,7 +344,7 @@
         <p class="summary">Wrote Python inside automation workflows to parse structured text into per-employee task
             records (isolating the correct paragraph, excluding headers and unrelated blocks), then
             looped the output into individual Trello cards instead of one combined card.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Cross-Platform Data &amp; Task Automation</span></summary>
           <p>Built a
             Gmail-to-Drive invoice pipeline that identified attachments, retrieved the matching
             file, and reconciled it against a financial transaction.</p>
@@ -362,7 +375,7 @@
         <p class="summary">Exported a PowerShell inventory, then parsed Intune Management Extension logs across
             affected devices to find policy loops, cross-referencing high-frequency policy IDs to
             isolate root causes.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Intune &amp; Entra ID Tenant Audit</span></summary>
           <p>Fixed broken app detection rules, scripts missing exit codes,
             looping proactive remediations, and duplicate user-plus-device group assignments.</p>
           <p class="result">
@@ -381,7 +394,7 @@
           <span class="ref">Engineering lead</span>
         <p class="summary">Solved OEM bloatware on new hardware by validating an Autopilot plus Intune Fresh Start
             cloud-download provisioning path.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Endpoint Provisioning &amp; Standardization</span></summary>
           <p>Packaged a Win32 app that enforces a standardized
             wallpaper and lock screen and repairs shortcut icons, with install and detection
             scripts, icon assets, and a sixteen-step pilot-to-release runbook. Authored the macOS
@@ -405,7 +418,7 @@
             controls, cleared devices stuck in pending-control-removal through check-in and Apple
             Business Manager server reassignment, re-enrolled them in the new platform, and
             deprecated the three legacy sync workflows feeding the asset system.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about MDM Consolidation</span></summary>
           <p class="result">
             Collapsed <strong>three MDM platforms into two</strong> and mapped mobile device data
             (IMEI, carrier, number) from dual-SIM API responses into the asset schema.
@@ -423,7 +436,7 @@
         <p class="summary">Role and permission design for clinical and operational staff: a permission glossary and
             role matrix for the EHR, local role group scaffolding, provisioning specifications by
             job function, and user activity audits.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Access Governance &amp; RBAC Architecture</span></summary>
           <p>Extended into an inventory of every application
             outside SSO and a read-only role design derived from a 1,647-permission contact-center
             export.</p>
@@ -444,7 +457,7 @@
         <p class="summary">Owned telephony configuration: IVR call trees, queue wait and overflow routing, number
             inventory, pod-based inbound call management for clinical teams, and call-quality
             diagnostics built on jitter, packet loss, packet ordering, and MOS.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Unified Communications</span></summary>
           <p>Traced a missed-call
             defect on the main member queue to unregistered IP devices.</p>
           <p class="result">
@@ -462,7 +475,7 @@
           <h3>Office Buildout &amp; De-staging</h3>
           <span class="ref">New office · program owner</span>
         <p class="summary">Planned and ran a new office's technology deployment: equipment staged ahead, then device swaps, enrollment, and on-site support across the week.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Office Buildout &amp; De-staging</span></summary>
           <p>Ran its closure two
             years later: full hardware inventory, carrier sell-back submission, freight coordination
             for conference-room AV, and site clearance confirmation.</p>
@@ -484,9 +497,9 @@
       <p class="eyebrow">Platform administration</p>
       <h2>Jira administration: IT Help Desk</h2>
       <p class="lede">
-        Project administrator for the organization's IT service desk, a team-managed Jira Service
-        Management project I own from request schema through workflow, SLAs, queues, and the
-        automation that routes every ticket. 3.7k tickets resolved.
+        I was project administrator for the organization's IT service desk, a team-managed Jira Service
+        Management project I owned from request schema through workflow, SLAs, queues, and the
+        automation that routed every ticket. 3.7k tickets resolved.
       </p>
     </div>
 
@@ -499,7 +512,7 @@
         <p class="summary">Designed the request catalog: help desk support, app access, equipment orders,
             onboarding variants for full-time, clinical, and contract staff, offboarding, leave of
             absence, and internal application support.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Request types &amp; field architecture</span></summary>
           <p>Built the fields each type collects: a
             required department picker across 29 organizational units, urgency, role and reporting
             manager, a support category taxonomy, and an Assets object field that binds a ticket to
@@ -520,16 +533,16 @@
         <span class="yr">Workflow</span>
           <h3>Status model, approvals &amp; SLAs</h3>
           <span class="ref">13 statuses · 3 categories</span>
-        <p class="summary">Built a workflow that models how requests actually stall, not just how they start and
+        <p class="summary">Built a workflow that modeled how requests actually stall, not just how they start and
             finish.</p>
-        <details><summary>Details</summary>
-          <p>It spans all three status categories, with three approval gates (pending
+        <details><summary>Details<span class="vh"> about Status model, approvals &amp; SLAs</span></summary>
+          <p>It spanned all three status categories, with three approval gates (pending
             approval, awaiting HR, awaiting supervising manager) and explicit wait states for
-            third-party dependencies, user response, and blocked work, so aging tickets are
+            third-party dependencies, user response, and blocked work, so aging tickets were
             attributable.</p>
           <p class="result">
             Instrumented with SLAs for <strong>time to first response, time to done, time to triage
-            normal change, and a pause clock</strong> that stops the timer while work sits with the
+            normal change, and a pause clock</strong> that stopped the timer while work sat with the
             requester or a vendor.
           </p>
         </details>
@@ -542,19 +555,19 @@
         <span class="yr">Automation</span>
           <h3>Triage classification &amp; overflow routing</h3>
           <span class="ref">4-stage rule chain</span>
-        <p class="summary">Routing runs on a single-select <code>Support Domain</code> field with nine values: EMR
+        <p class="summary">Routing ran on a single-select <code>Support Domain</code> field with nine values: EMR
             systems, endpoint and MDM, identity and access, SaaS applications, hardware, security,
             major incident, service request, and procurement.</p>
-        <details><summary>Details</summary>
-          <p>A chain of automation rules writes and
-            acts on it: the triage agent classifies the domain on create, posts an impact and risk
-            comment, routes on domain, and posts a resolution summary from worklogs and change
-            history once the ticket closes.</p>
+        <details><summary>Details<span class="vh"> about Triage classification &amp; overflow routing</span></summary>
+          <p>A chain of automation rules wrote and
+            acted on it: the triage agent classified the domain on create, posted an impact and risk
+            comment, routed on domain, and posted a resolution summary from worklogs and change
+            history once the ticket closed.</p>
           <p class="result">
-            Routing uses an <strong>overflow delegation model</strong> rather than round-robin. I
-            hold every domain as the cross-domain administrator, and work reaches the IAM, endpoint,
-            EMR, or procurement specialist only once my open count crosses a threshold. The
-            automation encodes the real team structure instead of assuming a flat bench.
+            Routing used an <strong>overflow delegation model</strong> rather than round-robin. I
+            held every domain as the cross-domain administrator, and work reached the IAM, endpoint,
+            EMR, or procurement specialist only once my open count crossed a threshold. The
+            automation encoded the real team structure instead of assuming a flat bench.
           </p>
         </details>
         <ul class="chips">
@@ -566,17 +579,17 @@
         <span class="yr">Queues</span>
           <h3>Queue architecture</h3>
           <span class="ref">11 JQL-backed views</span>
-        <p class="summary">Queues are organized on three dimensions (criticality, operational domain, and
+        <p class="summary">Queues were organized on three dimensions (criticality, operational domain, and
             lifecycle), each a JQL filter over the classification the automation produced.</p>
-        <details><summary>Details</summary>
+        <details><summary>Details<span class="vh"> about Queue architecture</span></summary>
           <p>Major
-            incident and security sort newest and highest-priority first. Domain queues sort by
-            priority, then creation date, so nothing ages out unseen. The hardware queue layers
+            incident and security sorted newest and highest-priority first. Domain queues sorted by
+            priority, then creation date, so nothing aged out unseen. The hardware queue layered
             keyword detection over domain classification to catch tickets the classifier
             under-filled.</p>
           <p class="result">
-            The design <strong>separates routing from visibility</strong>: automation owns
-            assignment, and queues are a read layer, so nobody sorts a queue to decide who works
+            The design <strong>separated routing from visibility</strong>: automation owned
+            assignment, and queues were a read layer, so nobody sorted a queue to decide who worked
             what.
           </p>
         </details>
@@ -659,7 +672,12 @@
     </div>
   </section>
 
-    <footer>Khadijah Ellis &nbsp;·&nbsp; Austin, Texas &nbsp;·&nbsp; Healthcare IT</footer>
+    <footer>
+      <span>Khadijah Ellis · Austin, Texas · Healthcare IT</span>
+      <a href="mailto:khadijah.ellis@protonmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/khadijah-ellis-3a1a03b1/">LinkedIn</a>
+      <a href="https://github.com/klosetk">GitHub</a>
+    </footer>
   </main>
 </div>
 
@@ -681,5 +699,6 @@
   update();
 })();
 </script>
+<script src="shared.js?v=1"></script>
 </body>
 </html>

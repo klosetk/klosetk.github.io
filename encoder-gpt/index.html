@@ -302,8 +302,17 @@
 </style>
 <link rel="stylesheet" href="../theme.css?v=4">
 <link rel="stylesheet" href="../rail.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://klosetk.github.io/encoder-gpt/">
+<meta property="og:title" content="Encoder GPT on AWS | Khadijah Ellis">
+<meta property="og:description" content="An ICD-10 coding assistant rebuilt from an OpenAI custom GPT into a production-style AI service on AWS: Bedrock RAG, PHI redaction, Lambda, Terraform, eval-gated canary deploys, and an on-call AI agent.">
+<meta property="og:image" content="https://klosetk.github.io/og-image.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared.css?v=1">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="shell">
 
   <header class="rail">
@@ -314,6 +323,7 @@
     </div>
     <nav aria-label="Sections">
       <a href="#problem">Problem</a>
+      <a href="#try">Demo</a>
       <a href="#architecture">Architecture</a>
       <a href="#bedrock">Bedrock</a>
       <a href="#lambda">Lambda</a>
@@ -339,10 +349,10 @@
     </div>
   </header>
 
-<main>
+<main id="main" tabindex="-1">
 
   <div class="intro">
-    <p class="eyebrow">Case chart &nbsp;·&nbsp; AI platform engineering &nbsp;·&nbsp; Healthcare</p>
+    <p class="eyebrow">Case study &nbsp;·&nbsp; AI platform engineering &nbsp;·&nbsp; Healthcare</p>
     <h1>From a chatbot prototype to a production AI platform</h1>
     <p class="positioning">
       I built Encoder GPT on OpenAI to help coders find accurate ICD-10 codes. It worked, but PHI
@@ -358,7 +368,7 @@
 
   <section id="problem">
     <div class="sec-head">
-      <p class="eyebrow">Chief complaint</p>
+      <p class="eyebrow">The problem</p>
       <h2>The prototype worked. It just wasn't safe to run.</h2>
       <p class="lede">Medical coders lose time hunting for the right ICD-10 code, and mistakes affect claims. The original custom GPT helped, but it had the gaps prototypes usually have.</p>
     </div>
@@ -399,16 +409,16 @@
 
   <section id="architecture">
     <div class="sec-head">
-      <p class="eyebrow">Chart 2 &nbsp;·&nbsp; Architecture</p>
+      <p class="eyebrow">Architecture</p>
       <h2>One request, end to end</h2>
       <p class="lede">Everything inside the dashed boundary is defined in Terraform.</p>
     </div>
-    <figure class="chart"><picture><source media="(prefers-color-scheme: dark)" srcset="img/architecture-dark.svg"><img src="img/architecture-light.svg" alt="Architecture: a client request goes to AWS Lambda, which redacts PHI, embeds with Titan, retrieves ICD-10 candidates from S3, and reasons with Claude on Bedrock. CloudWatch monitors it, and the Fleet Ops Agent can roll back." loading="lazy" width="1200"></picture></figure>
+    <figure class="chart"><div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram"><img src="img/architecture-light.svg?v=2" alt="Architecture: a client request goes to AWS Lambda, which redacts PHI, embeds with Titan, retrieves ICD-10 candidates from S3, and reasons with Claude on Bedrock. CloudWatch monitors it, and the Fleet Ops Agent can roll back." loading="lazy"></div><figcaption><span class="hint">Scroll sideways to see it all, or</span> <a href="img/architecture-light.svg?v=2" target="_blank" rel="noopener">open full size ↗</a></figcaption></figure>
   </section>
 
   <section id="bedrock">
     <div class="sec-head">
-      <p class="eyebrow">DX-05 &nbsp;·&nbsp; Amazon Bedrock</p>
+      <p class="eyebrow">Amazon Bedrock</p>
       <h2>How the AI picks a code</h2>
       <p class="lede">Bedrock runs the models inside the AWS account boundary, and an IAM role grants access, so there are no API keys to leak. Each request runs five steps.</p>
     </div>
@@ -423,7 +433,7 @@
 
   <section id="lambda">
     <div class="sec-head">
-      <p class="eyebrow">DX-03 &nbsp;·&nbsp; AWS Lambda</p>
+      <p class="eyebrow">AWS Lambda</p>
       <h2>Serverless where it fits, a server where it doesn't</h2>
     </div>
     <div class="grid3">
@@ -435,11 +445,11 @@
 
   <section id="terraform">
     <div class="sec-head">
-      <p class="eyebrow">RX &nbsp;·&nbsp; Terraform</p>
+      <p class="eyebrow">Terraform</p>
       <h2>Every resource is code</h2>
       <p class="lede">One command creates the whole system, and one command removes it. Nothing is clicked together in the console.</p>
     </div>
-    <figure class="chart"><picture><source media="(prefers-color-scheme: dark)" srcset="img/terraform-dark.svg"><img src="img/terraform-light.svg" alt="The Terraform files and what each one builds: Lambda, storage, IAM, observability, the agent, and GitHub OIDC." loading="lazy" width="1200"></picture></figure>
+    <figure class="chart"><div class="scroll" tabindex="0" role="region" aria-label="Terraform diagram"><img src="img/terraform-light.svg?v=2" alt="The Terraform files and what each one builds: Lambda, storage, IAM, observability, the agent, and GitHub OIDC." loading="lazy"></div><figcaption><span class="hint">Scroll sideways to see it all, or</span> <a href="img/terraform-light.svg?v=2" target="_blank" rel="noopener">open full size ↗</a></figcaption></figure>
     <dl class="facts" style="margin-top:28px">
       <div class="fact"><dt>Remote state</dt><dd>Versioned, private S3 with lockfile locking, so a damaged state file can be restored.</dd></div>
       <div class="fact"><dt>ignore_changes</dt><dd>Terraform owns the function's shape; CI/CD owns which image runs. Without it, every apply would undo the latest deploy.</dd></div>
@@ -452,16 +462,16 @@
 
   <section id="pipeline">
     <div class="sec-head">
-      <p class="eyebrow">TX &nbsp;·&nbsp; Delivery pipeline</p>
+      <p class="eyebrow">Delivery pipeline</p>
       <h2>Trust built into the system, not into reviewers</h2>
       <p class="lede">No change reaches users without passing tests, policy checks, an accuracy gate, and a monitored canary. If anything fails, it rolls back on its own.</p>
     </div>
-    <figure class="chart"><picture><source media="(prefers-color-scheme: dark)" srcset="img/pipeline-dark.svg"><img src="img/pipeline-light.svg" alt="Delivery pipeline: pull request checks, then build, publish, eval gate, canary, and bake, ending in promote or roll back." loading="lazy" width="1200"></picture></figure>
+    <figure class="chart"><div class="scroll" tabindex="0" role="region" aria-label="Pipeline diagram"><img src="img/pipeline-light.svg?v=2" alt="Delivery pipeline: pull request checks, then build, publish, eval gate, canary, and bake, ending in promote or roll back." loading="lazy"></div><figcaption><span class="hint">Scroll sideways to see it all, or</span> <a href="img/pipeline-light.svg?v=2" target="_blank" rel="noopener">open full size ↗</a></figcaption></figure>
   </section>
 
   <section id="agent">
     <div class="sec-head">
-      <p class="eyebrow">DX-08 &nbsp;·&nbsp; On-call agent</p>
+      <p class="eyebrow">On-call agent</p>
       <h2>An AI that operates the service, with one permission to change it</h2>
       <p class="lede">The Fleet Ops Agent is a persistent OpenClaw agent on AWS that works like a junior on-call engineer.</p>
     </div>
@@ -495,7 +505,7 @@
 
   <section id="drift">
     <div class="sec-head">
-      <p class="eyebrow">Vitals &nbsp;·&nbsp; Drift</p>
+      <p class="eyebrow">Drift</p>
       <h2>Treating drift as a deployment problem</h2>
       <p class="lede">ICD-10-CM changes every October 1st, and models change underneath you. Every moving part is versioned, and none changes without passing evals and a canary.</p>
     </div>
@@ -518,7 +528,12 @@
     </ol>
   </section>
 
-  <footer>Khadijah Ellis &nbsp;·&nbsp; Austin, Texas &nbsp;·&nbsp; Healthcare IT</footer>
+  <footer>
+      <span>Khadijah Ellis · Austin, Texas · Healthcare IT</span>
+      <a href="mailto:khadijah.ellis@protonmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/khadijah-ellis-3a1a03b1/">LinkedIn</a>
+      <a href="https://github.com/klosetk">GitHub</a>
+    </footer>
 
 </main>
 </div>
@@ -639,5 +654,6 @@
 })();
 </script>
 <script src="../rail.js?v=1"></script>
+<script src="../shared.js?v=1"></script>
 </body>
 </html>

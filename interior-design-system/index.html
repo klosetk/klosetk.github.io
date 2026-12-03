@@ -241,8 +241,17 @@
 </style>
 <link rel="stylesheet" href="../theme.css?v=4">
 <link rel="stylesheet" href="../rail.css?v=1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://klosetk.github.io/interior-design-system/">
+<meta property="og:title" content="Interior Design System | Khadijah Ellis">
+<meta property="og:description" content="A repeatable system for AI interior design: a locked room, a six-pillar brief, floor-plan intake, prompt rules, and scored audits, tested on a 320 sq ft loft.">
+<meta property="og:image" content="https://klosetk.github.io/og-image.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared.css?v=1">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="shell">
 
   <header class="rail">
@@ -252,17 +261,21 @@
       <p class="roles">AI Architect / IT Systems Engineer &amp; Administrator</p>
     </div>
     <nav aria-label="Sections">
-      <a href="#problem">Problem</a>
-      <a href="#intake">Lock the room</a>
-      <a href="#brief">Brief</a>
-      <a href="#strategy">Prompt</a>
-      <a href="#audit">Audit</a>
-      <a href="#template">Template</a>
-      <a href="#shell">Before</a>
-      <a href="#prompts">Prompts</a>
-      <a href="#final-output">Final Output</a>
-      <a href="#accuracy">Results</a>
-      <a href="#shopping">Shopping</a>
+      <details class="grp" open><summary>The system</summary>
+        <a href="#problem">Problem</a>
+        <a href="#intake">Lock the room</a>
+        <a href="#brief">Brief</a>
+        <a href="#strategy">Prompt</a>
+        <a href="#audit">Audit</a>
+        <a href="#template">Template</a>
+      </details>
+      <details class="grp"><summary>Case study</summary>
+        <a href="#shell">Before</a>
+        <a href="#prompts">Prompts</a>
+        <a href="#final-output">Final output</a>
+        <a href="#accuracy">Results</a>
+        <a href="#shopping">Shopping</a>
+      </details>
       <a href="#next">Next</a>
     </nav>
     <div class="links">
@@ -280,7 +293,7 @@
     </div>
   </header>
 
-<main>
+<main id="main" tabindex="-1">
 
   <div class="intro">
     <p class="eyebrow">Case study &nbsp;·&nbsp; Prompt architecture &nbsp;·&nbsp; App concept</p>
@@ -293,6 +306,7 @@
     <div class="cta">
       <a target="_blank" rel="noopener noreferrer" href="https://github.com/klosetk/klosetk.github.io/tree/main/interior-design-system">Source on GitHub</a>
     </div>
+    <figure class="hero-shot"><img src="images/after-a1-v3.jpg" width="1536" height="1024" alt="Rendered view of the finished loft: a walnut kitchenette along a red brick wall on the left, a cognac leather sofa with an arc floor lamp, a cowhide-layered wool rug, two leather sling chairs, a bed and olive tree at the far end, and a black steel factory window on the right."><figcaption>The final render. <a href="#final-output">Explore each piece →</a></figcaption></figure>
   </div>
 
   <section id="problem">
@@ -367,6 +381,7 @@
       <h2>Six rules for prompts that hold the room steady</h2>
       <p class="lede">Each rule exists because a render broke it. Examples are from the loft.</p>
     </div>
+    <details class="fold"><summary>Show the six rules</summary>
     <ol class="principles">
       <li><div><strong>Lock the shell first</strong><span>Generate the empty loft, then reuse its architecture block word for word in every "after" prompt. Consistency comes from repetition, not from asking the model to remember.</span></div></li>
       <li><div><strong>Write material and placement, not nouns</strong><span>"A leather sofa" produces any sofa. "84-inch cognac top-grain leather sofa with tapered walnut legs, centered on the brick wall" produces a checkable one.</span></div></li>
@@ -375,6 +390,7 @@
       <li><div><strong>Name what must not appear</strong><span>Negative constraints came from reading failures: exactly one window, no pouf, no striped pillows, no stainless. Each is a line that exists because a render broke the rule.</span></div></li>
       <li><div><strong>One image per generation</strong><span>The first attempt asked for three views in one collage and the model reinvented the room per panel. Generating A1 alone, then using it as a reference for the other views, keeps the room stable.</span></div></li>
     </ol>
+    </details>
   </section>
 
   <section id="audit">
@@ -601,12 +617,14 @@ Shot A1: Camera at the east wall looking west. Brick wall and kitchenette on the
       <h2>Suggested pieces</h2>
       <p class="lede" id="price-note"></p>
     </div>
+    <details class="fold"><summary>Show the shopping list</summary>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Zone</th><th>Piece</th><th>Suggested product</th><th class="n">Listed price</th></tr></thead>
         <tbody id="shop-body"></tbody>
       </table>
     </div>
+    </details>
   </section>
 
   <section id="next">
@@ -623,7 +641,12 @@ Shot A1: Camera at the east wall looking west. Brick wall and kitchenette on the
     <p class="callout">The app is a concept and is not built. The audit is still done by hand, so automating it is the open problem.</p>
   </section>
 
-  <footer>Khadijah Ellis &nbsp;·&nbsp; Austin, Texas &nbsp;·&nbsp; Healthcare IT</footer>
+  <footer>
+      <span>Khadijah Ellis · Austin, Texas · Healthcare IT</span>
+      <a href="mailto:khadijah.ellis@protonmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/khadijah-ellis-3a1a03b1/">LinkedIn</a>
+      <a href="https://github.com/klosetk">GitHub</a>
+    </footer>
 
 </main>
 </div>
@@ -780,5 +803,6 @@ Shot A1: Camera at the east wall looking west. Brick wall and kitchenette on the
 })();
 </script>
 
+<script src="../shared.js?v=1"></script>
 </body>
 </html>
