@@ -238,19 +238,51 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
-  .proof { list-style: none; max-width: 720px; margin: 32px auto 0; padding: 0; text-align: left;
-           border: 1px solid var(--hairline); border-radius: 14px; }
-  .proof li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 18px; padding: 15px 20px; font-size: .95rem; }
-  .proof li + li { border-top: 1px solid var(--hairline-2); }
-  @media (max-width: 600px) { .proof li { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="../theme.css?v=4">
-<link rel="stylesheet" href="../site-nav.css?v=3">
+<link rel="stylesheet" href="../rail.css?v=1">
 </head>
 <body>
+<div class="shell">
+
+  <header class="rail">
+    <div>
+      <p class="eyebrow">Austin, Texas · Healthcare IT</p>
+      <a class="name" href="../">Khadijah Ellis</a>
+      <p class="roles">AI Architect / IT Systems Engineer &amp; Administrator</p>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#intake">Lock the room</a>
+      <a href="#brief">Brief</a>
+      <a href="#strategy">Prompt</a>
+      <a href="#audit">Audit</a>
+      <a href="#template">Template</a>
+      <a href="#shell">Before</a>
+      <a href="#prompts">Prompts</a>
+      <a href="#final-output">Final Output</a>
+      <a href="#accuracy">Results</a>
+      <a href="#shopping">Shopping</a>
+      <a href="#next">Next</a>
+    </nav>
+    <div class="links">
+      <p class="eyebrow">More projects</p>
+      <a href="../">Portfolio home</a>
+      <a href="../encoder-gpt/">Encoder GPT on AWS</a>
+      <a href="../interior-design-system/" aria-current="page">Interior Design System</a>
+      <a href="https://github.com/klosetk/it-automation-portfolio">Architecture write-ups</a>
+    </div>
+    <div class="links">
+      <p class="eyebrow">Contact</p>
+      <a href="mailto:khadijah.ellis@protonmail.com">khadijah.ellis@protonmail.com</a>
+      <a href="https://www.linkedin.com/in/khadijah-ellis-3a1a03b1/">LinkedIn</a>
+      <a href="https://github.com/klosetk">github.com/klosetk</a>
+    </div>
+  </header>
+
 <main>
 
-  <header class="hero wrap">
+  <div class="intro">
     <p class="eyebrow">Case study &nbsp;·&nbsp; Prompt architecture &nbsp;·&nbsp; App concept</p>
     <h1>A repeatable system for AI interior design</h1>
     <p class="positioning">
@@ -258,26 +290,12 @@
       structured brief, prompts from it, and scores every render against it. Tested end to end on
       a 320 sq ft brick-and-timber loft.
     </p>
-    <ul class="proof">
-      <li><b>1. Brief</b><span>Six pillars define the design before any image is made.</span></li>
-      <li><b>2. Iterate</b><span>Three prompt iterations, each driven by an audit.</span></li>
-      <li><b>3. Score</b><span>The final render matched 91% of the brief (manual audit, 40 of 44 checks).</span></li>
-      <li><b>4. Shop</b><span><span id="m-count">19</span> pieces specified and shoppable in the loft case study.</span></li>
-    </ul>
-    <a class="back" href="../">&larr; Back to portfolio</a>
-  </header>
-
-  <nav class="sn-static wrap" aria-label="Navigation menu">
-    <div class="sn-card">
-      <div class="sn-head">
-        <p class="sn-title">Navigation menu</p>
-        <details class="sn-more"><summary>More projects</summary><div class="sn-drop"><a href="../"><strong>Portfolio home</strong><span class="d">IT automation, identity, and Jira administration</span></a><a href="../encoder-gpt/"><strong>Encoder GPT on AWS</strong><span class="d">AI platform: Bedrock, Lambda, Terraform</span></a><a href="./" aria-current="page"><strong>Interior Design System</strong><span class="d">AI prompt architecture, tested on a loft</span></a><a href="https://github.com/klosetk/it-automation-portfolio" target="_blank" rel="noopener noreferrer"><strong>Architecture write-ups</strong><span class="d">IT automation write-ups on GitHub</span></a></div></details>
-      </div>
-      <div class="sn-links"><a href="#problem">Problem</a><a href="#intake">Lock the room</a><a href="#brief">Brief</a><a href="#strategy">Prompt</a><a href="#audit">Audit</a><a href="#template">Template</a><a href="#shell">Before</a><a href="#prompts">Prompts</a><a href="#final-output">Final Output</a><a href="#accuracy">Results</a><a href="#shopping">Shopping</a><a href="#next">Next</a></div>
+    <div class="cta">
+      <a target="_blank" rel="noopener noreferrer" href="https://github.com/klosetk/klosetk.github.io/tree/main/interior-design-system">Source on GitHub</a>
     </div>
-  </nav>
+  </div>
 
-  <section class="wrap" id="problem">
+  <section id="problem">
     <div class="sec-head">
       <p class="eyebrow">The problem</p>
       <h2>Ask an image model for a room three times and you get three rooms</h2>
@@ -307,7 +325,7 @@
     </div>
   </div>
 
-  <section class="wrap" id="intake">
+  <section id="intake">
     <div class="sec-head">
       <p class="eyebrow">Step 1 &nbsp;·&nbsp; Lock the room</p>
       <h2>Fixed facts come from the floor plan, not from the model</h2>
@@ -327,7 +345,7 @@
     <p class="callout">Plans can carry addresses, names, and permit numbers. Redact them before a plan is shown publicly.</p>
   </section>
 
-  <section class="wrap" id="brief">
+  <section id="brief">
     <div class="sec-head">
       <p class="eyebrow">Step 2 &nbsp;·&nbsp; Write the brief</p>
       <h2>Six pillars, filled in before any image is generated</h2>
@@ -343,7 +361,7 @@
     </div>
   </section>
 
-  <section class="wrap" id="strategy">
+  <section id="strategy">
     <div class="sec-head">
       <p class="eyebrow">Step 3 &nbsp;·&nbsp; Prompt from the brief</p>
       <h2>Six rules for prompts that hold the room steady</h2>
@@ -359,7 +377,7 @@
     </ol>
   </section>
 
-  <section class="wrap" id="audit">
+  <section id="audit">
     <div class="sec-head">
       <p class="eyebrow">Step 4 &nbsp;·&nbsp; Audit the render</p>
       <h2>Score every render against the brief, then patch</h2>
@@ -377,7 +395,7 @@
     </ol>
   </section>
 
-  <section class="wrap" id="template">
+  <section id="template">
     <div class="sec-head">
       <p class="eyebrow">Template</p>
       <h2>The reusable brief</h2>
@@ -426,7 +444,7 @@
     </div>
   </div>
 
-  <section class="wrap" id="shell">
+  <section id="shell">
     <div class="sec-head">
       <p class="eyebrow">Case study &nbsp;·&nbsp; Before</p>
       <h2>The shell: ground truth that never changes</h2>
@@ -449,7 +467,7 @@
     <p class="caption">This shell was written from a description, not a drawing.</p>
   </section>
 
-  <section class="wrap" id="prompts">
+  <section id="prompts">
     <div class="sec-head">
       <p class="eyebrow">Case study &nbsp;·&nbsp; Prompts</p>
       <h2>The loft's prompts, word for word</h2>
@@ -482,7 +500,7 @@ Shot A1: Camera at the east wall looking west. Brick wall and kitchenette on the
     </details>
   </section>
 
-  <section class="wrap" id="final-output">
+  <section id="final-output">
     <div class="sec-head">
       <p class="eyebrow">Case study &nbsp;·&nbsp; After</p>
       <h2>Final Output</h2>
@@ -512,7 +530,7 @@ Shot A1: Camera at the east wall looking west. Brick wall and kitchenette on the
     </p>
   </section>
 
-  <section class="wrap" id="accuracy">
+  <section id="accuracy">
     <div class="sec-head">
       <p class="eyebrow">Case study &nbsp;·&nbsp; Results</p>
       <h2>How closely the final render follows the brief</h2>
@@ -577,7 +595,7 @@ Shot A1: Camera at the east wall looking west. Brick wall and kitchenette on the
     </p>
   </section>
 
-  <section class="wrap" id="shopping">
+  <section id="shopping">
     <div class="sec-head">
       <p class="eyebrow">Case study &nbsp;·&nbsp; Shopping list</p>
       <h2>Suggested pieces</h2>
@@ -591,7 +609,7 @@ Shot A1: Camera at the east wall looking west. Brick wall and kitchenette on the
     </div>
   </section>
 
-  <section class="wrap" id="next">
+  <section id="next">
     <div class="sec-head">
       <p class="eyebrow">Next</p>
       <h2>From a skill to an app</h2>
@@ -605,18 +623,12 @@ Shot A1: Camera at the east wall looking west. Brick wall and kitchenette on the
     <p class="callout">The app is a concept and is not built. The audit is still done by hand, so automating it is the open problem.</p>
   </section>
 
-  <footer class="wrap">
-    <span class="name">Khadijah Ellis</span>
-    <span class="meta">
-      <a href="../">Portfolio</a>
-      <a href="https://github.com/klosetk/klosetk.github.io/tree/main/interior-design-system">Source on GitHub</a>
-      <span>Interior concept, 2026</span>
-    </span>
-  </footer>
+  <footer>Khadijah Ellis &nbsp;·&nbsp; Austin, Texas &nbsp;·&nbsp; Healthcare IT</footer>
 
 </main>
+</div>
 
-<script src="../site-nav.js?v=3"></script>
+<script src="../rail.js?v=1"></script>
 <script>
 (function () {
   var W = 1536, H = 1024;
@@ -673,8 +685,12 @@ Shot A1: Camera at the east wall looking west. Brick wall and kitchenette on the
     var cx = b.left - s.left + b.width / 2, cy = b.top - s.top + b.height / 2;
     var x = cx + 22;
     if (x + cw > s.width - 8) x = cx - 22 - cw;
-    if (x < 8) x = 8;
     var y = Math.max(8, Math.min(cy - 30, s.height - ch - 8));
+    if (x < 8) {
+      // No room on either side: sit below or above the marker so it stays clickable.
+      x = Math.max(8, Math.min(cx - cw / 2, s.width - cw - 8));
+      y = cy + 22 + ch <= s.height || cy - 22 - ch < 0 ? cy + 22 : cy - 22 - ch;
+    }
     card.style.left = x + 'px';
     card.style.top = y + 'px';
   }
@@ -699,7 +715,6 @@ Shot A1: Camera at the east wall looking west. Brick wall and kitchenette on the
   function build(data) {
     items = data.items;
     items.forEach(function (it) { byId[it.id] = it; });
-    document.getElementById('m-count').textContent = items.length;
     document.getElementById('price-note').textContent = data.priceNote;
 
     items.forEach(function (it) {

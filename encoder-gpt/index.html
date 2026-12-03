@@ -299,19 +299,49 @@
     .try { grid-template-columns: 1fr; }
     .try-in { border-right: 0; border-bottom: 1px solid var(--hairline); }
   }
-  .proof { list-style: none; max-width: 720px; margin: 32px auto 0; padding: 0; text-align: left;
-           border: 1px solid var(--hairline); border-radius: 14px; }
-  .proof li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 18px; padding: 15px 20px; font-size: .95rem; }
-  .proof li + li { border-top: 1px solid var(--hairline-2); }
-  @media (max-width: 600px) { .proof li { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="../theme.css?v=4">
-<link rel="stylesheet" href="../site-nav.css?v=3">
+<link rel="stylesheet" href="../rail.css?v=1">
 </head>
 <body>
+<div class="shell">
+
+  <header class="rail">
+    <div>
+      <p class="eyebrow">Austin, Texas · Healthcare IT</p>
+      <a class="name" href="../">Khadijah Ellis</a>
+      <p class="roles">AI Architect / IT Systems Engineer &amp; Administrator</p>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#bedrock">Bedrock</a>
+      <a href="#lambda">Lambda</a>
+      <a href="#terraform">Terraform</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#agent">On-call agent</a>
+      <a href="#case-notes">Case notes</a>
+      <a href="#drift">Drift</a>
+      <a href="#next">Next</a>
+    </nav>
+    <div class="links">
+      <p class="eyebrow">More projects</p>
+      <a href="../">Portfolio home</a>
+      <a href="../encoder-gpt/" aria-current="page">Encoder GPT on AWS</a>
+      <a href="../interior-design-system/">Interior Design System</a>
+      <a href="https://github.com/klosetk/it-automation-portfolio">Architecture write-ups</a>
+    </div>
+    <div class="links">
+      <p class="eyebrow">Contact</p>
+      <a href="mailto:khadijah.ellis@protonmail.com">khadijah.ellis@protonmail.com</a>
+      <a href="https://www.linkedin.com/in/khadijah-ellis-3a1a03b1/">LinkedIn</a>
+      <a href="https://github.com/klosetk">github.com/klosetk</a>
+    </div>
+  </header>
+
 <main>
 
-  <header class="hero wrap">
+  <div class="intro">
     <p class="eyebrow">Case chart &nbsp;·&nbsp; AI platform engineering &nbsp;·&nbsp; Healthcare</p>
     <h1>From a chatbot prototype to a production AI platform</h1>
     <p class="positioning">
@@ -320,38 +350,13 @@
       rebuild: Bedrock behind automatic PHI redaction, every resource in Terraform, deploys that
       must pass an accuracy gate, and an on-call AI agent allowed exactly one action: roll back.
     </p>
-    <div class="chart-id" aria-label="Chart header">
-      <span><b>PATIENT</b><span class="hot" style="padding:0;border:0">ENCODER GPT</span></span>
-      <span><b>COMPUTE</b>AWS Lambda</span>
-      <span><b>MODELS</b>Bedrock</span>
-      <span><b>IaC</b>Terraform</span>
-      <span><b>REGION</b>us-east-2</span>
-    </div>
-    <div><span class="status live">Live on AWS (us-east-2)</span></div>
-    <ul class="proof">
-      <li><b>No stored keys</b><span>Access is through IAM roles only. No API keys in code or config.</span></li>
-      <li><b>Accuracy gate</b><span>A new version must reach 85% eval accuracy before it gets any traffic.</span></li>
-      <li><b>Limited agent</b><span>The on-call agent has one write permission: roll back.</span></li>
-      <li><b>Real debugging</b><span>Four deployment blockers diagnosed and fixed in code.</span></li>
-    </ul>
     <div class="cta">
       <a href="https://github.com/klosetk/encoder-gpt" target="_blank" rel="noopener noreferrer">View the code on GitHub &rarr;</a>
       <a href="https://github.com/klosetk/encoder-gpt/blob/main/RUNBOOK.md" target="_blank" rel="noopener noreferrer">Read the runbook</a>
     </div>
-    <a class="back" href="../">&larr; Back to portfolio</a>
-  </header>
+  </div>
 
-  <nav class="sn-static wrap" aria-label="Navigation menu">
-    <div class="sn-card">
-      <div class="sn-head">
-        <p class="sn-title">Navigation menu</p>
-        <details class="sn-more"><summary>More projects</summary><div class="sn-drop"><a href="../"><strong>Portfolio home</strong><span class="d">IT automation, identity, and Jira administration</span></a><a href="./" aria-current="page"><strong>Encoder GPT on AWS</strong><span class="d">AI platform: Bedrock, Lambda, Terraform</span></a><a href="../interior-design-system/"><strong>Interior Design System</strong><span class="d">AI prompt architecture, tested on a loft</span></a><a href="https://github.com/klosetk/it-automation-portfolio" target="_blank" rel="noopener noreferrer"><strong>Architecture write-ups</strong><span class="d">IT automation write-ups on GitHub</span></a></div></details>
-      </div>
-      <div class="sn-links"><a href="#problem">Problem</a><a href="#architecture">Architecture</a><a href="#bedrock">Bedrock</a><a href="#lambda">Lambda</a><a href="#terraform">Terraform</a><a href="#pipeline">Pipeline</a><a href="#agent">On-call agent</a><a href="#case-notes">Case notes</a><a href="#drift">Drift</a><a href="#next">Next</a></div>
-    </div>
-  </nav>
-
-  <section class="wrap" id="problem">
+  <section id="problem">
     <div class="sec-head">
       <p class="eyebrow">Chief complaint</p>
       <h2>The prototype worked. It just wasn't safe to run.</h2>
@@ -372,7 +377,7 @@
     </div>
   </section>
 
-  <section class="wrap" id="try">
+  <section id="try">
     <div class="sec-head">
       <p class="eyebrow">Try it &nbsp;·&nbsp; Demo</p>
       <h2>Describe a visit, get codes back</h2>
@@ -392,7 +397,7 @@
     </div>
   </section>
 
-  <section class="wrap" id="architecture">
+  <section id="architecture">
     <div class="sec-head">
       <p class="eyebrow">Chart 2 &nbsp;·&nbsp; Architecture</p>
       <h2>One request, end to end</h2>
@@ -401,7 +406,7 @@
     <figure class="chart"><picture><source media="(prefers-color-scheme: dark)" srcset="img/architecture-dark.svg"><img src="img/architecture-light.svg" alt="Architecture: a client request goes to AWS Lambda, which redacts PHI, embeds with Titan, retrieves ICD-10 candidates from S3, and reasons with Claude on Bedrock. CloudWatch monitors it, and the Fleet Ops Agent can roll back." loading="lazy" width="1200"></picture></figure>
   </section>
 
-  <section class="wrap" id="bedrock">
+  <section id="bedrock">
     <div class="sec-head">
       <p class="eyebrow">DX-05 &nbsp;·&nbsp; Amazon Bedrock</p>
       <h2>How the AI picks a code</h2>
@@ -416,7 +421,7 @@
     </ol>
   </section>
 
-  <section class="wrap" id="lambda">
+  <section id="lambda">
     <div class="sec-head">
       <p class="eyebrow">DX-03 &nbsp;·&nbsp; AWS Lambda</p>
       <h2>Serverless where it fits, a server where it doesn't</h2>
@@ -428,7 +433,7 @@
     </div>
   </section>
 
-  <section class="wrap" id="terraform">
+  <section id="terraform">
     <div class="sec-head">
       <p class="eyebrow">RX &nbsp;·&nbsp; Terraform</p>
       <h2>Every resource is code</h2>
@@ -445,7 +450,7 @@
     </dl>
   </section>
 
-  <section class="wrap" id="pipeline">
+  <section id="pipeline">
     <div class="sec-head">
       <p class="eyebrow">TX &nbsp;·&nbsp; Delivery pipeline</p>
       <h2>Trust built into the system, not into reviewers</h2>
@@ -454,7 +459,7 @@
     <figure class="chart"><picture><source media="(prefers-color-scheme: dark)" srcset="img/pipeline-dark.svg"><img src="img/pipeline-light.svg" alt="Delivery pipeline: pull request checks, then build, publish, eval gate, canary, and bake, ending in promote or roll back." loading="lazy" width="1200"></picture></figure>
   </section>
 
-  <section class="wrap" id="agent">
+  <section id="agent">
     <div class="sec-head">
       <p class="eyebrow">DX-08 &nbsp;·&nbsp; On-call agent</p>
       <h2>An AI that operates the service, with one permission to change it</h2>
@@ -468,7 +473,7 @@
     <p class="callout"><strong>The safety model:</strong> the agent's instructions say what it should do; IAM decides what it can do. It has read-only access plus one write, moving the <code>live</code> alias, and an explicit deny blocks code, IAM, and storage changes. No SSH, no open ports, no stored keys.</p>
   </section>
 
-  <section class="wrap" id="case-notes">
+  <section id="case-notes">
     <div class="sec-head">
       <p class="eyebrow">Case notes</p>
       <h2>Four problems I diagnosed while deploying it</h2>
@@ -488,7 +493,7 @@
     <p class="callout">The last one was caught by reasoning about how the code actually fails, before it hid a real incident.</p>
   </section>
 
-  <section class="wrap" id="drift">
+  <section id="drift">
     <div class="sec-head">
       <p class="eyebrow">Vitals &nbsp;·&nbsp; Drift</p>
       <h2>Treating drift as a deployment problem</h2>
@@ -501,7 +506,7 @@
     </div>
   </section>
 
-  <section class="wrap" id="next">
+  <section id="next">
     <div class="sec-head">
       <p class="eyebrow">Plan</p>
       <h2>Next</h2>
@@ -513,16 +518,10 @@
     </ol>
   </section>
 
-  <footer class="wrap">
-    <span class="name">Khadijah Ellis</span>
-    <span class="meta">
-      <a href="../">Portfolio</a>
-      <a href="https://github.com/klosetk/encoder-gpt">Source on GitHub</a>
-      <span>AI platform case study, 2026</span>
-    </span>
-  </footer>
+  <footer>Khadijah Ellis &nbsp;·&nbsp; Austin, Texas &nbsp;·&nbsp; Healthcare IT</footer>
 
 </main>
+</div>
 
 <script>
 (() => {
@@ -639,6 +638,6 @@
   }).catch(() => {});
 })();
 </script>
-<script src="../site-nav.js?v=3"></script>
+<script src="../rail.js?v=1"></script>
 </body>
 </html>
