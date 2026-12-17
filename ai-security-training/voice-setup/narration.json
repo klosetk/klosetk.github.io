@@ -1,0 +1,115 @@
+{
+  "_about": "Instructor voiceover scripts. One entry per deck slide, keyed by slide id. Each has a 'body' (teach the idea, don't read the slide) and a 'bridge' (hand off to what's next). The SCORM build concatenates paired slides and keeps only the second bridge — see NARRATION_MAP in build.py. Target pace ~150 wpm; most entries run 25-45 seconds.",
+
+  "_voiceDirection": "Warm, unhurried, second person. An experienced colleague walking you through it, not a compliance video. Never read a bullet aloud verbatim — name the idea behind it. Where a figure appears on screen, say it in words ('most employees', 'a few seconds of audio') rather than reciting the digits, so the audio survives the annual figures refresh without re-recording.",
+
+  "cover": {
+    "body": "Welcome. The next twelve minutes cover four ways attackers are using AI right now — and for each one, you'll see the work version and the home version side by side. That pairing isn't padding. It's there because the same technique gets pointed at both, and the thing that protects you is the same in both. You don't need a technical background for any of this.",
+    "bridge": "Let's start with what you'll walk away able to do."
+  },
+
+  "objectives": {
+    "body": "Five things. Notice that only the first one is about recognising anything. The other four are about what you do — and that's deliberate. This course isn't trying to make you better at spotting fakes, because spotting fakes is exactly the skill AI has taken away from all of us. It's trying to give you a handful of habits that work whether or not you noticed anything was wrong.",
+    "bridge": "To see why that matters, we need to talk about what actually changed."
+  },
+
+  "shift": {
+    "body": "Here's the thing that actually changed. Every cue you were ever taught — bad grammar, generic greetings, clumsy formatting — none of those were signs of danger. They were signs the attack was cheap. Writing a convincing, targeted lure used to cost somebody most of a working day. It now costs minutes, and the large majority of phishing email shows signs of AI assistance. So fluency tells you nothing. Hold on to the line on the right, because everything else in this course hangs off it: if a signal is cheap to fake, it cannot authenticate anything. And one more thing before we go on — some of what follows will describe something you've already done. Nearly everyone has. That's not what this is about.",
+    "bridge": "So let's look at the first place it shows up: your inbox."
+  },
+
+  "m1": {
+    "body": "Vector one: AI-written phishing and payment fraud. The shape of this is a message from a vendor your company genuinely uses, quoting a real invoice number against a real project timeline. Everything in it is accurate — because accurate context is the first thing an attacker gathers. Everything except the bank account.",
+    "bridge": "Which raises the obvious question: if you can't tell by looking, what do you actually do?"
+  },
+
+  "m1-tracks": {
+    "body": "At work, the answer is procedural rather than perceptual — and notice who performs it. A change to payment details goes to Accounts Payable to be checked against the number already on file. Not you, and never a number supplied in the message. Your job is to route it. Treat urgency itself as a signal, because real finance processes survive being verified. And keep multi-factor authentication on — it still stops most account attacks — but know its limit: adversary-in-the-middle kits capture your session after you approve the prompt. Security keys and passkeys are the versions that hold. At home, the same mechanic arrives as a text from your bank's real number. One rule covers it: never use a link in a message to reach a financial account. Open the app yourself.",
+    "bridge": "Now, phishing at least arrives in writing. The next one arrives in a voice you recognise."
+  },
+
+  "m2": {
+    "body": "Vector two: deepfakes and voice cloning. A familiar voice is no longer proof you're talking to someone you know. A few seconds of audio from a public video is enough. And watch for the structural feature that both versions of this attack share — secrecy is written into the pretext on purpose, so that you can't do the one thing that would end it, which is ask somebody else.",
+    "bridge": "Here's how that plays out, and what breaks it."
+  },
+
+  "m2-tracks": {
+    "body": "At work it's a video call where a senior executive asks you to push a confidential payment through. The request for secrecy is the red flag — not the payment. Real executives expect controls to apply to them, and escalating to a second approver is never insubordination. At home it's a call in a family member's voice, distressed, asking for money, asking you not to tell anyone. Two defences, and you can set both up today. Agree a family safe-word — though be honest with yourself about what it proves, because somebody genuinely panicking may forget it. And hang up and call back on the number you already have. If they answer, you're done. If they don't, call another family member before you do anything else. Never the number that called you.",
+    "bridge": "Those first two are attacks aimed at you. The next one has no attacker in it at all."
+  },
+
+  "m3": {
+    "body": "Vector three, and by a wide margin the most common: what gets put into AI tools. There's no alert here, no adversary, and the work gets done sooner. But the data has left every system your organisation controls — and in a personal account it may sit outside retention, deletion and audit entirely. The figures on screen are the scale of it. Most employees now use AI at work, and most of them reach it through an account the company doesn't own.",
+    "bridge": "So what's actually safe to paste?"
+  },
+
+  "m3-tracks": {
+    "body": "At work: use the approved assistant. Approval isn't bureaucracy — it's the contract and retention terms behind the tool, which is what decides what happens to your data after you close the tab. Never put regulated data into a consumer account. But the third point is the one that matters most, and it's the reason this isn't a telling-off: if the approved tool is too slow or can't do what you need, file that with the IT Service Desk. That gap is the actual root cause, and no amount of training will out-compete a tool that's genuinely faster. At home, the same instinct shows up when you upload a document to get help reading it. Redact first — crop the names, the numbers, the addresses. The tool almost never needs them to answer your real question.",
+    "bridge": "One left, and it's the newest. This time the target isn't you — it's your assistant."
+  },
+
+  "m4": {
+    "body": "Vector four. An AI agent can't reliably tell your instructions apart from instructions hidden inside the thing it just read. You ask it to summarise a document, and concealed in that document — white text, a comment, a footer — is an instruction telling it to find credentials or email a file. To the model, both arrived the same way. That's prompt injection, and it's a factor in most of the categories in OWASP's current agentic risk list.",
+    "bridge": "What makes it serious is permission. Here's what to do about that."
+  },
+
+  "m4-tracks": {
+    "body": "An assistant that can only talk can only be made to lie to you. An agent with inbox and file access can be made to act. So where you get a choice, grant the narrowest access that does the job — and on a managed device you often don't get that choice, so it goes to the IT Service Desk. Then this: treat unexpected agent behaviour as a security event, not a bug. The instinct when software misbehaves is to shrug and retry. Resist it. At home, the same thing — how much a tool is permitted to do — shows up in browser extensions that ask to read and change everything on every site you visit. Read what you're granting. Remove what you no longer use.",
+    "bridge": "That's all four. Now let's pull them into something you can actually carry around."
+  },
+
+  "habits": {
+    "body": "If you forget everything else, keep this. You will not out-detect this threat. Detection was the old defence, and AI took it away — no amount of squinting at an email gives it back. What replaces it is four habits. Verify out-of-band. Treat urgency plus secrecy as the signature. Mind what you feed it. Limit what it can do. Notice what those four have in common: not one of them asks you to correctly identify a fake. That's why they'll still work against whatever comes next. But be straight about the limits, which is the box at the bottom. None of this makes you immune.",
+    "bridge": "Which is exactly why there's a fifth habit — and it's the one that rescues the other four when they fail."
+  },
+
+  "reporting": {
+    "body": "Report early. Report the same working day you notice, and if you're not certain it's real, report it anyway — unsure reports are the cheapest thing a security team handles. The reason is timing: a fraudulent payment can sometimes be recalled within hours, and after that, rarely. So speed matters far more than certainty. Four steps. Stop. Preserve it — don't delete it before you've reported. Report it. And if you've already acted — clicked, paid, shared something — report it immediately anyway. That's the case where speed matters most, and it's the case where people hesitate out of embarrassment. Please don't.",
+    "bridge": "Let's see how all of that holds up against one real scenario."
+  },
+
+  "check": {
+    "body": "An email from a vendor you work with regularly. Correct invoice number, correct project timeline, flawless writing — and a request to change their bank details before Friday's payment run. What decides your response? The usual answers are the writing quality, the accurate details, the matching sender address. Every one of those can be produced or spoofed, and a compromised address looks perfectly correct. What should decide it is the category of request. A change to payment details triggers verification against the number already on file, regardless of how the message reads. That's the whole course in one answer — the control attaches to what's being asked, not to how convincing it looks.",
+    "bridge": "One last thing to take with you."
+  },
+
+  "close": {
+    "body": "You are not expected to spot the fake. You are expected to check the channel. If the four habits are the method, that sentence is the mindset underneath them — and it's a genuine relief once you accept it, because spotting fakes was a contest you were going to lose. Verify out-of-band. Treat urgency and secrecy as the signature. Mind what you feed it. Limit what it can do. And when something feels wrong, say so early, before you're sure. That's the whole ask.",
+    "bridge": "Thanks for your time. The last screen has the sources, if you want to check any of the figures yourself."
+  },
+
+  "sources": {
+    "body": "Everything quantitative in this course comes from the sources listed here, and every figure is dated rather than presented as timeless. Two are deliberately caveated — the AI-assisted phishing share is single-vendor telemetry, and the voice-cloning figure has drifted downward since it was published. If you're adapting this course, the department names throughout are generic and live in a single config block.",
+    "bridge": "That's everything. Thanks again."
+  },
+
+  "cp1": {
+    "body": "Before we move on, two things from your actual queue. For each one you choose: act on it, verify it first, or report it. One thing worth knowing going in — one of these two is completely legitimate, and acting on it is the right answer. If your response to everything is report it, the security desk drowns and real incidents get buried. So what's being practised isn't suspicion. It's which response actually fits.",
+    "bridge": "There's feedback on both, whichever way you go."
+  },
+
+  "cp2": {
+    "body": "Same decision, two different channels this time — one a phone call, one an invoice. And again, one of them is entirely routine.",
+    "bridge": ""
+  },
+
+  "cp3": {
+    "body": "This one's a different shape. Four things somebody wants summarised, and the only question is whether each can go into a consumer AI account. Two can. Knowing which is as much a part of the skill as knowing which can't — because a rule of 'never paste anything' is the rule people quietly stop following.",
+    "bridge": ""
+  },
+
+  "cp4": {
+    "body": "One item. Read carefully what the assistant actually did, rather than what it said.",
+    "bridge": ""
+  },
+
+  "cp5": {
+    "body": "Last one, and it's the hardest in the course — not because it's subtle, but because of what it asks you to do when you're the one who made the mistake.",
+    "bridge": ""
+  },
+
+  "results": {
+    "body": "That's your score across both sections — the queue and the questions. If you passed, the four habits and the reporting steps are worth keeping somewhere you'll see them again. If you didn't, nothing is lost: a retake draws a different set of questions, one for each objective, and getting it wrong here costs nothing at all. Which is rather the point of practising it here rather than finding out later.",
+    "bridge": ""
+  }
+}

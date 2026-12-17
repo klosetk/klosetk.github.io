@@ -1,0 +1,179 @@
+{
+  "_about": "Pre-authored questions and answers, one set per e-learning screen, surfaced by the floating '?' affordance. Everything here is written in advance and in the instructor's voice — nothing is generated at runtime, so the course cannot say anything the author did not approve. Answers may also be voiced: drop audio/<screen>-q<n>.mp3 and the player appears automatically.",
+
+  "_voiceDirection": "Same voice as the narration — warm, direct, second person. Answer the real question, including when the honest answer is 'yes, that is inconvenient'. Never invent policy; where the answer depends on the organization, say so and point at the department.",
+
+  "intro": [
+    {
+      "q": "Do I need a technical background for this?",
+      "a": "No. Nothing in this course asks you to understand how any of these tools work internally. Every single thing you'll be asked to do is a decision about a message or a request — route it, check it, report it. If you can tell the difference between an email asking for money and an email asking for a document review, you have everything you need."
+    },
+    {
+      "q": "What if I've already fallen for something like this?",
+      "a": "Then you're in extremely good company, and this course is not here to make you feel worse about it. Attacks of this kind are now convincing enough that falling for one tells you nothing about your judgement. What matters is what happens next, and there's a whole section on that near the end. Reporting it is not held against you."
+    },
+    {
+      "q": "Why does every section have a work half and a home half?",
+      "a": "Because the same technique gets pointed at both, and separating them would mean teaching you the same defence twice under different names. The voice cloning that targets a finance team is the voice cloning that targets a grandparent. Seeing them side by side is what makes the underlying habit stick."
+    }
+  ],
+
+  "m0": [
+    {
+      "q": "If I can't trust how a message reads, what can I trust?",
+      "a": "The channel, not the content. If a request arrives asking for money, credentials or data, you confirm it through a different route than the one it came in on — a number you already had, an app you opened yourself, a person you walked over to. That check works regardless of how convincing the original was, which is the entire point."
+    },
+    {
+      "q": "Does this mean the old training was wrong?",
+      "a": "It wasn't wrong, it expired. Looking for bad grammar genuinely worked when producing good grammar cost an attacker real effort. What changed is the cost, not the advice's logic. The honest framing is that the old cues were always proxies for effort, and effort stopped being scarce."
+    },
+    {
+      "q": "Is this actually happening, or is it hype?",
+      "a": "It's measured. The FBI's annual crime report added a dedicated AI section for the first time in twenty-five years, and the Verizon breach report now tracks shadow AI as a top-three insider action. The last screen lists every source with a date, so you can check any figure in this course yourself."
+    }
+  ],
+
+  "m1": [
+    {
+      "q": "What if Accounts Payable is closed and the deadline is today?",
+      "a": "Then the payment waits. That feels uncomfortable, and it's meant to — urgency is the pressure the attack is built on. A genuine vendor will still be there tomorrow and a genuine invoice survives a day's delay. If something truly cannot wait, that's a reason to escalate it to someone with authority, not a reason to skip the check."
+    },
+    {
+      "q": "The sender address matched exactly. Doesn't that prove something?",
+      "a": "Unfortunately not. An address can be spoofed, and a genuine mailbox can be compromised — in which case the message really is from that address and still isn't from that person. A matching address is the thing you'd expect to see in both the real case and the attack, which means it can't tell them apart."
+    },
+    {
+      "q": "Isn't multi-factor authentication supposed to stop this?",
+      "a": "Keep it on — it still stops the large majority of account attacks, and nothing here is an argument against it. But it has a specific limit worth knowing: adversary-in-the-middle kits capture your live session after you approve the prompt, so a code or a push approval can be satisfied and the attacker still gets in. Security keys and passkeys are the versions that hold."
+    }
+  ],
+
+  "m2": [
+    {
+      "q": "What if I don't have a safe-word set up yet?",
+      "a": "Then the call-back is doing all the work, and it's the stronger of the two anyway. Hang up and dial the number you already have. If they answer, you're done. If they don't, call another family member before you do anything else. Then set the safe-word up this week — it takes one conversation."
+    },
+    {
+      "q": "Can't I tell a deepfake if I listen or look closely enough?",
+      "a": "Sometimes, and that's exactly why it's dangerous to rely on. Artifacts are getting rarer, and a caller who sounds slightly off is easily explained away by a bad line or genuine distress. Worse, feeling confident you'd spot one is what stops people doing the check that actually works."
+    },
+    {
+      "q": "What if it really is my relative and I waste time calling back?",
+      "a": "You lose about thirty seconds and they get a second call from someone who cares. That's the whole cost. Weigh it against the alternative, which is sending money to a stranger — and notice that the attack's 'don't tell anyone' instruction exists precisely to make those thirty seconds feel impossible."
+    }
+  ],
+
+  "m3": [
+    {
+      "q": "What counts as regulated data, exactly?",
+      "a": "Health records, payment data, anything that identifies a person, credentials and keys, and unreleased code — plus whatever your organization classifies as Confidential or Restricted, which is the list that actually binds you. If you're unsure about a specific document, that uncertainty is itself the answer: don't paste it, and ask."
+    },
+    {
+      "q": "The approved tool is genuinely worse. What am I supposed to do?",
+      "a": "Use it, and then file the gap with the IT Service Desk — and that second half is not a formality. A slow approved tool is the root cause of nearly every shadow AI incident, because no amount of training out-competes a tool that's faster. Your complaint is the mechanism that fixes it for everyone."
+    },
+    {
+      "q": "I've already pasted something I shouldn't have. What now?",
+      "a": "Report it, the same way you'd report anything else in this course. It is not treated as misconduct, it's treated as an exposure with a known scope — which is far better than an exposure nobody knows about. Deleting the conversation afterwards doesn't remove the data from the other side, so it isn't a substitute."
+    }
+  ],
+
+  "m4": [
+    {
+      "q": "How would I even know an assistant had been injected?",
+      "a": "By what it does, not by what it says. The signal is an assistant taking an action you didn't ask for — queuing a message, opening a file, reaching an address you never mentioned. You don't need to detect the hidden instruction. You need to notice the unrequested action and treat it as a security event."
+    },
+    {
+      "q": "Isn't this the vendor's problem to fix?",
+      "a": "Partly, yes, and your security team may well raise it with them. But prompt injection isn't a bug with a patch pending — it comes from a model being unable to tell instructions from content, which is a property of how these systems read. So the practical defence is permission: what the tool is allowed to do when it's confused."
+    },
+    {
+      "q": "Does this mean I shouldn't use AI assistants?",
+      "a": "No, and avoiding them tends to backfire — people route around the restriction into personal accounts, which is worse. Use them, with the narrowest access that does the job and a human approval step in front of anything consequential: sending, paying, deleting, publishing."
+    }
+  ],
+
+  "s1": [
+    {
+      "q": "Which habit matters most, if I only remember one?",
+      "a": "Verify out-of-band. It's the one that covers the two most expensive attacks in this course, and it's the only one that works while you're actively being fooled — it doesn't require you to have noticed anything. If you remember a single sentence from today, make it: check the channel, not the content."
+    },
+    {
+      "q": "Won't verifying make me look like I don't trust people?",
+      "a": "It can feel that way the first time, which is why the course is explicit that escalating is never insubordination. The fix is cultural rather than personal: when checking is what everyone does, it stops being a comment on anyone. Senior people who understand the risk tend to be pleased, not offended."
+    },
+    {
+      "q": "This feels like a lot to remember.",
+      "a": "It's four habits and one rule, and you don't need to recall them under pressure — they attach to categories of request, not to moments of suspicion. Money, credentials or data? Verify. Being rushed and asked to keep quiet? That's the signature. The rest is really just those two."
+    }
+  ],
+
+  "r1": [
+    {
+      "q": "What actually happens after I report something?",
+      "a": "Someone triages it, usually quickly. If it's nothing, it's closed and you'll likely hear little more. If it's real, they'll contain it — which can mean recalling a payment, resetting a session, or warning everyone else who got the same message. Your report is often the first sign of a campaign hitting other people."
+    },
+    {
+      "q": "What if I report something and it turns out to be nothing?",
+      "a": "That's a normal, expected, inexpensive outcome, and it is explicitly fine. A false alarm costs a few minutes of a triage queue. A missed real one can cost a great deal more. Any security team would rather have ten unnecessary reports than miss the eleventh."
+    },
+    {
+      "q": "I clicked something weeks ago. Is it too late to say anything?",
+      "a": "Late is still worth reporting. The first hours matter most for recovering money, but an account that may have been compromised is worth knowing about whenever you find out — attackers often sit quietly for a long time, so 'nothing happened' isn't evidence that nothing happened."
+    }
+  ],
+
+  "cp1": [
+    {
+      "q": "Does this count toward my score?",
+      "a": "Yes — the checkpoints and the final questions are scored together into one result. Getting something wrong here is useful rather than costly, though, because every item explains itself afterwards. And if you don't pass overall, you can retake."
+    },
+    {
+      "q": "What if I get them wrong?",
+      "a": "Then you'll have learned the most from them. These are deliberately harder than they look, and the legitimate items catch almost everyone first time — because a course about threats primes you to see threats everywhere. That reflex is exactly what the checkpoints are for."
+    }
+  ],
+
+  "cp3": [
+    {
+      "q": "Why is this one different from the others?",
+      "a": "Because the triage question — act, verify, or report — doesn't fit a decision about what to paste. Nobody verifies a contract out-of-band before summarising it. The question here is only whether the content can leave controlled systems, so the options match that."
+    },
+    {
+      "q": "What if I'm not sure which bin something goes in?",
+      "a": "Then treat the uncertainty as the answer and don't paste it into a consumer account. Use the approved assistant, which has the contractual terms behind it, or ask. The cases worth thinking hard about are rarer than they feel — most documents are obviously one or the other."
+    }
+  ],
+
+  "cp5": [
+    {
+      "q": "Why is this the hardest one?",
+      "a": "Because it's the only item where you're the one who made the mistake, and that changes what people do. The technical answer is easy — report it. The difficulty is the embarrassment, which is exactly why the course says plainly that reporting is not held against you."
+    }
+  ],
+
+  "a1": [
+    {
+      "q": "How many questions, and what's the pass mark?",
+      "a": "Five questions, one drawn for each learning objective, and eighty percent across both this and the practice queue. Because one question covers each objective, you can't pass by being strong in one area and absent in another."
+    },
+    {
+      "q": "What happens if I don't pass?",
+      "a": "You retake it, and the retake draws a different set of questions — so it's not a memory test of the answers you just saw. There's no penalty and no limit. Reviewing the sections in between is worth more than guessing again straight away."
+    }
+  ],
+
+  "results": [
+    {
+      "q": "Can I come back to the material later?",
+      "a": "Yes. The slide deck version of this course works well as a reference, and the four habits plus the reporting steps are the parts worth keeping somewhere you'll see them again. If your LMS supports it, this course also remembers where you left off."
+    }
+  ],
+
+  "sources": [
+    {
+      "q": "How current are these figures?",
+      "a": "Each one carries the date it was published. The FBI and Verizon reports refresh annually in spring, and two figures are deliberately caveated — the AI-phishing share is single-vendor telemetry, and the voice-cloning duration has drifted downward since it was published. Everything is sourced so you can check it rather than take it on trust."
+    }
+  ]
+}

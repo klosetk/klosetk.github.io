@@ -1,0 +1,423 @@
+{
+  "meta": {
+    "title": "AI and You: Staying Vigilant in the Age of Synthetic Threats",
+    "shortTitle": "AI Security Awareness",
+    "version": "1.1",
+    "durationSelfPaced": "12 minutes",
+    "durationPresented": "15 minutes",
+    "audience": "All staff — dual-track for workplace and personal life",
+    "passingScore": 80,
+    "itemsServed": 5,
+    "owner": "[ course owner — name and role ]",
+    "approvedBy": "[ approver — name and role ]",
+    "lastReviewed": "2026-12-15",
+    "nextReviewDate": "2027-06-30",
+    "reviewCycle": "Every figure carries an asOf date in the figures object below. Re-verify each one against its named source at review. IC3 publishes each spring; Verizon DBIR each May; OWASP and vendor telemetry on their own cycles. Narration deliberately contains no precise figures, so a figures refresh does not require re-recording audio.",
+    "coreThesis": "AI has broken the signals we were trained to trust. What replaces detection is procedure: verify through a channel you already had, control what you disclose, and limit what your tools are permitted to do."
+  },
+
+  "customization": {
+    "_note": "Filled with the generic department names found in most companies, so the course is complete and demonstrable as-is. Each entry still records the department that would own the real value in an actual deployment — swap the text, rebuild, nothing else changes. Tokens appear in body text as {{tokenName}}. security@company.example uses the IANA-reserved .example domain, which can never resolve to a real mailbox.",
+    "orgName": { "placeholder": "your organization", "owner": "L&D" },
+    "securityEmail": { "placeholder": "security@company.example", "owner": "Information Security" },
+    "hotline": { "placeholder": "the Security Desk, extension 4357", "owner": "Information Security" },
+    "phishButton": { "placeholder": "the Report Phishing button", "owner": "Information Security" },
+    "reportTimeframe": { "placeholder": "the same working day", "owner": "Information Security", "note": "Objective 5 is measured against this. It cannot be left vague." },
+    "evidenceMethod": { "placeholder": "an attachment forwarded to the Security Desk", "owner": "Information Security + Legal", "note": "A screenshot of a phish containing regulated data creates a new copy of that data. Legal approves the real wording." },
+    "paymentVerifier": { "placeholder": "Accounts Payable", "owner": "Finance", "note": "In most AP control frameworks the email recipient must NOT be the verifier — hence routing rather than self-verification." },
+    "approverThreshold": { "placeholder": "any payment above the single-approval limit needs a second approver", "owner": "Finance" },
+    "approvedAiTools": { "placeholder": "the company-approved AI assistant", "owner": "IT / AI governance" },
+    "hasApprovedAiTool": { "placeholder": "true", "owner": "IT / AI governance", "note": "Selects which m3 guidance renders. Set false to use the no-approved-tool branch." },
+    "classificationLabels": { "placeholder": "Confidential or Restricted", "owner": "Legal / Privacy" },
+    "classificationPolicyLink": { "placeholder": "the data classification policy on the intranet", "owner": "Legal / Privacy" },
+    "toolingGapIntake": { "placeholder": "the IT Service Desk", "owner": "IT / AI governance", "note": "The count of these requests is a primary success metric — a course that generates none did not land." },
+    "itChannel": { "placeholder": "the IT Service Desk", "owner": "IT" },
+    "nationalReportingBody": { "placeholder": "your national fraud reporting body", "owner": "Comms / localization", "note": "US examples render below. UK: Action Fraud. Canada: CAFC. Australia: Scamwatch." },
+    "noBlameIsTrue": { "placeholder": "true", "owner": "HR + Legal", "note": "The 'never held against you' promise is a commitment a deploying organization must actually honor. Set false and the softer wording renders." }
+  },
+
+  "figures": {
+    "becLosses2025": { "value": "$3.05B", "label": "Reported US business email compromise losses in 2025", "source": "FBI IC3 2025 Internet Crime Report", "asOf": "2026-04" },
+    "aiComplaints2025": { "value": "$893M", "label": "Reported losses across 22,364 AI-referencing complaints in 2025", "source": "FBI IC3 2025 Internet Crime Report", "asOf": "2026-04" },
+    "shadowAiAccounts": { "value": "67%", "label": "Of workplace AI users reach those tools through non-corporate accounts", "source": "Verizon 2026 Data Breach Investigations Report", "asOf": "2026-05" },
+    "shadowAiAdoption": { "value": "45%", "label": "Of employees are now regular AI users on corporate devices — up from 15% a year earlier", "source": "Verizon 2026 Data Breach Investigations Report", "asOf": "2026-05" },
+    "aiPhishShare": { "value": "~80%", "label": "One vendor's 2025 telemetry puts the share of phishing email showing signs of AI assistance near 80%", "source": "KnowBe4 Phishing Threat Trends Report", "asOf": "2025", "caveat": "Single-vendor telemetry produced by AI-content detection tooling whose reliability is itself contested. Stated as approximate and attributed on purpose." },
+    "lureDraftTime": { "value": "hours to minutes", "label": "Time to draft a convincing targeted lure has collapsed from most of a working day to minutes", "source": "IBM Cost of a Data Breach 2025", "asOf": "2025" },
+    "voiceCloneAudio": { "value": "~3 sec", "label": "Of audio can be enough to produce a convincing voice clone", "source": "McAfee, The Artificial Imposter", "asOf": "2023", "caveat": "Figure has drifted downward since publication. Stated as approximate." },
+    "owaspMapping": { "value": "6 of 10", "label": "Risks in OWASP's 2026 Top 10 for Agentic Applications that prompt injection is a factor in", "source": "OWASP Top 10 for Agentic Applications 2026", "asOf": "2025-12", "caveat": "Phrased as 'is a factor in' rather than 'OWASP maps it to', since the count is reported by secondary analysis of the list." }
+  },
+
+  "objectives": [
+    { "id": "o1", "text": "Recognize why fluent writing and a familiar voice no longer mean a message is safe" },
+    { "id": "o2", "text": "Verify any request for money, credentials, or data through a separate channel you already trusted" },
+    { "id": "o3", "text": "Decide what may and may not go into an AI tool, at work and at home" },
+    { "id": "o4", "text": "Spot an AI assistant acting on instructions it took from a document rather than from you" },
+    { "id": "o5", "text": "Report a suspected AI-enabled incident through the correct channel within {{reportTimeframe}} — including when you have already acted on it" }
+  ],
+
+  "modules": [
+    {
+      "id": "m0",
+      "number": 0,
+      "layout": "framing",
+      "title": "The signal you lost",
+      "icon": "shift",
+      "iconAlt": "",
+      "hook": "Every cue you were taught to look for was a cue about effort.",
+      "onScreen": {
+        "lead": "Old training told you to look for bad grammar, generic greetings, and clumsy formatting. Those were never signs of danger. They were signs that the attack was cheap.",
+        "points": [
+          "Drafting a convincing targeted lure used to take most of a working day. It now takes minutes.",
+          "The large majority of phishing email now shows signs of AI assistance — one vendor's 2025 telemetry puts it near 80%.",
+          "Fluency is no longer evidence of legitimacy. It is evidence of nothing at all.",
+          "Some of what follows will describe something you have already done. Nearly everyone has. Reporting it is not held against you, and that is as true at the end of this course as at the start.",
+          "Your organization also runs filtering, monitoring and access controls behind you. This course is about the part that reaches you anyway."
+        ],
+        "principle": "If a signal is cheap to fake, it cannot authenticate anything. What replaces detection is procedure: verify through a channel you already had, control what you disclose, and limit what your tools are permitted to do."
+      },
+      "narration": "Start with the thing that actually changed. For twenty years, security training taught you to spot bad grammar, generic greetings, and clumsy formatting. Those cues worked, but not for the reason you were told. They were never signs of danger. They were signs that the attack was cheap. Writing a convincing, targeted lure used to cost an attacker most of a working day. It now costs minutes, and the large majority of phishing email shows signs of AI assistance. So fluency is no longer evidence that a message is legitimate. It is evidence of nothing at all. Two things before we start. Some of what follows will describe something you have already done — nearly everyone has, and reporting it is not held against you. And your organization runs filtering and monitoring behind you; this course is about the part that reaches you anyway. Everything that follows comes from one idea: if a signal is cheap to fake, it cannot authenticate anything. What replaces detection is procedure — verify through a channel you already had, control what you disclose, and limit what your tools are permitted to do.",
+      "citations": ["KnowBe4 Phishing Threat Trends Report", "IBM Cost of a Data Breach 2025"]
+    },
+    {
+      "id": "m1",
+      "number": 1,
+      "layout": "dual",
+      "title": "AI-written phishing and payment fraud",
+      "icon": "mail",
+      "iconAlt": "",
+      "hook": "The email is now grammatically perfect, contextually accurate, and addressed to you specifically.",
+      "work": {
+        "label": "At work",
+        "scenario": "A message arrives from a vendor the company genuinely uses, referencing a real invoice number and a real project timeline, asking for the remittance bank details to be updated before the next payment run.",
+        "whyItWorks": "Public sources — the company's site, press releases, professional profiles, past breach data — give an attacker enough context to write something that passes every instinct you have. The details are real. Only the bank account is not.",
+        "doThis": [
+          "Any change to payment details goes to {{paymentVerifier}} for verification against the number already on file — not to you, and never to a number supplied in the message. Your job is to route it, not to act on it.",
+          "Treat urgency as a risk signal in itself. Legitimate finance processes survive verification. If something genuinely cannot wait, that is a reason to escalate it, not to skip the check.",
+          "Keep MFA on — it still stops the large majority of account attacks. But know its limit: adversary-in-the-middle kits capture your live session after you approve the prompt, so codes and push approvals can be defeated. Security keys and passkeys are the versions that hold."
+        ]
+      },
+      "personal": {
+        "label": "At home",
+        "scenario": "A text from your bank's real short code, in the same thread as genuine past alerts, says your account is locked and links to a flawless replica of the login page.",
+        "whyItWorks": "Sender IDs are spoofable, so the message lands inside the legitimate thread. The cloned site is generated in minutes.",
+        "doThis": [
+          "Never use a link in a message to reach a financial account. Open the app, or type the address yourself.",
+          "If a message says your account is compromised, assume the message is the compromise attempt.",
+          "Turn on transaction alerts so you learn about real activity from the bank, not from a stranger."
+        ]
+      },
+      "statRef": "becLosses2025",
+      "statAlt": "$3.05 billion in reported US business email compromise losses in 2025, per the FBI IC3 2025 Internet Crime Report.",
+      "narration": "First vector: AI-written phishing and payment fraud. At work, the shape of this attack is a message from a vendor the company really does use, quoting a real invoice number and a real project timeline, asking to update the bank details before the next payment run. Everything in it is accurate except the account number. It works because public sources give an attacker all the context they need to write something that passes your instincts. The defense is procedural, not perceptual — and note who performs it. A change to payment details goes to your accounts payable or vendor management team for verification against the number already on file. It is not your job to verify it yourself, and never on a number supplied in the message. Your job is to route it there and not act on it. Treat urgency as a risk signal: legitimate finance processes survive verification, and if something genuinely cannot wait, that is a reason to escalate rather than to skip the check. One word on multi-factor authentication. Keep it on — it still stops the large majority of account attacks. But know its limit: adversary-in-the-middle kits capture your live session after you approve the prompt, so codes and push approvals can be defeated. Security keys and passkeys are the versions that hold. At home, the same mechanic arrives as a text from your bank's real short code, sitting in the same thread as genuine alerts, linking to a perfect replica. The rule is absolute: never use a link in a message to reach a financial account. Open the app, or type the address yourself.",
+      "citations": ["FBI IC3 2025 Internet Crime Report", "Microsoft Digital Defense Report 2026", "Verizon 2026 Data Breach Investigations Report"]
+    },
+    {
+      "id": "m2",
+      "number": 2,
+      "layout": "dual",
+      "title": "Deepfakes and voice cloning",
+      "icon": "voice",
+      "iconAlt": "",
+      "hook": "A familiar voice is no longer proof that you are talking to someone you know.",
+      "work": {
+        "label": "At work",
+        "scenario": "You join a video call. A senior executive is on camera, sounds normal, and asks you to push through a confidential wire for an acquisition that cannot be discussed over email.",
+        "whyItWorks": "Executive voices and faces are abundant on earnings calls, conference recordings, and social video. Secrecy is built into the pretext so you cannot do the one thing that would break it — ask someone else.",
+        "doThis": [
+          "Any payment instruction that arrives by voice or video gets confirmed through a separate, known channel before it moves.",
+          "A request for secrecy from normal process is itself the red flag. Real executives expect controls to apply to them.",
+          "Escalating to a second approver is never insubordination — {{approverThreshold}}. Make it the norm so nobody feels awkward doing it."
+        ]
+      },
+      "personal": {
+        "label": "At home",
+        "scenario": "You get a call. It is your grandchild's voice, crying, saying there has been an accident and they need money now, and please don't tell their parents.",
+        "whyItWorks": "A few seconds of audio from a public video can be enough to produce a convincing clone. The script is engineered to flood you with panic and isolate you from anyone who could check.",
+        "doThis": [
+          "Agree a family safe-word now, with everyone, and never share it in writing. Note what it does and does not prove: if someone cannot produce it, that is not proof they are fake — people panic and forget.",
+          "Hang up and call back on the number you already have. If they answer, you are done. If they don't, call another family member before you do anything else — never the number that called you.",
+          "The instruction not to tell anyone is the tell. Urgency plus secrecy plus payment equals fraud, every time."
+        ]
+      },
+      "statRef": "voiceCloneAudio",
+      "statAlt": "Roughly three seconds of audio can be enough to produce a convincing voice clone, per McAfee's research.",
+      "narration": "Second vector: deepfakes and voice cloning. A familiar voice is no longer proof that you are talking to someone you know. At work this looks like a video call where a senior executive is on camera, sounds entirely normal, and asks you to push through a confidential wire for a deal that supposedly cannot be discussed over email. Executive faces and voices are abundant in earnings calls and conference recordings, and the secrecy is deliberately built into the pretext so that you cannot do the one thing that would break the attack, which is ask somebody else. So: any payment instruction arriving by voice or video gets confirmed through a separate known channel before it moves, and a request for secrecy from normal process is itself the red flag. Real executives expect controls to apply to them, and escalating to a second approver is never insubordination. At home the same technique becomes a call in your grandchild's voice, crying, saying there has been an accident and they need money now, and please don't tell their parents. Only a few seconds of audio is needed to build that clone. Two defenses. Agree a family safe-word now, with everyone, and never put it in writing — though be clear with yourself about what it proves: someone who cannot produce it may simply be panicking. And hang up and call back on the number you already have. If they answer, you are done. If they don't, call another family member before you do anything else — never the number that called you. Urgency, plus secrecy, plus payment, equals fraud.",
+      "citations": ["McAfee, The Artificial Imposter", "FBI IC3 2025 Internet Crime Report", "Surfshark deepfake incident analysis 2026"]
+    },
+    {
+      "id": "m3",
+      "number": 3,
+      "layout": "dual",
+      "title": "What goes into AI tools",
+      "icon": "data",
+      "iconAlt": "",
+      "hook": "The most common AI data breach has no attacker in it at all.",
+      "work": {
+        "label": "At work",
+        "scenario": "Under deadline, the fastest route to a summary is a free chatbot on a personal account — the approved tool is slower, and this saves twenty minutes. It is the most common AI-related data exposure there is, and almost nobody doing it thinks they are doing anything wrong.",
+        "whyItWorks": "Nothing in the moment feels like a breach. There is no attacker, no alert, and the work gets done. But the data has left every system the organization controls, and in a personal account it may sit outside enterprise retention, deletion and audit entirely.",
+        "doThis": [
+          "Use the approved tool: {{approvedAiTools}}. Approval is about the contract and retention terms behind it — what happens to the data after you close the tab.",
+          "Never paste regulated data into a consumer account — health records, payment data, personal identifiers, credentials, keys, unreleased code — and anything {{orgName}} classifies as {{classificationLabels}}. Full list: {{classificationPolicyLink}}",
+          "If the approved tool is too slow or missing a capability, file that at {{toolingGapIntake}}. That gap is the actual root cause, and it is fixable. No amount of training out-competes a tool that is genuinely faster."
+        ],
+        "doThisNoApprovedTool": [
+          "Nothing is approved here yet, so work data does not go into any AI tool — including summarizing, drafting, and 'just checking my wording'.",
+          "Never paste regulated data into a consumer account — health records, payment data, personal identifiers, credentials, keys, unreleased code — and anything {{orgName}} classifies as {{classificationLabels}}.",
+          "Tell {{toolingGapIntake}} what you need an AI tool for. That request is how the approved list gets built — the gap does not close on its own."
+        ]
+      },
+      "personal": {
+        "label": "At home",
+        "scenario": "You upload a photo of a document to get help understanding it — a medical result, a tax notice, a passport, a letter about your children.",
+        "whyItWorks": "Convenience is immediate and the consequence is invisible and deferred. Free tiers of consumer tools may use conversations to train future models, and the account becomes a long-lived store of your most sensitive material.",
+        "doThis": [
+          "Redact before you upload. Crop out names, numbers and addresses — the tool rarely needs them to answer your question.",
+          "Check the privacy settings on any AI tool you use regularly, and turn off training on your conversations where that option exists.",
+          "Assume anything you type could one day be read by someone else, and decide what you are comfortable with on that basis."
+        ]
+      },
+      "statRef": "shadowAiAccounts",
+      "statRefSecondary": "shadowAiAdoption",
+      "statAlt": "67% of workplace AI users reach those tools through non-corporate accounts, and 45% of employees are now regular AI users on corporate devices, up from 15% a year earlier — per the Verizon 2026 Data Breach Investigations Report.",
+      "narration": "Third vector, and the most common one by a wide margin: what gets put into AI tools. The most common AI data breach has no attacker in it at all. At work it looks like pasting a client contract into a free chatbot on a personal account, because the approved tool is slower and this saves twenty minutes. Nothing about that moment feels like a breach. There is no attacker and no alert, and the work gets done. But the data has left every system the organization controls. The scale is not marginal — as the figures on screen show, most employees now use AI at work and most of them reach it through accounts their employer does not own. So: use the approved tool, because approval is about the contract and retention terms behind it, meaning what happens to the data after you close the tab. Never paste regulated data into a consumer account. And the third point is the one that matters most, and the reason this section is not a telling-off: if the approved tool is too slow or missing something you need, file it. That gap is the actual root cause. Fixing it prevents the next twenty people from making the same choice, because no amount of training out-competes a tool that is genuinely faster. At home, the equivalent is uploading a photo of a medical result, a tax notice, or a passport to get help reading it. Redact first — crop out the names, numbers and addresses, because the tool rarely needs them to answer your actual question.",
+      "citations": ["Verizon 2026 Data Breach Investigations Report", "Cyberhaven AI Adoption and Risk Report 2026", "Netskope Cloud and Threat Report 2026"]
+    },
+    {
+      "id": "m4",
+      "number": 4,
+      "layout": "dual",
+      "title": "When your AI assistant is the target",
+      "icon": "inject",
+      "iconAlt": "",
+      "hook": "An AI agent cannot reliably tell your instructions from instructions hidden in the thing it just read.",
+      "work": {
+        "label": "At work",
+        "scenario": "You ask an AI assistant to summarize an attached document or a web page. Hidden in that content — white text, a comment, a footer — is an instruction telling the assistant to find credentials, email a file, or quietly change a number in its summary.",
+        "whyItWorks": "To a language model, your request and the text it retrieves arrive as the same kind of input. This is prompt injection. The danger scales with permission: an assistant that can only talk can only be made to lie, while an agent with inbox, file and send access can be made to act.",
+        "doThis": [
+          "Where you can choose, grant AI tools the narrowest access that does the job. Where you cannot — most managed devices — that is {{itChannel}}'s call, and requests go there.",
+          "Treat unexpected agent behavior as a security event, not a bug. If an assistant does something you did not ask for, report it."
+        ]
+      },
+      "personal": {
+        "label": "At home",
+        "scenario": "A browser extension or AI assistant asks for permission to read and change everything on every site you visit — including your email and your bank.",
+        "whyItWorks": "What makes prompt injection dangerous is not only the confusion — it is how much the tool is permitted to do once confused. The same exposure shows up in extensions: a convenience tool with full page access has the same reach over your accounts that you do.",
+        "doThis": [
+          "Read what an extension is actually asking for, and remove the ones you no longer use.",
+          "Be deliberate about AI features that act on your email, files or accounts rather than just answering questions.",
+          "Install AI tools from official sources only — convincing fake versions of popular tools are common. (Personal devices. On managed work devices, installs go through {{itChannel}}.)"
+        ]
+      },
+      "statRef": "owaspMapping",
+      "statAlt": "Prompt injection is a factor in six of the ten risks in OWASP's 2026 Top 10 for Agentic Applications.",
+      "narration": "Fourth vector, and the newest: when your AI assistant is itself the target. The core problem is that an AI agent cannot reliably tell your instructions apart from instructions hidden in the thing it just read. You ask an assistant to summarize a document or a web page, and concealed in that content — white text, a comment, a footer — is an instruction telling it to go find credentials, or email a file, or quietly alter a number in its summary. To the model, your request and the retrieved text arrive as the same kind of input. This is called prompt injection, and as the figure on screen shows, it is a factor in most of the risk categories in OWASP's current agentic AI top ten. What makes it serious is permission. An assistant that can only talk can only be made to lie to you. An agent with inbox, file and send access can be made to act. So where you can choose, grant the narrowest access that does the job — and on a managed device, that is IT's call, so requests go to them. Treat unexpected agent behavior as a security event rather than a bug. At home, the thing that makes this dangerous — how much a tool is permitted to do — shows up in browser extensions that ask to read and change everything on every site you visit. Read what you are actually granting, and remove what you no longer use.",
+      "citations": ["OWASP Top 10 for Agentic Applications 2026", "OWASP State of Agentic AI Security and Governance v2.01"]
+    }
+  ],
+
+  "synthesis": {
+    "id": "s1",
+    "title": "Four habits that survive the next technique",
+    "lead": "You will not out-detect this. Detection was the old defense and AI took it away. What replaces it is a small set of habits that do not depend on you spotting anything.",
+    "habits": [
+      { "name": "Verify out-of-band", "detail": "Confirm any request for money, credentials, or data through a different channel than the one it arrived on, using contact details you already had." },
+      { "name": "Treat urgency plus secrecy as the signature", "detail": "Pressure to move fast and keep it quiet is the one constant across every version of this attack. It is engineered to stop you checking." },
+      { "name": "Mind what you feed it", "detail": "Before you paste or upload, ask where this data ends up and whether it needs to be there at all." },
+      { "name": "Limit what it can do", "detail": "Give AI tools and extensions the least access that works, and keep a human in front of consequential actions." }
+    ],
+    "closing": "None of these require you to spot a fake. That is the point.",
+    "honesty": "None of this makes you immune. Out-of-band verification does nothing against a prompt injection or a pasted contract, and no habit covers a legitimate channel that has itself been compromised. What these four do is make you much harder to rush, and make a mistake get caught early instead of late. That is why reporting is the fifth habit.",
+    "narration": "Here is the part worth remembering if you forget everything else. You will not out-detect this. Detection was the old defense and AI has taken it away, and no amount of squinting at an email will give it back. What replaces it is four habits. Verify out-of-band: confirm any request for money, credentials or data through a different channel than the one it arrived on, using contact details you already had. Treat urgency plus secrecy as the signature, because pressure to move fast and keep quiet is the single constant across every version of this attack, and it exists specifically to stop you checking. Mind what you feed it: before you paste or upload, ask where the data ends up and whether it needs to be there. And limit what it can do: least access, with a human in front of consequential actions. Not one of those four requires you to correctly identify a fake, which is why they will still work against whatever the next technique turns out to be. But be clear about the limits. None of this makes you immune. Out-of-band verification does nothing against a prompt injection or a pasted contract, and no habit covers a legitimate channel that has itself been compromised. What these four do is make you much harder to rush, and make a mistake get caught early instead of late. Which is why there is a fifth habit, and it is the next screen."
+  },
+
+  "reporting": {
+    "id": "r1",
+    "title": "The fifth habit: report early",
+    "lead": "Report within {{reportTimeframe}} of noticing — and if you are not sure whether it is real, report anyway. Unsure reports are the cheapest thing we handle. A fraudulent wire can sometimes be recalled within hours; after that, rarely. Speed matters far more than certainty.",
+    "leadNoBlameTrue": "Reporting early is the single highest-value thing you can do, and it is never held against you.",
+    "leadNoBlameFalse": "Reporting early is the single highest-value thing you can do, and speed matters more than anything else about how it happened.",
+    "steps": [
+      "Stop. Do not complete the action, reply, or click anything further.",
+      "Preserve it as {{evidenceMethod}}. Do not delete it before you have reported it.",
+      "Report it through the contact details shown here, within {{reportTimeframe}}.",
+      "If you already acted — clicked, paid, or shared something — report it immediately anyway. That is the case where speed matters most and where people most often hesitate."
+    ],
+    "workContacts": ["{{securityEmail}}", "{{hotline}}", "Or use {{phishButton}} in your mail client."],
+    "personalContacts": ["{{nationalReportingBody}}", "US: FBI Internet Crime Complaint Center — ic3.gov", "US: FTC — reportfraud.ftc.gov"],
+    "narration": "The fifth habit, and the one that recovers the other four when they fail: report early. Report within your organization's stated timeframe of noticing, and if you are not sure whether it is real, report anyway — unsure reports are the cheapest thing a security team handles. The practical reason is timing. A fraudulent wire can sometimes be recalled within hours, and after that, rarely. So speed matters far more than certainty, and you are not expected to be sure before you say something. Four steps. Stop, and do not complete the action. Preserve it by your organization's method, and do not delete it before you have reported it. Report it through the contact details shown here. And if you have already acted — clicked, paid, shared something — report it immediately anyway. That is the case where speed matters most and where people most often hesitate out of embarrassment. Please do not."
+  },
+
+  "assessment": {
+    "id": "a1",
+    "instructions": "Five questions, one drawn at random for each learning objective. 80% required to pass. You may retake this — a retake draws a different set.",
+    "design": "Ten items, tagged by objective. The runtime serves one item per objective, so every objective is measured on every attempt and a retake is not a memory test. Option order is randomized; no feedback string refers to an option by letter or position.",
+    "bank": [
+      {
+        "id": "q1a",
+        "objective": "o1",
+        "context": "work",
+        "prompt": "An email from a vendor you regularly work with references your correct invoice number and project timeline, and asks you to update their bank details before Friday's payment run. The writing is flawless. What is the deciding factor in how you respond?",
+        "options": [
+          { "id": "a", "text": "The writing quality — flawless wording from a known vendor suggests a legitimate message" },
+          { "id": "b", "text": "Whether the invoice number and project details are genuinely correct" },
+          { "id": "c", "text": "That it requests a change to payment details", "correct": true },
+          { "id": "d", "text": "Whether the sender's address matches previous emails from that vendor" }
+        ],
+        "feedbackCorrect": "Correct. The category of request is what triggers the control, not how the message reads. A change to payment details gets routed for verification against the number already on file — because accurate details and fluent writing are now cheap to produce, and a spoofed or compromised address looks right.",
+        "feedbackIncorrect": "Not quite. Writing quality, accurate invoice details, and a matching sender address can all be reproduced or spoofed — real context is exactly what an AI-assisted attacker gathers first. What should drive your response is the type of request: a change to payment details triggers verification, regardless of how convincing the message is."
+      },
+      {
+        "id": "q1b",
+        "objective": "o1",
+        "context": "personal",
+        "prompt": "Which of these would still tell you something useful about whether a message is genuine?",
+        "options": [
+          { "id": "a", "text": "It has no spelling or grammar mistakes" },
+          { "id": "b", "text": "It is asking you to do something irreversible, quickly, and quietly", "correct": true },
+          { "id": "c", "text": "It uses your full name and references a recent real purchase" },
+          { "id": "d", "text": "It is well formatted and uses the company's correct logo and colours" }
+        ],
+        "feedbackCorrect": "Correct. What the message asks of you is still informative, because the attacker's goal has not changed even though their writing has. Spelling, personal details, and correct branding are now all cheap to produce and tell you nothing either way.",
+        "feedbackIncorrect": "Not quite. Clean spelling, accurate personal details, and correct branding were once useful signals and are now all cheap to produce — none of them tells you anything. What remains informative is what the message is asking of you: irreversible, urgent, and quiet is the combination worth reacting to."
+      },
+      {
+        "id": "q2a",
+        "objective": "o2",
+        "context": "personal",
+        "prompt": "You receive a call in a close relative's voice. They are distressed, say they have been in an accident, need money immediately, and ask you not to tell the rest of the family. What is the strongest single response?",
+        "options": [
+          { "id": "a", "text": "Ask them something personal you never pre-arranged — a pet's name, or where they went to school" },
+          { "id": "b", "text": "Hang up and call the relative back on the number you already have for them", "correct": true },
+          { "id": "c", "text": "Listen closely for robotic artifacts or unnatural pauses in the voice" },
+          { "id": "d", "text": "Send a smaller amount than requested as a precaution" }
+        ],
+        "feedbackCorrect": "Correct. Calling back on a number you already have defeats the attack — whoever is on the line cannot answer the real person's phone. If they don't pick up, call another family member before doing anything else. And note that the request for secrecy was itself a signal: it exists to stop you checking with anyone.",
+        "feedbackIncorrect": "Not quite — and on the personal-question option, note this is not the same as a pre-agreed safe-word. Details like a pet's name or a school are discoverable from public posts. A safe-word agreed in advance is much better, though even then a frightened real relative may forget it. Listening for artifacts is unreliable, and sending a smaller amount confirms you can be reached this way — the next call asks for more. The move that settles it is hanging up and calling back on the number you already have."
+      },
+      {
+        "id": "q2b",
+        "objective": "o2",
+        "context": "work",
+        "prompt": "On a video call, a senior executive you recognize asks you to process an urgent confidential payment and not to discuss it with anyone until the deal is announced. What should you do?",
+        "options": [
+          { "id": "a", "text": "Process it — you could see and hear them, and confidentiality around deals is normal" },
+          { "id": "b", "text": "Confirm the instruction through a separate known channel before anything moves", "correct": true },
+          { "id": "c", "text": "Ask them to repeat the request in an email so you have it in writing" },
+          { "id": "d", "text": "Process it but flag it to your manager afterwards" }
+        ],
+        "feedbackCorrect": "Correct, and the secrecy is the part to notice. A request to bypass normal process is the red flag, not the payment itself. Real executives expect controls to apply to them, and escalating is never insubordination.",
+        "feedbackIncorrect": "Not quite. Seeing and hearing someone is no longer verification — that is exactly what this attack defeats. An email from the same compromised or spoofed source proves nothing either, and flagging it afterwards is too late, because a wire is hard to recall once sent. Confirm through a separate known channel before anything moves."
+      },
+      {
+        "id": "q3a",
+        "objective": "o3",
+        "context": "work",
+        "prompt": "Under deadline pressure, someone pastes a client contract into a free chatbot on a personal account to summarize it. What is the most accurate assessment?",
+        "options": [
+          { "id": "a", "text": "No harm done, since only the output was read and nothing was saved or forwarded" },
+          { "id": "b", "text": "A data exposure — the contract left systems the organization controls", "correct": true },
+          { "id": "c", "text": "Safe enough, because no attacker was involved and no system was breached" },
+          { "id": "d", "text": "A policy violation best handled by deleting the conversation afterwards" }
+        ],
+        "feedbackCorrect": "Correct. This is a real exposure even with no attacker present. And there is a second half worth knowing: the slow approved tool is the root cause, so filing that gap is what stops the next person doing the same thing.",
+        "feedbackIncorrect": "Not quite. The exposure happens at the moment of pasting, whether or not the output was saved, and the absence of an attacker does not make it safe — the data has left controlled systems. Deleting the conversation afterwards does not remove the data from the other side, and it means nobody learns the approved tool was too slow. If you have already done this — most people have, at some point — reporting it now is both the fix and the end of it."
+      },
+      {
+        "id": "q3b",
+        "objective": "o3",
+        "context": "personal",
+        "prompt": "You want an AI tool's help understanding a letter about a family member's medical treatment. What is the best way to do it?",
+        "options": [
+          { "id": "a", "text": "Upload the whole letter — the tool needs full context to explain it properly" },
+          { "id": "b", "text": "Crop or retype just the part you don't understand, leaving out names and identifying numbers", "correct": true },
+          { "id": "c", "text": "Upload it, then delete the conversation once you have your answer" },
+          { "id": "d", "text": "Upload it to a paid account rather than a free one, since paid tiers are private" }
+        ],
+        "feedbackCorrect": "Correct. The tool almost never needs the identifying details to answer your actual question, and leaving them out costs you nothing. Redaction is the one step that works regardless of a provider's policies.",
+        "feedbackIncorrect": "Not quite. The tool rarely needs names or identifying numbers to explain a passage, so uploading them gains nothing. Deleting afterwards does not reliably remove data already processed, and a paid tier changes the terms but still means someone else holds the document. Redact first, then ask."
+      },
+      {
+        "id": "q4a",
+        "objective": "o4",
+        "context": "work",
+        "prompt": "You ask an AI assistant with access to your email and files to summarize an attached document. It produces a summary, and also attempts to send a file to an outside address. What has most likely happened?",
+        "options": [
+          { "id": "a", "text": "A software bug that should be raised with the vendor" },
+          { "id": "b", "text": "The model misread your request and should be re-prompted more clearly" },
+          { "id": "c", "text": "Prompt injection — hidden instructions in the document were treated as a command", "correct": true },
+          { "id": "d", "text": "The integration was misconfigured at setup, so IT should re-check its permissions" }
+        ],
+        "feedbackCorrect": "Correct. The assistant could not distinguish your instructions from instructions embedded in the content it was asked to read. Report it as a security event. Your security team may well raise it with the vendor and re-check permissions too — but that happens after it is reported, not instead.",
+        "feedbackIncorrect": "Not quite. This is prompt injection: hidden instructions inside the document were treated as a legitimate command. A misconfiguration or a vendor bug is a reasonable guess, and permissions may genuinely need review — but the behavior here is an attack working as designed, so it is reported as a security event first."
+      },
+      {
+        "id": "q4b",
+        "objective": "o4",
+        "context": "personal",
+        "prompt": "A browser extension you want asks for permission to read and change all your data on every website you visit. What is the most important thing to consider?",
+        "options": [
+          { "id": "a", "text": "Whether the extension has good reviews and a high install count" },
+          { "id": "b", "text": "That this grants it the same reach over your email and bank that you have", "correct": true },
+          { "id": "c", "text": "Whether it will slow your browser down" },
+          { "id": "d", "text": "Whether it is free or paid, since paid tools are less likely to misuse data" }
+        ],
+        "feedbackCorrect": "Correct. The permission is the risk, independent of the publisher's intentions — if the extension is malicious, compromised, or simply fed a hidden instruction by a page, it can act across every account you are signed in to.",
+        "feedbackIncorrect": "Not quite. Reviews and install counts can be fabricated and do not survive an extension changing hands or being compromised, and price says nothing about data handling. What matters is the scope of the permission itself: full page access gives the tool the same reach over your email and bank that you have."
+      },
+      {
+        "id": "q5a",
+        "objective": "o5",
+        "context": "work",
+        "prompt": "Yesterday you clicked a link in a message you now think was fake, and entered your password. Nothing visibly happened since. What should you do?",
+        "options": [
+          { "id": "a", "text": "Change your password and watch for unusual activity — if nothing happens, no report is needed" },
+          { "id": "b", "text": "Report it now through the security channel, even though time has passed and you acted on it", "correct": true },
+          { "id": "c", "text": "Wait until you can confirm something actually went wrong, so you don't raise a false alarm" },
+          { "id": "d", "text": "Tell your manager and let them decide whether it needs to go further" }
+        ],
+        "feedbackCorrect": "Correct. Report it through the security channel. Having acted on a message does not change what you should do next, and it does not change what happens to you afterwards. An account that may already be compromised is among the most time-sensitive things a security team handles — and 'nothing visibly happened' is what a quiet intrusion looks like.",
+        "feedbackIncorrect": "Not quite. Changing your password helps but does not evict an attacker who already has a session, and nothing visible happening is exactly what a quiet intrusion looks like. Waiting for confirmation costs the hours that matter most, and routing through your manager adds delay — tell them as well if you like, but report it to security now."
+      },
+      {
+        "id": "q5b",
+        "objective": "o5",
+        "context": "personal",
+        "prompt": "You get a suspicious message at work that you are fairly — but not completely — sure is a phishing attempt. You have not clicked anything. What is the right move?",
+        "options": [
+          { "id": "a", "text": "Delete it, since you did not fall for it and there is nothing to report" },
+          { "id": "b", "text": "Report it through the security channel without deleting it, even though you are not certain", "correct": true },
+          { "id": "c", "text": "Forward it to colleagues so they know to watch out for it" },
+          { "id": "d", "text": "Wait to see whether anyone else reports the same message first" }
+        ],
+        "feedbackCorrect": "Correct. Uncertainty is not a reason to stay quiet — unsure reports are cheap to triage, and your report may be the one that reveals a campaign hitting other people. Keeping the message intact preserves what the security team needs to investigate.",
+        "feedbackIncorrect": "Not quite. Deleting it destroys the evidence and leaves the campaign running against colleagues, and waiting for someone else to report first means nobody does. Forwarding to colleagues spreads a live malicious message — warn them in your own words instead, and report the original through the security channel without deleting it."
+      }
+    ]
+  },
+
+  "sources": [
+    { "key": "ic3-2025", "name": "FBI IC3 2025 Internet Crime Report", "detail": "BEC losses of $3.05B; 22,364 AI-referencing complaints totalling $893M — first dedicated AI section in the report's 25-year history", "url": "https://www.ic3.gov/AnnualReport/Reports", "accessed": "2026-12-15" },
+    { "key": "dbir-2026", "name": "Verizon 2026 Data Breach Investigations Report", "detail": "Shadow AI as third most common non-malicious insider action; 45% of employees regular AI users on corporate devices (up from 15%), 67% via non-corporate accounts", "url": "https://www.verizon.com/business/resources/reports/dbir/", "accessed": "2026-12-15" },
+    { "key": "owasp-agentic-2026", "name": "OWASP Top 10 for Agentic Applications 2026", "detail": "Prompt injection a factor in six of ten agentic risk categories", "url": "https://genai.owasp.org", "accessed": "2026-12-15" },
+    { "key": "owasp-state-2026", "name": "OWASP State of Agentic AI Security and Governance v2.01", "detail": "2026 edition catalogs real CVEs and vendor advisories where the 2025 edition listed plausible threats", "url": "https://genai.owasp.org", "accessed": "2026-12-15" },
+    { "key": "knowbe4", "name": "KnowBe4 Phishing Threat Trends Report", "detail": "Share of phishing email showing signs of AI assistance — vendor telemetry, stated as approximate", "url": "https://www.knowbe4.com/threat-labs", "accessed": "2026-12-15" },
+    { "key": "ibm-cost-2025", "name": "IBM Cost of a Data Breach 2025", "detail": "Collapse in time-to-draft for a targeted lure, from most of a working day to minutes", "url": "https://www.ibm.com/reports/data-breach", "accessed": "2026-12-15" },
+    { "key": "msft-mddr-2026", "name": "Microsoft Digital Defense Report 2026", "detail": "Adversary-in-the-middle as a leading identified phishing technique; basis for the MFA limitation", "url": "https://www.microsoft.com/en-us/security/security-insider/microsoft-digital-defense-report", "accessed": "2026-12-15" },
+    { "key": "mcafee-imposter", "name": "McAfee, The Artificial Imposter", "detail": "Audio duration sufficient for a convincing voice clone", "url": "https://www.mcafee.com/blogs/privacy-identity-protection/artificial-imposter/", "accessed": "2026-12-15" },
+    { "key": "cyberhaven-2026", "name": "Cyberhaven AI Adoption and Risk Report 2026", "detail": "Share of AI interactions containing sensitive data; cadence of sensitive input per employee", "url": "https://www.cyberhaven.com/research", "accessed": "2026-12-15" },
+    { "key": "netskope-2026", "name": "Netskope Cloud and Threat Report 2026", "detail": "Organizational visibility into AI data flows", "url": "https://www.netskope.com/netskope-threat-labs/cloud-threat-report", "accessed": "2026-12-15" },
+    { "key": "surfshark-2026", "name": "Surfshark deepfake incident analysis 2026", "detail": "Documented global deepfake-enabled fraud losses, drawn from public incident databases", "url": "https://surfshark.com/research", "accessed": "2026-12-15" }
+  ],
+
+  "buildConstraints": [
+    "Tracks must keep their text labels ('At work' / 'At home') and a non-colour distinction. Do not replace the labels with coloured chips alone.",
+    "Feedback must keep its leading word ('Correct' / 'Not quite') plus a non-colour icon. Success must never be conveyed by red/green alone.",
+    "Module icons are decorative: render aria-hidden with empty alt.",
+    "Stat values must render as live text, not images. If ever rendered as a graphic, apply the module's statAlt.",
+    "Every figure shown on screen must also appear in narration in durable (non-numeric) form, and every figure spoken must have an on-screen equivalent. No substantive content in one track only.",
+    "Build fails if any '[ ... ]' or '{{token}}' remains in rendered output — an unreplaced placeholder is read aloud literally by a screen reader at the exact moment a learner needs a contact detail.",
+    "Every name in a module's citations array must resolve to exactly one entry in sources[]."
+  ]
+}
