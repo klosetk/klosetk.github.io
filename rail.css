@@ -10,6 +10,13 @@ body { margin: 0; padding-top: 0; font-size: 16px; line-height: 1.6; }
 .rail nav { display: flex; flex-direction: column; gap: 2px; }
 .rail nav a { padding: 3px 12px; border-left: 2px solid var(--hairline-2); font-size: .92rem; }
 .rail nav a[aria-current="true"] { border-left-color: var(--ink); font-weight: 700; }
+.rail nav a.training-link {
+  margin-bottom: 8px; padding: 6px 12px;
+  border-left-color: var(--ink);
+  background: var(--ink); color: var(--paper, #fff);
+  font-weight: 700; border-radius: 3px;
+}
+.rail nav a.training-link:hover { background: #000; }
 .rail .links { display: flex; flex-direction: column; gap: 4px; font-size: .86rem; overflow-wrap: anywhere; }
 .rail .links .eyebrow { margin-bottom: 4px; }
 .rail .links a[aria-current="page"] { font-weight: 700; }
