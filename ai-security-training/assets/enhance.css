@@ -227,6 +227,48 @@
   margin: 0;
 }
 
+.sp-dwell {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--pale);
+  border-radius: 10px;
+}
+
+.sp-dwell[hidden] { display: none; }
+
+.sp-dwell-bar {
+  height: 4px;
+  background: var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.sp-dwell-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--navy);
+  border-radius: 999px;
+  transition: width 240ms linear;
+}
+
+.sp-dwell.is-done .sp-dwell-bar-fill {
+  background: var(--defense-bright);
+}
+
+.sp-dwell-text {
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: var(--body);
+}
+
+.sp-dwell.is-done .sp-dwell-text {
+  color: var(--navy);
+  font-weight: 600;
+}
+
 @media (max-width: 720px) {
   /* Volume slider needs real estate; on mobile the device volume is the
      primary control, so the slider is hidden and only the mute button

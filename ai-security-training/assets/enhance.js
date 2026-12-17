@@ -225,6 +225,8 @@
   var currentScreenId = null;
   var userHasInteracted = false; // tracks the first gesture that unblocks autoplay
   var mutedCheckShown = false;
+  var transcriptMode = false;    // user opted into reading instead of listening
+  var transcriptTimer = null;    // interval for the dwell countdown
 
   function harvestAudio() {
     /* Pick the audio src and transcript text out of each screen's .vo block
@@ -314,6 +316,10 @@
           '<button type="button" class="sp-transcript-close" aria-label="Close transcript">&#215;</button>' +
         '</div>' +
         '<p class="sp-transcript-body"></p>' +
+        '<div id="sp-dwell" class="sp-dwell" aria-live="polite" hidden>' +
+          '<div class="sp-dwell-bar"><div class="sp-dwell-bar-fill"></div></div>' +
+          '<p class="sp-dwell-text">Reading time\u2026</p>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(panel);
     transcriptPanel = panel;
@@ -450,22 +456,85 @@
     transcriptPanel.classList.add('is-open');
     player.tbtn.setAttribute('aria-expanded', 'true');
     player.tbtn.classList.add('is-open');
-    // Reading the transcript is an accessibility-equivalent way to consume
-    // the screen's content. Mark it as read after a short dwell so a
-    // quick open-and-close doesn't unlock the gate.
-    if (currentScreenId) {
-      setTimeout(function () {
-        if (transcriptPanel.classList.contains('is-open')) {
-          markTranscriptRead(currentScreenId);
-        }
-      }, 3500);
+    startTranscriptDwell();
+  }
+
+  /* Reading the transcript is accessibility-equivalent to listening, so it
+     must take as long. We start a timer sized by the audio clip's own
+     duration (or by a word-count estimate when audio isn't loaded yet) and
+     only mark the screen as "read" when it expires. A visible countdown
+     tells the learner what they're waiting for.
+
+     If the learner has already satisfied the gate (listened in full, or
+     dwelled once on this screen), reopening the transcript shows no
+     countdown. */
+  function startTranscriptDwell() {
+    if (!currentScreenId) return;
+    var meter = document.getElementById('sp-dwell');
+    if (transcriptTimer) { clearInterval(transcriptTimer); transcriptTimer = null; }
+
+    var sid = currentScreenId;
+    if (audioCompleted[sid] || transcriptRead[sid]) {
+      if (meter) meter.hidden = true;
+      return;
     }
+
+    // Dwell length: audio duration if known, otherwise words / 3 wps.
+    var dur = (player && player.audio && player.audio.duration) || 0;
+    if (!dur || !isFinite(dur)) {
+      var entry = screenAudio[sid] || {};
+      var words = (entry.transcript || '').split(/\s+/).filter(Boolean).length;
+      dur = Math.max(10, Math.ceil(words / 3.0));   // ~180 wpm pace
+    }
+    dur = Math.ceil(dur);
+
+    var started = Date.now();
+    if (meter) meter.hidden = false;
+    renderDwell(meter, dur, 0);
+
+    transcriptTimer = setInterval(function () {
+      var elapsed = (Date.now() - started) / 1000;
+      if (elapsed >= dur || !transcriptPanel.classList.contains('is-open')) {
+        clearInterval(transcriptTimer);
+        transcriptTimer = null;
+        if (transcriptPanel.classList.contains('is-open')) {
+          markTranscriptRead(sid);
+          if (meter) renderDwellDone(meter);
+        }
+        return;
+      }
+      renderDwell(meter, dur, elapsed);
+    }, 250);
+  }
+
+  function renderDwell(meter, total, elapsed) {
+    if (!meter) return;
+    var remaining = Math.max(0, Math.ceil(total - elapsed));
+    var pct = Math.min(100, (elapsed / total) * 100);
+    meter.querySelector('.sp-dwell-bar-fill').style.width = pct + '%';
+    meter.querySelector('.sp-dwell-text').textContent =
+      'Keep reading — unlocks in ' + fmt(remaining);
+  }
+
+  function renderDwellDone(meter) {
+    if (!meter) return;
+    meter.querySelector('.sp-dwell-bar-fill').style.width = '100%';
+    meter.querySelector('.sp-dwell-text').textContent = 'Section complete. You can continue when ready.';
+    meter.classList.add('is-done');
   }
 
   function closeTranscript() {
     transcriptPanel.classList.remove('is-open');
     player.tbtn.setAttribute('aria-expanded', 'false');
     player.tbtn.classList.remove('is-open');
+    if (transcriptTimer) { clearInterval(transcriptTimer); transcriptTimer = null; }
+    // Reset the dwell meter when closing so reopening restarts timing fresh
+    // (unless the gate's already satisfied, which the start logic handles).
+    var meter = document.getElementById('sp-dwell');
+    if (meter) {
+      meter.classList.remove('is-done');
+      meter.querySelector('.sp-dwell-bar-fill').style.width = '0%';
+    }
   }
 
   function loadScreenAudio(screenId) {
@@ -506,6 +575,13 @@
     player.fill.style.width = '0%';
 
     updateContinueGate();
+
+    // Transcript-mode users land on each screen with the transcript open
+    // and the dwell timer running. Running this on the next tick gives the
+    // <audio> element time to report metadata.
+    if (transcriptMode && entry.src) {
+      setTimeout(function () { openTranscript(); }, 400);
+    }
   }
 
   /* ---------- gated Continue button ---------- */
@@ -615,10 +691,10 @@
 
     p.querySelector('.autoplay-mute').addEventListener('click', function () {
       userHasInteracted = true;
-      // Pre-grant transcript-read on every screen for this session; they've
-      // told us they'll read.
-      for (var sid in screenAudio) transcriptRead[sid] = true;
-      updateContinueGate();
+      // Flag transcript mode so new screens auto-open the transcript. Each
+      // screen still has to sit through its own reading timer; opting in
+      // doesn't skip the dwell.
+      transcriptMode = true;
       openTranscript();
       p.remove();
     });
