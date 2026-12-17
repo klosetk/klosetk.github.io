@@ -268,7 +268,7 @@ window.COURSE_DATA = {
       "text": "Tell your manager and let them decide whether it needs to go further"
      }
     ],
-    "feedbackCorrect": "Correct. Report it through the security channel. Having acted on a message doesn't change what you should do next, and it doesn't change what happens to you afterwards. An account that might already be compromised is among the most time-sensitive things a security team handles. And "nothing visibly happened" is exactly what a quiet intrusion looks like.",
+    "feedbackCorrect": "Correct. Report it through the security channel. Having acted on a message doesn't change what you should do next, and it doesn't change what happens to you afterwards. An account that might already be compromised is among the most time-sensitive things a security team handles. And 'nothing visibly happened' is exactly what a quiet intrusion looks like.",
     "feedbackIncorrect": "Not quite. Changing your password helps but doesn't evict an attacker who already has a session. And nothing visible happening is exactly what a quiet intrusion looks like. Waiting for confirmation costs the hours that matter most. Routing through your manager adds delay. Tell them too if you like, but report it to security now."
    },
    {

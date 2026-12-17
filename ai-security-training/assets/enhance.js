@@ -109,6 +109,12 @@
       var home = tracks[1];
       var imgs = TRACK_IMAGES[sid];
 
+      /* Drop a marker where work currently sits. The .map below moves
+         work (and home) out of their original parent into panels, so by
+         the time we need an insertion point work.parentNode is wrong. */
+      var marker = document.createComment('tabs-anchor');
+      work.parentNode.insertBefore(marker, work);
+
       var container = el('div', 'tabs');
       var tablist = el('div', 'tablist', { role: 'tablist' });
 
@@ -156,8 +162,9 @@
         return panel;
       });
 
-      // Insert the tab wrapper where the first track was, then move both tracks into it.
-      work.parentNode.insertBefore(container, work);
+      // Put the tab wrapper where the marker is, then clean up the marker.
+      marker.parentNode.insertBefore(container, marker);
+      marker.parentNode.removeChild(marker);
       container.appendChild(tablist);
       panels.forEach(function (p) { container.appendChild(p); });
 
@@ -246,10 +253,9 @@
     var inner = navbar && navbar.querySelector('.navbar-inner');
     if (!navbar || !inner) return;
 
-    /* Reshape the navbar: existing Back/Continue row moves inside a new
-       `.navbar-nav-row`, with the sticky player above it. */
-    var navRow = el('div', 'navbar-nav-row');
-    while (inner.firstChild) navRow.appendChild(inner.firstChild);
+    /* Add the sticky player as a sibling above navbar-inner. Don't move
+       the existing Back/Continue structure — course.js holds references
+       to those elements. */
 
     var sp = el('div', 'sticky-player');
 
@@ -297,8 +303,7 @@
     sp.appendChild(missing);
     sp.appendChild(tbtn);
 
-    inner.appendChild(sp);
-    inner.appendChild(navRow);
+    navbar.insertBefore(sp, inner);
 
     /* Transcript panel lives at body level so it can slide up over the content. */
     var panel = el('div', 'sp-transcript');
