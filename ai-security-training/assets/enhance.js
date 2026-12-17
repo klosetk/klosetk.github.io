@@ -207,10 +207,229 @@
 
   /* ---------- init ---------- */
 
+  /* ---------- sticky audio player in the navbar ---------- */
+
+  /* State for the one active player and its transcript. */
+  var player = null;
+  var transcriptPanel = null;
+  var screenAudio = {};   // screen-id -> { src, transcript }
+
+  function harvestAudio() {
+    /* Pick the audio src and transcript text out of each screen's .vo block
+       before CSS hides them. */
+    Array.prototype.forEach.call(document.querySelectorAll('.screen'), function (screen) {
+      var vo = screen.querySelector('.vo');
+      if (!vo) return;
+      var audio = vo.querySelector('audio');
+      var t = vo.querySelector('.vo-transcript p');
+      screenAudio[screen.id] = {
+        src: audio ? audio.getAttribute('src') : '',
+        transcript: t ? t.textContent.trim() : ''
+      };
+    });
+  }
+
+  function fmt(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' + s : s);
+  }
+
+  function buildStickyPlayer() {
+    var navbar = document.querySelector('.navbar');
+    var inner = navbar && navbar.querySelector('.navbar-inner');
+    if (!navbar || !inner) return;
+
+    /* Reshape the navbar: existing Back/Continue row moves inside a new
+       `.navbar-nav-row`, with the sticky player above it. */
+    var navRow = el('div', 'navbar-nav-row');
+    while (inner.firstChild) navRow.appendChild(inner.firstChild);
+
+    var sp = el('div', 'sticky-player');
+
+    var play = el('button', 'sp-play', { type: 'button', 'aria-label': 'Play narration' });
+    play.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>';
+
+    var time = el('span', 'sp-time');
+    time.textContent = '0:00 / 0:00';
+
+    var progress = el('div', 'sp-progress', { role: 'slider', 'aria-label': 'Playback position',
+        'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0', tabindex: '0' });
+    var track = el('div', 'sp-progress-track');
+    var fill = el('div', 'sp-progress-fill');
+    track.appendChild(fill);
+    progress.appendChild(track);
+
+    var tbtn = el('button', 'sp-transcript-btn', { type: 'button', 'aria-expanded': 'false' });
+    tbtn.textContent = 'Transcript';
+
+    var missing = el('span', 'sp-missing');
+    missing.textContent = 'Narration not yet recorded for this screen.';
+    missing.hidden = true;
+
+    sp.appendChild(play);
+    sp.appendChild(time);
+    sp.appendChild(progress);
+    sp.appendChild(missing);
+    sp.appendChild(tbtn);
+
+    inner.appendChild(sp);
+    inner.appendChild(navRow);
+
+    /* Transcript panel lives at body level so it can slide up over the content. */
+    var panel = el('div', 'sp-transcript');
+    panel.innerHTML =
+      '<div class="sp-transcript-inner">' +
+        '<div class="sp-transcript-head">' +
+          '<span class="sp-transcript-label">Transcript</span>' +
+          '<button type="button" class="sp-transcript-close" aria-label="Close transcript">&#215;</button>' +
+        '</div>' +
+        '<p class="sp-transcript-body"></p>' +
+      '</div>';
+    document.body.appendChild(panel);
+    transcriptPanel = panel;
+
+    /* One hidden <audio> element we repoint on screen change. */
+    var audio = el('audio', '', { preload: 'metadata' });
+    audio.style.display = 'none';
+    sp.appendChild(audio);
+
+    player = {
+      wrap: sp, play: play, time: time, progress: progress, fill: fill,
+      tbtn: tbtn, missing: missing, audio: audio, body: panel.querySelector('.sp-transcript-body')
+    };
+
+    play.addEventListener('click', toggle);
+    audio.addEventListener('timeupdate', updateTime);
+    audio.addEventListener('ended', onEnded);
+    audio.addEventListener('loadedmetadata', updateTime);
+    audio.addEventListener('error', function () {
+      sp.classList.add('no-audio');
+      missing.hidden = false;
+    });
+
+    progress.addEventListener('click', function (e) { seekFromEvent(e); });
+    progress.addEventListener('keydown', function (e) {
+      if (!audio.duration) return;
+      if (e.key === 'ArrowRight') { audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); e.preventDefault(); }
+      if (e.key === 'ArrowLeft')  { audio.currentTime = Math.max(0, audio.currentTime - 5); e.preventDefault(); }
+    });
+
+    tbtn.addEventListener('click', toggleTranscript);
+    panel.querySelector('.sp-transcript-close').addEventListener('click', closeTranscript);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('is-open')) closeTranscript();
+    });
+  }
+
+  function toggle() {
+    if (!player || !player.audio.src) return;
+    if (player.audio.paused) {
+      player.audio.play().catch(function () {});
+      setPlayIcon(true);
+    } else {
+      player.audio.pause();
+      setPlayIcon(false);
+    }
+  }
+
+  function setPlayIcon(playing) {
+    player.play.innerHTML = playing
+      ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/></svg>'
+      : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>';
+    player.play.setAttribute('aria-label', playing ? 'Pause narration' : 'Play narration');
+  }
+
+  function updateTime() {
+    if (!player) return;
+    var cur = player.audio.currentTime || 0;
+    var dur = player.audio.duration || 0;
+    player.time.textContent = fmt(cur) + ' / ' + fmt(dur);
+    var pct = dur ? (cur / dur) * 100 : 0;
+    player.fill.style.width = pct + '%';
+    player.progress.setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+
+  function onEnded() { setPlayIcon(false); }
+
+  function seekFromEvent(e) {
+    if (!player || !player.audio.duration) return;
+    var rect = player.progress.getBoundingClientRect();
+    var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    player.audio.currentTime = ratio * player.audio.duration;
+  }
+
+  function toggleTranscript() {
+    if (!transcriptPanel) return;
+    if (transcriptPanel.classList.contains('is-open')) closeTranscript();
+    else openTranscript();
+  }
+
+  function openTranscript() {
+    transcriptPanel.classList.add('is-open');
+    player.tbtn.setAttribute('aria-expanded', 'true');
+    player.tbtn.classList.add('is-open');
+  }
+
+  function closeTranscript() {
+    transcriptPanel.classList.remove('is-open');
+    player.tbtn.setAttribute('aria-expanded', 'false');
+    player.tbtn.classList.remove('is-open');
+  }
+
+  function loadScreenAudio(screenId) {
+    if (!player) return;
+    var entry = screenAudio[screenId] || { src: '', transcript: '' };
+
+    // Stop whatever was playing.
+    try { player.audio.pause(); } catch (e) {}
+    player.audio.currentTime = 0;
+    setPlayIcon(false);
+    closeTranscript();
+
+    player.wrap.classList.remove('no-audio');
+    player.missing.hidden = true;
+
+    player.body.textContent = entry.transcript
+      || 'No transcript for this screen.';
+
+    if (entry.src) {
+      // HEAD-style check: just set src and let the error handler flip the UI
+      // if the file isn't there. Keeps this simple and doesn't block init.
+      player.audio.src = entry.src;
+      player.audio.load();
+    } else {
+      player.audio.removeAttribute('src');
+      player.audio.load();
+      player.wrap.classList.add('no-audio');
+      player.missing.hidden = false;
+    }
+
+    player.time.textContent = '0:00 / 0:00';
+    player.fill.style.width = '0%';
+  }
+
   function init() {
+    harvestAudio();
     insertHeroes();
     buildTabs();
     makeStatsInteractive();
+    buildStickyPlayer();
+
+    /* Point the player at the initially-active screen. */
+    var active = document.querySelector('.screen.active');
+    if (active) loadScreenAudio(active.id);
+
+    /* Watch for screen changes. course.js toggles the .active class on
+       the current screen, so a mutation observer on the main container
+       catches every navigation. */
+    var main = document.getElementById('main') || document.body;
+    var observer = new MutationObserver(function () {
+      var now = document.querySelector('.screen.active');
+      if (now) loadScreenAudio(now.id);
+    });
+    observer.observe(main, { attributes: true, subtree: true, attributeFilter: ['class'] });
   }
 
   if (document.readyState === 'loading') {
