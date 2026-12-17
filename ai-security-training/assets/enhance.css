@@ -1,0 +1,201 @@
+/*
+ * Visual enhancement layer on top of course.css.
+ * Hero images, interactive tabs, flippable stat cards, AI-generated badges.
+ */
+
+/* --- AI-generated badge -------------------------------------------- */
+
+.ai-wrap {
+  position: relative;
+  display: block;
+}
+
+.ai-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 8px;
+  background: rgba(11, 42, 91, 0.86);
+  color: var(--sky);
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ai-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* --- hero image per screen ----------------------------------------- */
+
+.screen .hero {
+  position: relative;
+  margin: 10px 0 24px;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 7;
+  background: var(--pale);
+  box-shadow: 0 2px 12px rgba(11, 42, 91, 0.08);
+}
+
+.screen .hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- tabbed work/home tracks --------------------------------------- */
+
+.tabs {
+  margin: 22px 0 18px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 1px 6px rgba(11, 42, 91, 0.04);
+}
+
+.tablist {
+  display: flex;
+  gap: 0;
+  background: var(--pale);
+  border-bottom: 1px solid var(--rule);
+}
+
+.tab {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  padding: 16px 20px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--body);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 120ms ease, color 120ms ease;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tab:hover { color: var(--navy); background: rgba(255, 255, 255, 0.5); }
+
+.tab.is-active {
+  color: var(--navy);
+  background: var(--white);
+  border-bottom-color: var(--navy);
+}
+
+/* Fill vs outline dot so the two tabs stay distinguishable without hue */
+.tab-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+}
+.tab-dot.work { background: var(--navy); }
+.tab-dot.home { background: transparent; }
+
+.tab-panel {
+  display: none;
+  padding: 22px 24px 20px;
+}
+
+.tab-panel.is-active {
+  display: block;
+  animation: fade-in 180ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel.is-active { animation: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.track-figure {
+  position: relative;
+  margin: 0 0 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--pale);
+}
+
+.track-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- clickable stat (flip for source) ------------------------------ */
+
+.stat.stat-interactive {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  transition: transform 140ms ease;
+}
+
+.stat.stat-interactive:hover {
+  transform: translateY(-1px);
+}
+
+.stat.stat-interactive::after {
+  content: 'tap for source';
+  position: absolute;
+  bottom: 8px;
+  right: 14px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 1px;
+  color: var(--sky);
+  opacity: 0.6;
+}
+
+.stat.stat-interactive.is-flipped::after {
+  content: 'tap to hide source';
+}
+
+/* Scope the hide-source rules to the JS-enhanced state only, so with
+   no JS the source is always visible. */
+.stat.stat-interactive .stat-src {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0 !important;
+  transition: max-height 180ms ease, opacity 180ms ease, margin-top 180ms ease;
+}
+
+.stat.stat-interactive.is-flipped .stat-src {
+  max-height: 80px;
+  opacity: 1;
+  margin-top: 8px !important;
+}
+
+/* --- small screens --------------------------------------------------- */
+
+@media (max-width: 560px) {
+  .screen .hero { aspect-ratio: 4 / 3; margin: 6px 0 18px; }
+  .ai-badge { font-size: 0.6rem; padding: 4px 8px; }
+  .tab { padding: 14px 10px; font-size: 0.74rem; letter-spacing: 1px; }
+  .tab-panel { padding: 18px 16px; }
+}
