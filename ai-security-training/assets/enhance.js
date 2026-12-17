@@ -557,12 +557,15 @@
     if (entry.src) {
       player.audio.src = entry.src;
       player.audio.load();
-      // Try to autoplay. Browsers block the first attempt before any user
-      // gesture; the error handler shows the tap-to-start overlay.
-      var p = player.audio.play();
-      if (p && p.catch) {
-        p.then(function () { setPlayIcon(true); })
-         .catch(function () { showAutoplayPrompt(); setPlayIcon(false); });
+      // Autoplay is for listening mode only. Transcript-mode learners get
+      // silence by default; if they want audio on a specific screen, the
+      // play button is one click away.
+      if (!transcriptMode) {
+        var p = player.audio.play();
+        if (p && p.catch) {
+          p.then(function () { setPlayIcon(true); })
+           .catch(function () { showAutoplayPrompt(); setPlayIcon(false); });
+        }
       }
     } else {
       player.audio.removeAttribute('src');
