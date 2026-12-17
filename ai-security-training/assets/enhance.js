@@ -256,6 +256,22 @@
     var play = el('button', 'sp-play', { type: 'button', 'aria-label': 'Play narration' });
     play.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>';
 
+    var replay = el('button', 'sp-icon-btn sp-replay', { type: 'button', 'aria-label': 'Replay from the start' });
+    replay.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">'
+      + '<path d="M8 3V1L4 4l4 3V5a4 4 0 1 1-4 4H2.5A5.5 5.5 0 1 0 8 3z" fill="currentColor"/>'
+      + '</svg>';
+
+    var vol = el('div', 'sp-volume');
+    vol.innerHTML = '<button type="button" class="sp-icon-btn sp-vol-btn" aria-label="Mute">'
+      + '<svg class="sp-vol-on" viewBox="0 0 16 16" aria-hidden="true">'
+        + '<path d="M3 6v4h2l3 3V3L5 6H3zm8.5 2a3.5 3.5 0 0 0-2-3.15v6.3A3.5 3.5 0 0 0 11.5 8z" fill="currentColor"/>'
+      + '</svg>'
+      + '<svg class="sp-vol-off" viewBox="0 0 16 16" aria-hidden="true">'
+        + '<path d="M3 6v4h2l3 3V3L5 6H3zm9.3 1l1.4-1.4-.7-.7L11.6 6.3 10.2 5l-.7.7L10.9 7 9.5 8.4l.7.7 1.4-1.4 1.4 1.4.7-.7L12.3 7z" fill="currentColor"/>'
+      + '</svg>'
+      + '</button>'
+      + '<input type="range" class="sp-vol-slider" min="0" max="100" value="80" aria-label="Volume">';
+
     var time = el('span', 'sp-time');
     time.textContent = '0:00 / 0:00';
 
@@ -274,6 +290,8 @@
     missing.hidden = true;
 
     sp.appendChild(play);
+    sp.appendChild(replay);
+    sp.appendChild(vol);
     sp.appendChild(time);
     sp.appendChild(progress);
     sp.appendChild(missing);
@@ -301,11 +319,53 @@
     sp.appendChild(audio);
 
     player = {
-      wrap: sp, play: play, time: time, progress: progress, fill: fill,
-      tbtn: tbtn, missing: missing, audio: audio, body: panel.querySelector('.sp-transcript-body')
+      wrap: sp, play: play, replay: replay, time: time, progress: progress, fill: fill,
+      tbtn: tbtn, missing: missing, audio: audio, body: panel.querySelector('.sp-transcript-body'),
+      volBtn: vol.querySelector('.sp-vol-btn'),
+      volSlider: vol.querySelector('.sp-vol-slider')
     };
 
+    /* Persist volume across screens and sessions. */
+    var savedVol = parseFloat(localStorage.getItem('aiy-vol'));
+    if (!isNaN(savedVol)) {
+      player.volSlider.value = Math.round(savedVol * 100);
+      audio.volume = savedVol;
+    } else {
+      audio.volume = 0.8;
+    }
+    updateVolIcon();
+
     play.addEventListener('click', toggle);
+
+    replay.addEventListener('click', function () {
+      if (!player.audio.src) return;
+      player.audio.currentTime = 0;
+      var p = player.audio.play();
+      if (p && p.catch) p.then(function () { setPlayIcon(true); }).catch(function () {});
+    });
+
+    player.volSlider.addEventListener('input', function () {
+      var v = parseInt(player.volSlider.value, 10) / 100;
+      player.audio.volume = v;
+      player.audio.muted = (v === 0);
+      localStorage.setItem('aiy-vol', String(v));
+      updateVolIcon();
+    });
+
+    player.volBtn.addEventListener('click', function () {
+      var wasMuted = player.audio.muted || player.audio.volume === 0;
+      if (wasMuted) {
+        var restore = parseFloat(localStorage.getItem('aiy-vol-before-mute')) || 0.8;
+        player.audio.muted = false;
+        player.audio.volume = restore;
+        player.volSlider.value = Math.round(restore * 100);
+      } else {
+        localStorage.setItem('aiy-vol-before-mute', String(player.audio.volume));
+        player.audio.muted = true;
+        player.volSlider.value = 0;
+      }
+      updateVolIcon();
+    });
     audio.addEventListener('timeupdate', updateTime);
     audio.addEventListener('ended', onEnded);
     audio.addEventListener('loadedmetadata', updateTime);
@@ -359,6 +419,13 @@
   function onEnded() {
     setPlayIcon(false);
     if (currentScreenId) markAudioCompleted(currentScreenId);
+  }
+
+  function updateVolIcon() {
+    if (!player) return;
+    var muted = player.audio.muted || player.audio.volume === 0;
+    player.volBtn.classList.toggle('is-muted', muted);
+    player.volBtn.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
   }
 
   function seekFromEvent(e) {

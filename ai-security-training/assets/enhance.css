@@ -52,6 +52,42 @@
 .sp-play:active { transform: scale(0.95); }
 .sp-play svg { width: 16px; height: 16px; }
 
+.sp-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition: background 120ms ease;
+}
+
+.sp-icon-btn:hover { background: var(--rule); }
+.sp-icon-btn svg { width: 15px; height: 15px; }
+
+.sp-volume {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.sp-vol-on, .sp-vol-off { display: none; }
+.sp-vol-btn:not(.is-muted) .sp-vol-on { display: block; }
+.sp-vol-btn.is-muted .sp-vol-off { display: block; color: var(--flag); }
+
+.sp-vol-slider {
+  width: 64px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--navy);
+}
+
 .sp-time {
   font-family: 'JetBrains Mono', 'Courier New', monospace;
   font-size: 0.72rem;
@@ -200,12 +236,21 @@
   margin: 0;
 }
 
+@media (max-width: 720px) {
+  /* Volume slider needs real estate; on mobile the device volume is the
+     primary control, so the slider is hidden and only the mute button
+     stays. */
+  .sp-vol-slider { display: none; }
+}
+
 @media (max-width: 560px) {
-  .sticky-player { padding: 8px 14px; gap: 8px; }
-  .sp-time { min-width: 68px; font-size: 0.65rem; }
+  .sticky-player { padding: 8px 10px; gap: 4px; }
+  .sp-time { min-width: 62px; font-size: 0.62rem; }
   .sp-transcript-btn { padding: 6px 10px; font-size: 0.65rem; }
   .navbar-nav-row { padding: 8px 14px; }
   .sp-transcript-inner { padding: 14px 16px 20px; }
+  .sp-icon-btn { width: 28px; height: 28px; }
+  .sp-icon-btn svg { width: 13px; height: 13px; }
 }
 
 /* --- gated Continue button -------------------------------------------- */
