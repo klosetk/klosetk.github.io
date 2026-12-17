@@ -212,7 +212,12 @@
   /* State for the one active player and its transcript. */
   var player = null;
   var transcriptPanel = null;
-  var screenAudio = {};   // screen-id -> { src, transcript }
+  var screenAudio = {};          // screen-id -> { src, transcript }
+  var audioCompleted = {};       // screen-id -> true once heard end to end
+  var transcriptRead = {};       // screen-id -> true once transcript dwelled on
+  var currentScreenId = null;
+  var userHasInteracted = false; // tracks the first gesture that unblocks autoplay
+  var mutedCheckShown = false;
 
   function harvestAudio() {
     /* Pick the audio src and transcript text out of each screen's .vo block
@@ -351,7 +356,10 @@
     player.progress.setAttribute('aria-valuenow', String(Math.round(pct)));
   }
 
-  function onEnded() { setPlayIcon(false); }
+  function onEnded() {
+    setPlayIcon(false);
+    if (currentScreenId) markAudioCompleted(currentScreenId);
+  }
 
   function seekFromEvent(e) {
     if (!player || !player.audio.duration) return;
@@ -370,6 +378,16 @@
     transcriptPanel.classList.add('is-open');
     player.tbtn.setAttribute('aria-expanded', 'true');
     player.tbtn.classList.add('is-open');
+    // Reading the transcript is an accessibility-equivalent way to consume
+    // the screen's content. Mark it as read after a short dwell so a
+    // quick open-and-close doesn't unlock the gate.
+    if (currentScreenId) {
+      setTimeout(function () {
+        if (transcriptPanel.classList.contains('is-open')) {
+          markTranscriptRead(currentScreenId);
+        }
+      }, 3500);
+    }
   }
 
   function closeTranscript() {
@@ -381,6 +399,7 @@
   function loadScreenAudio(screenId) {
     if (!player) return;
     var entry = screenAudio[screenId] || { src: '', transcript: '' };
+    currentScreenId = screenId;
 
     // Stop whatever was playing.
     try { player.audio.pause(); } catch (e) {}
@@ -395,10 +414,15 @@
       || 'No transcript for this screen.';
 
     if (entry.src) {
-      // HEAD-style check: just set src and let the error handler flip the UI
-      // if the file isn't there. Keeps this simple and doesn't block init.
       player.audio.src = entry.src;
       player.audio.load();
+      // Try to autoplay. Browsers block the first attempt before any user
+      // gesture; the error handler shows the tap-to-start overlay.
+      var p = player.audio.play();
+      if (p && p.catch) {
+        p.then(function () { setPlayIcon(true); })
+         .catch(function () { showAutoplayPrompt(); setPlayIcon(false); });
+      }
     } else {
       player.audio.removeAttribute('src');
       player.audio.load();
@@ -408,6 +432,129 @@
 
     player.time.textContent = '0:00 / 0:00';
     player.fill.style.width = '0%';
+
+    updateContinueGate();
+  }
+
+  /* ---------- gated Continue button ---------- */
+
+  function needsGate(screenEl) {
+    if (!screenEl) return false;
+    var kind = screenEl.dataset.kind;
+    // Only content screens have the Continue button. Checkpoints, quiz, and
+    // results manage their own navigation and are not gated.
+    if (kind !== 'content') return false;
+    var entry = screenAudio[screenEl.id];
+    return !!(entry && entry.src);
+  }
+
+  function updateContinueGate() {
+    var next = document.getElementById('btn-next');
+    if (!next) return;
+    var screen = document.querySelector('.screen.active');
+    if (!screen) return;
+
+    if (!needsGate(screen)) {
+      next.classList.remove('is-gated');
+      next.removeAttribute('data-gate-reason');
+      return;
+    }
+
+    var sid = screen.id;
+    var passed = audioCompleted[sid] || transcriptRead[sid];
+
+    if (passed) {
+      next.classList.remove('is-gated');
+      next.removeAttribute('data-gate-reason');
+    } else {
+      next.classList.add('is-gated');
+      next.setAttribute('data-gate-reason', 'Listen to the narration or read the transcript first.');
+    }
+  }
+
+  function markAudioCompleted(sid) {
+    audioCompleted[sid] = true;
+    if (sid === currentScreenId) updateContinueGate();
+  }
+
+  function markTranscriptRead(sid) {
+    transcriptRead[sid] = true;
+    if (sid === currentScreenId) updateContinueGate();
+  }
+
+  function installContinueGate() {
+    var next = document.getElementById('btn-next');
+    if (!next) return;
+
+    // Capture-phase listener intercepts the click before course.js sees it.
+    next.addEventListener('click', function (e) {
+      if (next.classList.contains('is-gated')) {
+        e.stopPropagation();
+        e.preventDefault();
+        showGatePrompt();
+      }
+    }, true);
+  }
+
+  function showGatePrompt() {
+    var existing = document.getElementById('gate-toast');
+    if (existing) existing.remove();
+
+    var t = el('div', 'gate-toast', { id: 'gate-toast', role: 'status' });
+    t.innerHTML = '<p><strong>Listen to the narration first.</strong> '
+      + 'Or open the transcript and read it to the end.</p>';
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add('is-visible'); });
+    setTimeout(function () {
+      t.classList.remove('is-visible');
+      setTimeout(function () { t.remove(); }, 300);
+    }, 3200);
+  }
+
+  /* ---------- autoplay prompt (first-screen gesture requirement) ---------- */
+
+  function showAutoplayPrompt() {
+    if (userHasInteracted) return; // after first gesture, autoplay works
+    var existing = document.getElementById('autoplay-prompt');
+    if (existing) return;
+
+    var p = el('div', 'autoplay-prompt', { id: 'autoplay-prompt', role: 'dialog',
+      'aria-labelledby': 'autoplay-prompt-h' });
+    p.innerHTML =
+      '<div class="autoplay-prompt-inner">' +
+        '<h3 id="autoplay-prompt-h">Turn your sound on</h3>' +
+        '<p>This training uses voiced instruction. Each section needs to be '
+        + 'heard or read to the end before you can continue.</p>' +
+        '<p class="autoplay-tip">If your speakers are muted or you&rsquo;d '
+        + 'rather read, open the <strong>Transcript</strong> for each '
+        + 'section instead.</p>' +
+        '<button type="button" class="btn autoplay-start">Start the audio</button>' +
+        '<button type="button" class="btn secondary autoplay-mute">I&rsquo;ll read the transcripts</button>' +
+      '</div>';
+    document.body.appendChild(p);
+
+    p.querySelector('.autoplay-start').addEventListener('click', function () {
+      userHasInteracted = true;
+      if (player && player.audio.src) {
+        player.audio.play().then(function () { setPlayIcon(true); }).catch(function () {});
+      }
+      p.remove();
+    });
+
+    p.querySelector('.autoplay-mute').addEventListener('click', function () {
+      userHasInteracted = true;
+      // Pre-grant transcript-read on every screen for this session; they've
+      // told us they'll read.
+      for (var sid in screenAudio) transcriptRead[sid] = true;
+      updateContinueGate();
+      openTranscript();
+      p.remove();
+    });
+  }
+
+  function markFirstGesture() {
+    userHasInteracted = true;
+    document.removeEventListener('click', markFirstGesture, true);
   }
 
   function init() {
@@ -416,6 +563,9 @@
     buildTabs();
     makeStatsInteractive();
     buildStickyPlayer();
+    installContinueGate();
+
+    document.addEventListener('click', markFirstGesture, true);
 
     /* Point the player at the initially-active screen. */
     var active = document.querySelector('.screen.active');
@@ -427,9 +577,41 @@
     var main = document.getElementById('main') || document.body;
     var observer = new MutationObserver(function () {
       var now = document.querySelector('.screen.active');
-      if (now) loadScreenAudio(now.id);
+      if (now && now.id !== currentScreenId) loadScreenAudio(now.id);
     });
     observer.observe(main, { attributes: true, subtree: true, attributeFilter: ['class'] });
+
+    /* Auto-play the answer audio when a FAQ question is opened, and pause
+       the narration while it plays so they don't overlap. */
+    document.body.addEventListener('click', function (e) {
+      var q = e.target.closest ? e.target.closest('.qa-q') : null;
+      if (!q) return;
+      // Give ui.js a tick to update aria-expanded, then act on the new state.
+      setTimeout(function () {
+        if (q.getAttribute('aria-expanded') !== 'true') return;
+        var answer = document.getElementById(q.getAttribute('aria-controls'));
+        if (!answer) return;
+        var qAudio = answer.querySelector('audio');
+        if (!qAudio) return;
+
+        // Stop other question audios in the same panel.
+        var panel = q.closest('.qa-panel');
+        if (panel) {
+          Array.prototype.forEach.call(panel.querySelectorAll('audio'), function (a) {
+            if (a !== qAudio && !a.paused) { a.pause(); a.currentTime = 0; }
+          });
+        }
+
+        // Pause the main narration during the FAQ answer.
+        if (player && !player.audio.paused) {
+          player.audio.pause();
+          setPlayIcon(false);
+        }
+
+        var pr = qAudio.play();
+        if (pr && pr.catch) pr.catch(function () { /* missing or blocked */ });
+      }, 10);
+    });
   }
 
   if (document.readyState === 'loading') {
