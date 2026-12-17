@@ -40,14 +40,14 @@ html, body {
   padding: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+  font-family: 'Zalando Sans', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   font-size: 16.5px;
   line-height: 1.7;
   -webkit-text-size-adjust: 100%;
 }
 
 h1, h2, h3 {
-  font-family: 'Zalando Sans', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  font-family: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
   line-height: 1.14;
   margin: 0 0 0.5em;
   font-weight: 800;
@@ -109,7 +109,7 @@ a { color: var(--defense); }
 }
 
 .course-name {
-  font-family: 'Zalando Sans', Arial, sans-serif;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.3px;
@@ -192,7 +192,7 @@ main {
 }
 
 .stat-num {
-  font-family: 'Zalando Sans', Arial, sans-serif;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
   font-size: 2.6rem;
   font-weight: 600;
   color: var(--threat-bright);
@@ -282,7 +282,7 @@ main {
 }
 
 .habit-n {
-  font-family: 'Zalando Sans', Arial, sans-serif;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
   font-weight: 600;
   color: var(--defense);
   font-size: 0.95rem;
@@ -319,7 +319,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
 legend {
   font-size: 1.25rem;
   line-height: 1.4;
-  font-family: 'Zalando Sans', Arial, sans-serif;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
   font-weight: 600;
   margin-bottom: 18px;
   padding: 0;
@@ -391,7 +391,7 @@ legend {
   font-weight: 600;
   display: block;
   margin-bottom: 6px;
-  font-family: 'Zalando Sans', Arial, sans-serif;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
 }
 
 /* --- simulator ------------------------------------------------------ */
@@ -418,7 +418,7 @@ legend {
   font-size: 0.92rem;
   color: var(--body);
   margin-bottom: 4px;
-  font-family: 'Zalando Sans', Arial, sans-serif;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
 }
 
 .sim-subject {
@@ -541,7 +541,7 @@ legend {
 .scorecard.failed { border-color: var(--no-border); background: var(--no-bg); }
 
 .score-pct {
-  font-family: 'Zalando Sans', Arial, sans-serif;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
   font-size: 3.4rem;
   font-weight: 600;
   line-height: 1;
@@ -551,7 +551,7 @@ legend {
 .score-verdict {
   font-size: 1.3rem;
   font-weight: 600;
-  font-family: 'Zalando Sans', Arial, sans-serif;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
   margin-bottom: 6px;
 }
 
@@ -674,7 +674,7 @@ legend {
 .qa-fab[hidden] { display: none; }
 
 .qa-fab-mark {
-  font-family: 'Zalando Sans', Arial, sans-serif;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
   font-size: 1.6rem;
   font-weight: 800;
   line-height: 1;
@@ -689,7 +689,7 @@ legend {
   white-space: nowrap;
   background: var(--navy);
   color: var(--white);
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-family: 'Zalando Sans', Arial, sans-serif;
   font-size: 0.78rem;
   padding: 8px 14px;
   border-radius: 8px;
