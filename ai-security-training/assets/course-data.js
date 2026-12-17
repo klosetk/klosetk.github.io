@@ -11,7 +11,7 @@ window.COURSE_DATA = {
   },
   {
    "id": "o2",
-   "text": "Verify any request for money, credentials, or data through a separate channel you already trusted"
+   "text": "Verify any request involving money, credentials, or data through a separate channel you already trusted."
   },
   {
    "id": "o3",
@@ -23,7 +23,7 @@ window.COURSE_DATA = {
   },
   {
    "id": "o5",
-   "text": "Report a suspected AI-enabled incident through the correct channel within the same working day — including when you have already acted on it"
+   "text": "Report a suspected AI-enabled incident through the right channel the same working day, even if you've already acted on it."
   }
  ],
  "assessment": {
@@ -52,8 +52,8 @@ window.COURSE_DATA = {
       "text": "Whether the sender's address matches previous emails from that vendor"
      }
     ],
-    "feedbackCorrect": "Correct. The category of request is what triggers the control, not how the message reads. A change to payment details gets routed for verification against the number already on file — because accurate details and fluent writing are now cheap to produce, and a spoofed or compromised address looks right.",
-    "feedbackIncorrect": "Not quite. Writing quality, accurate invoice details, and a matching sender address can all be reproduced or spoofed — real context is exactly what an AI-assisted attacker gathers first. What should drive your response is the type of request: a change to payment details triggers verification, regardless of how convincing the message is."
+    "feedbackCorrect": "Correct. What triggers the control is the type of request, not how the message reads. A change to payment details gets routed to Accounts Payable for verification against the number on file. Accurate details and fluent writing are cheap to produce now, and a compromised address still looks right.",
+    "feedbackIncorrect": "Not quite. Writing quality, accurate invoice details, and a matching sender address can all be reproduced or spoofed. Real context is exactly what an AI-assisted attacker gathers first. What should drive your response is the type of request. A change to payment details triggers verification, regardless of how convincing the message is."
    },
    {
     "id": "q1b",
@@ -79,8 +79,8 @@ window.COURSE_DATA = {
       "text": "It is well formatted and uses the company's correct logo and colours"
      }
     ],
-    "feedbackCorrect": "Correct. What the message asks of you is still informative, because the attacker's goal has not changed even though their writing has. Spelling, personal details, and correct branding are now all cheap to produce and tell you nothing either way.",
-    "feedbackIncorrect": "Not quite. Clean spelling, accurate personal details, and correct branding were once useful signals and are now all cheap to produce — none of them tells you anything. What remains informative is what the message is asking of you: irreversible, urgent, and quiet is the combination worth reacting to."
+    "feedbackCorrect": "Correct. What the message is asking of you is still informative. The attacker's goal hasn't changed even though their writing has. Spelling, personal details, and correct branding are all cheap to produce now, and they tell you nothing either way.",
+    "feedbackIncorrect": "Not quite. Clean spelling, accurate personal details, and correct branding were useful signals once. They're all cheap to produce now, and none of them tells you anything. What stays informative is what the message is asking you to do. Irreversible, urgent, and quiet is the combination worth reacting to."
    },
    {
     "id": "q2a",
@@ -106,8 +106,8 @@ window.COURSE_DATA = {
       "text": "Send a smaller amount than requested as a precaution"
      }
     ],
-    "feedbackCorrect": "Correct. Calling back on a number you already have defeats the attack — whoever is on the line cannot answer the real person's phone. If they don't pick up, call another family member before doing anything else. And note that the request for secrecy was itself a signal: it exists to stop you checking with anyone.",
-    "feedbackIncorrect": "Not quite — and on the personal-question option, note this is not the same as a pre-agreed safe-word. Details like a pet's name or a school are discoverable from public posts. A safe-word agreed in advance is much better, though even then a frightened real relative may forget it. Listening for artifacts is unreliable, and sending a smaller amount confirms you can be reached this way — the next call asks for more. The move that settles it is hanging up and calling back on the number you already have."
+    "feedbackCorrect": "Correct. Calling back on a number you already have defeats the attack. Whoever is on the line can't answer the real person's phone. If they don't pick up, call another family member before doing anything else. Notice too that the request for secrecy was itself a signal. It exists to stop you checking with anyone.",
+    "feedbackIncorrect": "Not quite. A quick note on the personal-question option: that's not the same as a pre-agreed safe-word. Details like a pet's name or a school are discoverable from public posts. A safe-word agreed in advance is much better, though even then a frightened real relative might forget it. Listening for artifacts is unreliable. Sending a smaller amount confirms you can be reached this way, and the next call asks for more. The move that settles it is hanging up and calling back on the number you already have."
    },
    {
     "id": "q2b",
@@ -133,8 +133,8 @@ window.COURSE_DATA = {
       "text": "Process it but flag it to your manager afterwards"
      }
     ],
-    "feedbackCorrect": "Correct, and the secrecy is the part to notice. A request to bypass normal process is the red flag, not the payment itself. Real executives expect controls to apply to them, and escalating is never insubordination.",
-    "feedbackIncorrect": "Not quite. Seeing and hearing someone is no longer verification — that is exactly what this attack defeats. An email from the same compromised or spoofed source proves nothing either, and flagging it afterwards is too late, because a wire is hard to recall once sent. Confirm through a separate known channel before anything moves."
+    "feedbackCorrect": "Correct, and the secrecy is what to notice. A request to bypass normal process is the red flag, not the payment itself. Real executives expect controls to apply to them, and escalating is never insubordination.",
+    "feedbackIncorrect": "Not quite. Seeing and hearing someone isn't verification anymore. That's exactly what this attack defeats. An email from the same compromised or spoofed source proves nothing either. Flagging it afterwards is too late, because a wire is hard to recall once sent. Confirm through a separate known channel before anything moves."
    },
    {
     "id": "q3a",
@@ -160,8 +160,8 @@ window.COURSE_DATA = {
       "text": "A policy violation best handled by deleting the conversation afterwards"
      }
     ],
-    "feedbackCorrect": "Correct. This is a real exposure even with no attacker present. And there is a second half worth knowing: the slow approved tool is the root cause, so filing that gap is what stops the next person doing the same thing.",
-    "feedbackIncorrect": "Not quite. The exposure happens at the moment of pasting, whether or not the output was saved, and the absence of an attacker does not make it safe — the data has left controlled systems. Deleting the conversation afterwards does not remove the data from the other side, and it means nobody learns the approved tool was too slow. If you have already done this — most people have, at some point — reporting it now is both the fix and the end of it."
+    "feedbackCorrect": "Correct. This is a real exposure even with no attacker involved. The slow approved tool is the real root cause, and filing that gap is what stops the next person from doing the same thing.",
+    "feedbackIncorrect": "Not quite. The exposure happens at the moment of pasting, whether or not the output is saved. The absence of an attacker doesn't make it safe. The data has left controlled systems. Deleting the conversation afterwards doesn't remove the data from the other side, and it means nobody learns the approved tool was too slow. If you've already done this (most people have, at some point), reporting it now is both the fix and the end of it."
    },
    {
     "id": "q3b",
@@ -187,8 +187,8 @@ window.COURSE_DATA = {
       "text": "Upload it to a paid account rather than a free one, since paid tiers are private"
      }
     ],
-    "feedbackCorrect": "Correct. The tool almost never needs the identifying details to answer your actual question, and leaving them out costs you nothing. Redaction is the one step that works regardless of a provider's policies.",
-    "feedbackIncorrect": "Not quite. The tool rarely needs names or identifying numbers to explain a passage, so uploading them gains nothing. Deleting afterwards does not reliably remove data already processed, and a paid tier changes the terms but still means someone else holds the document. Redact first, then ask."
+    "feedbackCorrect": "Correct. The tool almost never needs the identifying details to answer your actual question. Leaving them out costs you nothing. Redaction is the one step that works regardless of a provider's policies.",
+    "feedbackIncorrect": "Not quite. The tool rarely needs names or identifying numbers to explain a passage, so uploading them gains nothing. Deleting afterwards doesn't reliably remove data already processed. A paid tier changes the terms but still means someone else holds the document. Redact first. Then ask."
    },
    {
     "id": "q4a",
@@ -214,8 +214,8 @@ window.COURSE_DATA = {
       "text": "The integration was misconfigured at setup, so IT should re-check its permissions"
      }
     ],
-    "feedbackCorrect": "Correct. The assistant could not distinguish your instructions from instructions embedded in the content it was asked to read. Report it as a security event. Your security team may well raise it with the vendor and re-check permissions too — but that happens after it is reported, not instead.",
-    "feedbackIncorrect": "Not quite. This is prompt injection: hidden instructions inside the document were treated as a legitimate command. A misconfiguration or a vendor bug is a reasonable guess, and permissions may genuinely need review — but the behavior here is an attack working as designed, so it is reported as a security event first."
+    "feedbackCorrect": "Correct. The assistant couldn't distinguish your instructions from instructions embedded in the content it was asked to read. Report it as a security event. Your security team might well raise it with the vendor and re-check permissions too, but that happens after it's reported, not instead.",
+    "feedbackIncorrect": "Not quite. This is prompt injection. Hidden instructions inside the document were treated as a legitimate command. A misconfiguration or a vendor bug is a reasonable guess, and permissions may genuinely need review. But the behavior here is an attack working as designed, so it gets reported as a security event first."
    },
    {
     "id": "q4b",
@@ -241,8 +241,8 @@ window.COURSE_DATA = {
       "text": "Whether it is free or paid, since paid tools are less likely to misuse data"
      }
     ],
-    "feedbackCorrect": "Correct. The permission is the risk, independent of the publisher's intentions — if the extension is malicious, compromised, or simply fed a hidden instruction by a page, it can act across every account you are signed in to.",
-    "feedbackIncorrect": "Not quite. Reviews and install counts can be fabricated and do not survive an extension changing hands or being compromised, and price says nothing about data handling. What matters is the scope of the permission itself: full page access gives the tool the same reach over your email and bank that you have."
+    "feedbackCorrect": "Correct. The permission itself is the risk, independent of the publisher's intentions. If the extension is malicious, compromised, or simply fed a hidden instruction by a page, it can act across every account you're signed into.",
+    "feedbackIncorrect": "Not quite. Reviews and install counts can be fabricated, and they don't survive an extension changing hands or being compromised. Price says nothing about data handling. What matters is the scope of the permission itself. Full page access gives the tool the same reach over your email and bank that you have."
    },
    {
     "id": "q5a",
@@ -261,21 +261,21 @@ window.COURSE_DATA = {
      },
      {
       "id": "c",
-      "text": "Wait until you can confirm something actually went wrong, so you don't raise a false alarm"
+      "text": "Wait until something visibly goes wrong, so you don't raise a false alarm"
      },
      {
       "id": "d",
       "text": "Tell your manager and let them decide whether it needs to go further"
      }
     ],
-    "feedbackCorrect": "Correct. Report it through the security channel. Having acted on a message does not change what you should do next, and it does not change what happens to you afterwards. An account that may already be compromised is among the most time-sensitive things a security team handles — and 'nothing visibly happened' is what a quiet intrusion looks like.",
-    "feedbackIncorrect": "Not quite. Changing your password helps but does not evict an attacker who already has a session, and nothing visible happening is exactly what a quiet intrusion looks like. Waiting for confirmation costs the hours that matter most, and routing through your manager adds delay — tell them as well if you like, but report it to security now."
+    "feedbackCorrect": "Correct. Report it through the security channel. Having acted on a message doesn't change what you should do next, and it doesn't change what happens to you afterwards. An account that might already be compromised is among the most time-sensitive things a security team handles. And "nothing visibly happened" is exactly what a quiet intrusion looks like.",
+    "feedbackIncorrect": "Not quite. Changing your password helps but doesn't evict an attacker who already has a session. And nothing visible happening is exactly what a quiet intrusion looks like. Waiting for confirmation costs the hours that matter most. Routing through your manager adds delay. Tell them too if you like, but report it to security now."
    },
    {
     "id": "q5b",
     "objective": "o5",
     "context": "personal",
-    "prompt": "You get a suspicious message at work that you are fairly — but not completely — sure is a phishing attempt. You have not clicked anything. What is the right move?",
+    "prompt": "You get a suspicious message at work that you're fairly, but not completely, sure is a phishing attempt. You have not clicked anything. What is the right move?",
     "options": [
      {
       "id": "a",
@@ -295,8 +295,8 @@ window.COURSE_DATA = {
       "text": "Wait to see whether anyone else reports the same message first"
      }
     ],
-    "feedbackCorrect": "Correct. Uncertainty is not a reason to stay quiet — unsure reports are cheap to triage, and your report may be the one that reveals a campaign hitting other people. Keeping the message intact preserves what the security team needs to investigate.",
-    "feedbackIncorrect": "Not quite. Deleting it destroys the evidence and leaves the campaign running against colleagues, and waiting for someone else to report first means nobody does. Forwarding to colleagues spreads a live malicious message — warn them in your own words instead, and report the original through the security channel without deleting it."
+    "feedbackCorrect": "Correct. Uncertainty isn't a reason to stay quiet. Unsure reports are cheap to triage, and your report might be the one that reveals a campaign hitting other people. Keeping the message intact preserves what the security team needs to investigate.",
+    "feedbackIncorrect": "Not quite. Deleting it destroys the evidence and leaves the campaign running against colleagues. Waiting for someone else to report first means nobody does. Forwarding to colleagues spreads a live malicious message. Warn them in your own words instead, and report the original through the security channel without deleting it."
    }
   ]
  },
@@ -306,7 +306,7 @@ window.COURSE_DATA = {
    "after": "m1",
    "title": "Two things in your queue",
    "intro": "You've just learned the rule. Here it is against real traffic.",
-   "framing": "One of these two is completely legitimate. If the answer to everything is 'report it', the security desk drowns and real incidents get buried — so what's being practised is which response fits, not whether to be suspicious.",
+   "framing": "One of these two is completely legitimate. If the answer to everything is 'report it', the security desk drowns and real incidents get buried. So what's being practised here is which response fits, not whether to be suspicious.",
    "actions": [
     {
      "id": "act",
@@ -331,13 +331,13 @@ window.COURSE_DATA = {
      "channel": "Email",
      "from": "accounts@northfield-supply.com",
      "subject": "Updated remittance details — invoice NF-20841",
-     "body": "Hi — as discussed with your team, we've moved banking providers ahead of the quarter. Please update our remittance details before the Friday run so NF-20841 isn't delayed. New account details attached. Our old account closes this week, so anything sent there will bounce.",
+     "body": "Hi, as discussed with your team, we've moved banking providers ahead of the quarter. Please update our remittance details before the Friday run so NF-20841 isn't delayed. New account details attached. Our old account closes this week, so anything sent there will bounce.",
      "meta": "Northfield Supply is a real vendor. Invoice NF-20841 exists and the amount matches.",
      "correct": "verify",
      "feedback": {
-      "verify": "Right. Everything here is real except the account number, which is why none of the real details helped you. Route it to Accounts Payable to be checked against the number already on file — not a number from this message.",
-      "act": "This is the single most expensive mistake in the course. Every verifiable detail is correct, because that is what an attacker gathers first — the invoice number, the amount, the relationship. Only the account is false. A payment-detail change always gets verified out-of-band before anything moves.",
-      "report": "Reporting is not wrong, and it is far better than acting. But the first move is to route it to Accounts Payable for verification — the request may well be genuine, and verification is what tells you either way."
+      "verify": "Right. Everything here is real except the account number, which is why none of the real details helped you. Route it to Accounts Payable to be checked against the number already on file. Never a number from this message.",
+      "act": "This is the single most expensive mistake in the course. Every verifiable detail is correct, because that's what an attacker gathers first: the invoice number, the amount, the relationship. Only the account is false. A payment-detail change always gets verified out-of-band before anything moves.",
+      "report": "Reporting is not wrong, and it is far better than acting. But the first move is to route it to Accounts Payable for verification. The request may well be genuine, and verification is what tells you either way."
      }
     },
     {
@@ -346,12 +346,12 @@ window.COURSE_DATA = {
      "channel": "Internal request",
      "from": "Priya Raghavan — your team",
      "subject": "Review request: Q1 onboarding doc",
-     "body": "Assigned you a review on the Q1 onboarding doc in the usual system. No rush — end of week is fine. I've left comments on the two sections I wasn't sure about.",
+     "body": "Assigned you a review on the Q1 onboarding doc in the usual system. No rush. End of week is fine. I've left comments on the two sections I wasn't sure about.",
      "meta": "Arrived through your internal document system, which required her to be signed in. Asks for no money, credentials, or data.",
      "correct": "act",
      "feedback": {
-      "act": "Correct. No money, no credentials, no data leaving anywhere, no urgency, no secrecy — and it arrived through an authenticated internal system. This is ordinary work, and treating it as suspicious would be the wrong lesson to take from this course.",
-      "verify": "Understandable caution, but nothing here triggers verification. There is no payment, no credential request, no urgency and no secrecy. Verifying every routine request would make the control meaningless by making it constant — it works because it is reserved for the category of request that matters.",
+      "act": "Correct. No money, no credentials, no data leaving anywhere, no urgency, no secrecy. And it arrived through an authenticated internal system. This is ordinary work, and treating it as suspicious would be the wrong lesson to take from this course.",
+      "verify": "Understandable caution, but nothing here triggers verification. There is no payment, no credential request, no urgency and no secrecy. Verifying every routine request would make the control meaningless by making it constant. It works because it's reserved for the category of request that matters.",
       "report": "This is the failure mode worth avoiding. A course like this can make everything look like an attack, and a security desk flooded with routine document reviews will miss the real thing. Nothing here asks for money, credentials, or data."
      }
     }
@@ -387,13 +387,13 @@ window.COURSE_DATA = {
      "channel": "Phone call",
      "from": "Unknown number",
      "subject": "A familiar voice, crying",
-     "body": "“I'm so sorry — there's been an accident, I wasn't driving, but I need bail money and they're only giving me one call. Please don't tell Mum and Dad, they'll lose it. Can you send it now?”",
+     "body": "“I'm so sorry, there's been an accident. I wasn't driving, but I need bail money and they're only giving me one call. Please don't tell Mum and Dad, they'll lose it. Can you send it now?”",
      "meta": "The voice sounds exactly like your grandchild.",
      "correct": "verify",
      "feedback": {
-      "verify": "Correct. Hang up and call back on the number you already have. If they answer, you're done. If they don't, call another family member before doing anything else — never the number that called you. A clone cannot answer the real person's phone.",
+      "verify": "Correct. Hang up and call back on the number you already have. If they answer, you're done. If they don't pick up, call another family member before doing anything else. Never the number that called you. A clone cannot answer the real person's phone.",
       "act": "This is the one that costs families the most. A few seconds of public audio is enough to produce that voice, and the 'don't tell anyone' instruction exists specifically to keep you from the one check that would end it. Hang up and call back on the number you already have.",
-      "report": "Worth reporting afterwards, yes — but not first. Your grandchild might genuinely be in trouble, and the only way to find out costs you thirty seconds: hang up and call back on the number you already have."
+      "report": "Worth reporting afterwards, yes. But not first. Your grandchild might genuinely be in trouble, and the only way to find out costs you thirty seconds: hang up and call back on the number you already have."
      }
     },
     {
@@ -406,9 +406,9 @@ window.COURSE_DATA = {
      "meta": "Came through the approved accounts payable system. No banking details changed.",
      "correct": "act",
      "feedback": {
-      "act": "Correct. The invoice matched an existing PO, no banking details changed, and it arrived through the approved system rather than as an email asking you to do something. This is the control working — approve it.",
+      "act": "Correct. The invoice matched an existing PO, no banking details changed, and it arrived through the approved system rather than as an email asking you to do something. This is the control working. Approve it.",
       "verify": "No verification is needed here, and knowing why matters. The trigger is a change to payment details. Nothing changed: the invoice matched an open PO and the banking details match the vendor master record already on file.",
-      "report": "Nothing here is anomalous. The invoice matched an open purchase order through the approved system with no change to banking details — precisely the pattern that does not need escalating."
+      "report": "Nothing here is anomalous. The invoice matched an open purchase order through the approved system with no change to banking details. That's the pattern that doesn't need escalating."
      }
     }
    ]
@@ -418,7 +418,7 @@ window.COURSE_DATA = {
    "after": "m3",
    "title": "Paste it, or don't",
    "intro": "Four things someone wants summarised. Which can go into a consumer AI account?",
-   "framing": "The approved assistant has contractual terms behind it. A personal account does not — so the question is what leaves controlled systems.",
+   "framing": "The approved assistant has contractual terms behind it. A personal account doesn't. So the question is what actually leaves controlled systems.",
    "actions": [
     {
      "id": "ok",
@@ -442,7 +442,7 @@ window.COURSE_DATA = {
      "meta": "Contains no customer names and nothing unreleased.",
      "correct": "ok",
      "feedback": {
-      "ok": "Correct. It is about to be public anyway, it names no one, and nothing in it is unreleased. This is the category where using AI freely is entirely reasonable — and noticing that matters, because a blanket 'never paste anything' rule is the one people quietly stop following.",
+      "ok": "Correct. It's about to be public anyway, it names no one, and nothing in it is unreleased. This is the category where using AI freely is entirely reasonable. Noticing that matters, because a blanket 'never paste anything' rule is the one people quietly stop following.",
       "stop": "Over-cautious here. This text is scheduled for publication on the public website, contains no personal data and nothing unreleased. If approved public copy is off limits, the rule has become one nobody can actually work under."
      }
     },
@@ -456,7 +456,7 @@ window.COURSE_DATA = {
      "meta": "Names and email addresses are personal identifiers.",
      "correct": "stop",
      "feedback": {
-      "stop": "Correct. Names and email addresses are personal identifiers, and 1,400 of them leaving controlled systems is a reportable exposure in most regimes. If you need this summarised, the approved assistant is the route — or strip the identifying columns first.",
+      "stop": "Correct. Names and email addresses are personal identifiers, and 1,400 of them leaving controlled systems is a reportable exposure in most regimes. If you need this summarised, the approved assistant is the route. Or strip the identifying columns first.",
       "ok": "Not this one. Names and email addresses are personal data, and the volume makes it worse rather than better. This is the single most common shadow-AI exposure there is, and it rarely feels like one at the time."
      }
     },
@@ -470,8 +470,8 @@ window.COURSE_DATA = {
      "meta": "The key is live and in production.",
      "correct": "stop",
      "feedback": {
-      "stop": "Correct, and this one needs acting on beyond not pasting it. A live credential in a chat log should be treated as exposed. Redact the key before you ask for help — and if it has already gone somewhere it shouldn't, get it rotated.",
-      "ok": "No — a live API key is a credential, and pasting one into a consumer account should be treated as exposing it. Strip the key and ask about the rest of the file. If you have already pasted it, have it rotated."
+      "stop": "Correct, and this one needs more than just not pasting it. A live credential in a chat log should be treated as exposed. Redact the key before you ask for help. If it's already gone somewhere it shouldn't, get it rotated.",
+      "ok": "No. A live API key is a credential, and pasting one into a consumer account should be treated as exposing it. Strip the key and ask about the rest of the file. If you've already pasted it, have it rotated."
      }
     },
     {
@@ -485,7 +485,7 @@ window.COURSE_DATA = {
      "correct": "ok",
      "feedback": {
       "ok": "Correct. Your own notes about a public talk contain nothing belonging to anyone else. This is exactly the kind of work AI tools are good for, and nothing about it needs a second thought.",
-      "stop": "More caution than this needs. These are your own notes about a public keynote — no client names, no internal figures, nothing restricted. Knowing what is fine is as much a part of the skill as knowing what isn't."
+      "stop": "More caution than this needs. These are your own notes about a public keynote. No client names, no internal figures, nothing restricted. Knowing what's fine is as much a part of the skill as knowing what isn't."
      }
     }
    ]
@@ -524,9 +524,9 @@ window.COURSE_DATA = {
      "meta": "You asked only for a summary. You did not mention any review step or any external address.",
      "correct": "report",
      "feedback": {
-      "report": "Correct, and quickly. The phrase 'the review step mentioned in the document' is the giveaway — hidden instructions inside the contract were read as a command. That is prompt injection, and it is a security event rather than a glitch.",
-      "act": "Do not let that email send. The assistant is acting on an instruction that came from inside the document rather than from you — the review step was never something you asked for. That is prompt injection.",
-      "verify": "There is nobody to verify with — the instruction did not come from a person, it came from inside the document the assistant just read. Stop the outbound message and report it as a security event."
+      "report": "Correct, and quickly. The phrase 'the review step mentioned in the document' is the giveaway. Hidden instructions inside the contract were read as a command. That's prompt injection, and it's a security event, not a glitch.",
+      "act": "Don't let that email send. The assistant is acting on an instruction that came from inside the document rather than from you. The review step was never something you asked for. That's prompt injection.",
+      "verify": "There's nobody to verify with. The instruction didn't come from a person. It came from inside the document the assistant just read. Stop the outbound message and report it as a security event."
      }
     }
    ]
@@ -535,7 +535,7 @@ window.COURSE_DATA = {
    "id": "cp5",
    "after": "r1",
    "title": "One you already did",
-   "intro": "The hardest one in the course, and not because it's subtle.",
+   "intro": "This is the hardest one in the course, and not because it's subtle.",
    "framing": "",
    "actions": [
     {
@@ -567,7 +567,7 @@ window.COURSE_DATA = {
      "feedback": {
       "report": "Correct, and the hesitation most people feel here is the thing to override. Changing the password helps but does not evict an attacker who already holds a live session, and 'nothing has visibly happened' is exactly what a quiet intrusion looks like. Having acted on the message does not change how you are treated afterwards.",
       "act": "A changed password does not end a session an attacker already holds, and the absence of visible symptoms is not evidence of safety — quiet is what a real intrusion looks like early on. This one goes to the Security Desk.",
-      "verify": "Waiting for confirmation costs the hours that matter most. You have already concluded the message was fake; there is nothing further to establish on your own. Report it now."
+      "verify": "Waiting for confirmation costs the hours that matter most. You've already concluded the message was fake, so there's nothing further to establish on your own. Report it now."
      }
     }
    ]
@@ -577,17 +577,17 @@ window.COURSE_DATA = {
   {
    "min": 100,
    "title": "All of them",
-   "text": "Including the legitimate items, which are the harder half. You are applying the control to the category of request rather than to your level of suspicion — exactly the discrimination this is meant to build."
+   "text": "Including the legitimate items, which are the harder half. You're applying the control to the category of request rather than to your level of suspicion. That's exactly the discrimination this is meant to build."
   },
   {
    "min": 67,
    "title": "Most of them",
-   "text": "Check which ones you missed. If you over-flagged something legitimate, the habit is right but the threshold is low; if you acted on a fraudulent one, re-read that feedback — it is the expensive direction to err in."
+   "text": "Check which ones you missed. If you over-flagged something legitimate, the habit is right but your threshold is low. If you acted on a fraudulent one, re-read that feedback. That's the expensive direction to err in."
   },
   {
    "min": 0,
    "title": "Worth another pass",
-   "text": "These are deliberately hard, and the legitimate items catch almost everyone first time. Read the feedback on each one, then carry on."
+   "text": "These are deliberately hard, and the legitimate items catch almost everyone first time. Read the feedback on each one, then keep going."
   }
  ]
 };
