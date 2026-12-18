@@ -43,7 +43,7 @@
     'phone-call.jpg':       'A phone screen showing a distressed incoming call — the family emergency scenario',
     'at-work.jpg':          'A workplace laptop handling a confidential document',
     'at-home.jpg':          'Personal data being considered before an upload',
-    'ai-assistant.jpg':     'An AI assistant window showing what is allowed and what is not'
+    'ai-assistant.jpg':     'An AI assistant chat window where the assistant has already acted on an instruction it found in a file'
   };
 
   /* ---------- helpers ---------- */
@@ -674,11 +674,9 @@
     p.innerHTML =
       '<div class="autoplay-prompt-inner">' +
         '<h3 id="autoplay-prompt-h">Turn your sound on</h3>' +
-        '<p>This training uses voiced instruction. Each section needs to be '
-        + 'heard or read to the end before you can continue.</p>' +
-        '<p class="autoplay-tip">If your speakers are muted or you&rsquo;d '
-        + 'rather read, open the <strong>Transcript</strong> for each '
-        + 'section instead.</p>' +
+        '<p>This training uses automatic voiced instruction unless you choose '
+        + 'to read the transcripts. Each section needs to be heard or read '
+        + 'to the end before you can continue.</p>' +
         '<button type="button" class="btn autoplay-start">Start the audio</button>' +
         '<button type="button" class="btn secondary autoplay-mute">I&rsquo;ll read the transcripts</button>' +
       '</div>';
