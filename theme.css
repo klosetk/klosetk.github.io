@@ -1,5 +1,5 @@
 /* Shared minimal theme: one solid Morning-dew colour per page, black Quicksand type.
-   Set the page colour with <html data-page="aqua|mint|grey">. */
+   Set the page colour with <html data-page="aqua|mint|grey|peach">. */
 @font-face{font-family:"Quicksand";src:url("fonts/quicksand-regular.woff2?v=3") format("woff2");font-weight:300 500;font-style:normal;font-display:swap}
 @font-face{font-family:"Quicksand";src:url("fonts/quicksand-bold.woff2?v=3") format("woff2");font-weight:600 800;font-style:normal;font-display:swap}
 
@@ -17,6 +17,7 @@
 :root:root:root[data-page="aqua"]{--ground:#AFEEEE}
 :root:root:root[data-page="mint"]{--ground:#ADEBB3}
 :root:root:root[data-page="grey"]{--ground:#D3D3D3}
+:root:root:root[data-page="peach"]{--ground:#F5D5C0}
 
 html,body{background:var(--ground)!important;color:#000}
 *{border-image:none!important;box-shadow:none!important;text-shadow:none!important}

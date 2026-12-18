@@ -128,6 +128,7 @@
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="shared.css?v=1">
+<link rel="stylesheet" href="site.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -136,25 +137,27 @@
   <header class="rail">
     <div>
       <p class="eyebrow">Austin, Texas · Healthcare IT</p>
-      <h1>Khadijah Ellis</h1>
+      <a class="name" href="./">Khadijah Ellis</a>
       <p class="roles">AI Architect / IT Systems Engineer &amp; Administrator</p>
     </div>
-    <nav aria-label="Sections">
-      <a href="ai-security-training/" class="training-link">Try the interactive training &rarr;</a>
-      <a href="#practice">What I do</a>
-      <a href="#ai-automation">AI &amp; automation</a>
-      <a href="#systems">Systems engineering</a>
-      <a href="#jira">Jira administration</a>
-      <a href="#tooling">Tooling</a>
-      <a href="#docs">Documentation</a>
+    <nav class="tree" aria-label="Site">
+      <p class="eyebrow">Go to</p>
+      <a class="p" data-c="aqua" href="./" aria-current="page">Home</a>
+      <div class="sub" aria-label="On this page">
+        <a href="#method">The method</a>
+        <a href="#case-studies">Case studies</a>
+        <a href="#practice">What I do</a>
+        <a href="#ai-automation">AI &amp; automation</a>
+        <a href="#systems">Systems engineering</a>
+        <a href="#jira">Jira administration</a>
+        <a href="#tooling">Tooling</a>
+        <a href="#docs">Documentation</a>
+      </div>
+      <a class="p" data-c="peach" href="interactive-training/">Interactive Training</a>
+      <a class="p" data-c="mint" href="encoder-gpt/">Encoder GPT on AWS</a>
+      <a class="p" data-c="grey" href="interior-design-system/">Interior Design System</a>
+      <a class="ext gap" href="https://github.com/klosetk/it-automation-portfolio">Architecture write-ups &#8599;</a>
     </nav>
-    <div class="links">
-      <p class="eyebrow">More projects</p>
-      <a href="ai-security-training/">AI Security Awareness Training</a>
-      <a href="encoder-gpt/">Encoder GPT on AWS</a>
-      <a href="interior-design-system/">Interior Design System</a>
-      <a href="https://github.com/klosetk/it-automation-portfolio">Architecture write-ups</a>
-    </div>
     <div class="links">
       <p class="eyebrow">Contact</p>
       <a href="mailto:khadijah.ellis@protonmail.com">khadijah.ellis@protonmail.com</a>
@@ -165,11 +168,79 @@
 
   <main id="main" tabindex="-1">
     <div class="intro">
-      <p class="positioning">I build the automation and identity infrastructure that runs an IT organization. I focus on the seams between systems, where most IT operations break.</p>
-      <ol class="steps">
-        <li>Find the manual process</li><li>Design a repeatable workflow</li><li>Automate what can be automated</li><li>Document it so others can run it</li><li>Add governance</li>
-      </ol>
+      <h1 class="lead">I build the automation and identity infrastructure that runs an IT organization.</h1>
+      <p class="sub-lead">I focus on the seams between systems, where most IT operations break. This is how I work: pick a step to see the projects that prove it.</p>
     </div>
+
+    <section id="method" class="method" aria-label="How I work">
+      <div class="track" role="tablist" aria-label="Five steps">
+        <button class="node" role="tab" id="tab-1" type="button" aria-selected="false" aria-controls="step-1" tabindex="-1"><span class="n">1</span><b>Find</b><span class="d">the manual process</span></button>
+        <button class="node" role="tab" id="tab-2" type="button" aria-selected="false" aria-controls="step-2" tabindex="-1"><span class="n">2</span><b>Design</b><span class="d">a repeatable workflow</span></button>
+        <button class="node" role="tab" id="tab-3" type="button" aria-selected="true" aria-controls="step-3" tabindex="0"><span class="n">3</span><b>Automate</b><span class="d">what can be automated</span></button>
+        <button class="node" role="tab" id="tab-4" type="button" aria-selected="false" aria-controls="step-4" tabindex="-1"><span class="n">4</span><b>Document</b><span class="d">so others can run it</span></button>
+        <button class="node" role="tab" id="tab-5" type="button" aria-selected="false" aria-controls="step-5" tabindex="-1"><span class="n">5</span><b>Govern</b><span class="d">add controls</span></button>
+      </div>
+      <div class="mpanel" role="tabpanel" id="step-1" aria-labelledby="tab-1" hidden>
+        <p class="eyebrow">Step 1 &middot; 3 projects</p>
+        <h3>Find the manual process</h3>
+        <div class="pgrid">
+          <a class="pc" href="#c-intune"><span class="yr">2026</span><h4>Intune &amp; Entra ID Tenant Audit</h4><p>Parsed Intune Management Extension logs across devices to find policy loops and their root causes.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-unified"><span class="yr">2024–2026</span><h4>Unified Communications</h4><p>Traced a missed-call defect to unregistered IP devices and ran a license rationalization from seven weeks of call data.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-endpoint"><span class="yr">2025–2026</span><h4>Endpoint Provisioning &amp; Standardization</h4><p>Root-caused two field defects: a timezone script&rsquo;s race condition and a black screen at login.</p><span class="go">Open &rarr;</span></a>
+        </div>
+      </div>
+      <div class="mpanel" role="tabpanel" id="step-2" aria-labelledby="tab-2" hidden>
+        <p class="eyebrow">Step 2 &middot; 4 projects</p>
+        <h3>Design a repeatable workflow</h3>
+        <div class="pgrid">
+          <a class="pc" href="#c-request-types"><span class="yr">Schema</span><h4>Request types &amp; field architecture</h4><p>An 11-type request catalog, with the fields each type collects.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-status"><span class="yr">Workflow</span><h4>Status model, approvals &amp; SLAs</h4><p>13 statuses, three approval gates, and a pause clock so aging tickets were attributable.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-queues"><span class="yr">Queues</span><h4>Queue architecture</h4><p>11 JQL-backed views that separate routing from visibility.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-rbac"><span class="yr">2024–2026</span><h4>Access Governance &amp; RBAC Architecture</h4><p>A documented role model that provisioning automation could execute against.</p><span class="go">Open &rarr;</span></a>
+        </div>
+      </div>
+      <div class="mpanel" role="tabpanel" id="step-3" aria-labelledby="tab-3">
+        <p class="eyebrow">Step 3 &middot; 6 projects</p>
+        <h3>Automate what can be automated</h3>
+        <div class="pgrid">
+          <a class="pc" href="#c-triage"><span class="yr">2024–2026</span><h4>AI-Driven Triage &amp; Resolution Intelligence</h4><p>A Rovo agent that raises tickets and writes triage notes as first-line support.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-n8n"><span class="yr">2026</span><h4>Zapier &rarr; n8n Platform Migration</h4><p>Moved lifecycle automation to self-hosted n8n, sequenced by blast radius.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-offboarding"><span class="yr">2026</span><h4>Offboarding Automation Rebuild</h4><p>Three n8n workflows with a Slack approval gate; account state recoverable for 30 days.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-assets"><span class="yr">2026</span><h4>MDM &rarr; Jira Assets Integration</h4><p>n8n pulls devices from Kandji/Iru, Intune and MaaS360 into one system of record.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-returns"><span class="yr">2025–2026</span><h4>Equipment Return Automation</h4><p>An offboarding ticket creates a FedEx RMA and a pack-and-ship QR label automatically.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-crossplatform"><span class="yr">2024–2025</span><h4>Cross-Platform Data &amp; Task Automation</h4><p>Python inside workflows: parse, filter, match, transform.</p><span class="go">Open &rarr;</span></a>
+        </div>
+      </div>
+      <div class="mpanel" role="tabpanel" id="step-4" aria-labelledby="tab-4" hidden>
+        <p class="eyebrow">Step 4 &middot; 4 projects</p>
+        <h3>Document it so others can run it</h3>
+        <div class="pgrid">
+          <a class="pc" href="interactive-training/"><span class="yr">2026</span><h4>Interactive Training</h4><p>A scored course on AI-enabled fraud for people who don&rsquo;t work in IT.</p><span class="go">Read the case study &rarr;</span></a>
+<a class="pc" href="#docs"><span class="yr">Reference</span><h4>Technical documentation</h4><p>Specifications, SOPs and runbooks for every program.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#docs"><span class="yr">Plain language</span><h4>End-user translation</h4><p>Troubleshooting for people outside IT: call quality, Bluetooth, network.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-endpoint"><span class="yr">2025–2026</span><h4>Endpoint build guides</h4><p>The macOS and Windows build guides behind every new-hire device.</p><span class="go">Open &rarr;</span></a>
+        </div>
+      </div>
+      <div class="mpanel" role="tabpanel" id="step-5" aria-labelledby="tab-5" hidden>
+        <p class="eyebrow">Step 5 &middot; 4 projects</p>
+        <h3>Add governance</h3>
+        <div class="pgrid">
+          <a class="pc" href="#c-rbac"><span class="yr">2024–2026</span><h4>Access Governance &amp; RBAC Architecture</h4><p>Ad-hoc access grants turned into a documented model.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="encoder-gpt/"><span class="yr">2026</span><h4>Encoder GPT on AWS</h4><p>Eval-gated deploys and an on-call agent whose IAM role allows exactly one write.</p><span class="go">Read the case study &rarr;</span></a>
+<a class="pc" href="#c-offboarding"><span class="yr">2026</span><h4>Offboarding Automation Rebuild</h4><p>An irreversible automated action turned into a reviewable one.</p><span class="go">Open &rarr;</span></a>
+<a class="pc" href="#c-directory"><span class="yr">2026</span><h4>Google Workspace Directory Lookup Service</h4><p>One auditable, least-privilege endpoint for identity lookups.</p><span class="go">Open &rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-studies" class="doors-sec">
+      <p class="eyebrow doors-head">Or start with a full case study</p>
+      <div class="doors">
+        <a class="door peach" href="interactive-training/"><span class="tag eyebrow">Try it &middot; 12 min</span><h3>Interactive Training</h3><p>A course on AI-powered phishing, deepfakes, shadow AI and prompt injection, with five scored checkpoints.</p><span class="go">Read how it was built &rarr;</span></a>
+        <a class="door mint" href="encoder-gpt/"><span class="tag eyebrow">Case study</span><h3>Encoder GPT on AWS</h3><p>A chatbot prototype rebuilt as a production AI service, with an on-call agent allowed one action: roll back.</p><span class="go">Read it &rarr;</span></a>
+        <a class="door grey" href="interior-design-system/"><span class="tag eyebrow">Case study</span><h3>Interior Design System</h3><p>An AI interior design system, with the Brick &amp; Saddle Loft as its worked example.</p><span class="go">Read it &rarr;</span></a>
+      </div>
+    </section>
 
     <section id="practice">
       <div class="sec-head">
@@ -197,10 +268,10 @@
 
     <div class="rows">
 
-      <article class="row feature">
+      <article id="c-training" class="row feature">
         <span class="yr">2026</span>
-          <h3><a href="ai-security-training/">AI Security Awareness Training</a></h3>
-          <span class="ref">Personal project · builder · <a href="ai-security-training/">try it live &rarr;</a></span>
+          <h3><a href="interactive-training/">AI Security Awareness Training</a></h3>
+          <span class="ref">Personal project · builder · <a href="interactive-training/">read the case study &rarr;</a> · <a href="ai-security-training/">try it live &rarr;</a></span>
         <p class="summary">A dual-track SCORM e-learning course on AI-powered phishing, deepfake fraud,
             shadow AI, and prompt injection. One API adapter discovers either SCORM 1.2 or 2004
             at runtime, five interactive checkpoints are scored into the LMS, and a voiced
@@ -213,7 +284,7 @@
           <p class="result">
             Built from scratch in a week: JSON-driven content, placeholder-audited build,
             Playwright-tested walkthrough, and an OpenAI TTS pipeline for narration.
-            <a href="ai-security-training/">Open the training &rarr;</a>
+            <a href="interactive-training/">Read how it was designed &rarr;</a> · <a href="ai-security-training/">Open the training &rarr;</a>
           </p>
         </details>
         <ul class="chips">
@@ -221,7 +292,7 @@
           </ul>
       </article>
 
-      <article class="row feature">
+      <article id="c-encoder" class="row feature">
         <span class="yr">2026</span>
           <h3><a href="encoder-gpt/">Encoder GPT on AWS</a></h3>
           <span class="ref">Personal project · builder</span>
@@ -240,7 +311,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-triage" class="row">
         <span class="yr">2024–2026</span>
           <h3>AI-Driven Triage &amp; Resolution Intelligence</h3>
           <span class="ref">Program owner</span>
@@ -261,7 +332,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-n8n" class="row">
         <span class="yr">2026</span>
           <h3>Zapier → n8n Platform Migration</h3>
           <span class="ref">5 epics · lead engineer</span>
@@ -281,7 +352,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-offboarding" class="row">
         <span class="yr">2026</span>
           <h3>Offboarding Automation Rebuild</h3>
           <span class="ref">Architecture &amp; implementation</span>
@@ -301,7 +372,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-assets" class="row">
         <span class="yr">2026</span>
           <h3>MDM → Jira Assets Integration</h3>
           <span class="ref">10 stories · program owner</span>
@@ -321,7 +392,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-directory" class="row">
         <span class="yr">2026</span>
           <h3>Google Workspace Directory Lookup Service</h3>
           <span class="ref">Design &amp; build</span>
@@ -339,7 +410,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-returns" class="row">
         <span class="yr">2025–2026</span>
           <h3>Equipment Return Automation</h3>
           <span class="ref">FedEx RMA &amp; QR pack-and-ship</span>
@@ -359,7 +430,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-crossplatform" class="row">
         <span class="yr">2024–2025</span>
           <h3>Cross-Platform Data &amp; Task Automation</h3>
           <span class="ref">Python in production workflows</span>
@@ -390,7 +461,7 @@
 
     <div class="rows">
 
-      <article class="row">
+      <article id="c-intune" class="row">
         <span class="yr">2026</span>
           <h3>Intune &amp; Entra ID Tenant Audit</h3>
           <span class="ref">4-phase program · 13 stories</span>
@@ -410,7 +481,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-endpoint" class="row">
         <span class="yr">2025–2026</span>
           <h3>Endpoint Provisioning &amp; Standardization</h3>
           <span class="ref">Engineering lead</span>
@@ -432,7 +503,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-mdm" class="row">
         <span class="yr">2025–2026</span>
           <h3>MDM Consolidation</h3>
           <span class="ref">MaaS360 → Intune + Iru</span>
@@ -451,7 +522,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-rbac" class="row">
         <span class="yr">2024–2026</span>
           <h3>Access Governance &amp; RBAC Architecture</h3>
           <span class="ref">Longest-running program</span>
@@ -472,7 +543,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-unified" class="row">
         <span class="yr">2024–2026</span>
           <h3>Unified Communications</h3>
           <span class="ref">RingCentral &amp; Genesys Cloud</span>
@@ -492,7 +563,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-office" class="row">
         <span class="yr">2025–2026</span>
           <h3>Office Buildout &amp; De-staging</h3>
           <span class="ref">New office · program owner</span>
@@ -527,7 +598,7 @@
 
     <div class="rows">
 
-      <article class="row">
+      <article id="c-request-types" class="row">
         <span class="yr">Schema</span>
           <h3>Request types &amp; field architecture</h3>
           <span class="ref">11 project-scoped types</span>
@@ -551,7 +622,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-status" class="row">
         <span class="yr">Workflow</span>
           <h3>Status model, approvals &amp; SLAs</h3>
           <span class="ref">13 statuses · 3 categories</span>
@@ -573,7 +644,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-routing" class="row">
         <span class="yr">Automation</span>
           <h3>Triage classification &amp; overflow routing</h3>
           <span class="ref">4-stage rule chain</span>
@@ -597,7 +668,7 @@
           </ul>
       </article>
 
-      <article class="row">
+      <article id="c-queues" class="row">
         <span class="yr">Queues</span>
           <h3>Queue architecture</h3>
           <span class="ref">11 JQL-backed views</span>
@@ -703,24 +774,6 @@
   </main>
 </div>
 
-<script>
-(function () {
-  var links = [].slice.call(document.querySelectorAll('.rail nav a'));
-  function update() {
-    var cur = -1;
-    links.forEach(function (a, i) {
-      var el = document.getElementById(a.getAttribute('href').slice(1));
-      if (el.getBoundingClientRect().top <= 160) cur = i;
-    });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = links.length - 1;
-    links.forEach(function (a, i) {
-      if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    });
-  }
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-})();
-</script>
-<script src="shared.js?v=1"></script>
+<script src="site.js?v=1"></script>
 </body>
 </html>

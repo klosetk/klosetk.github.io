@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en" data-page="peach">
+<head>
+<meta charset="utf-8">
+<title>Interactive Training: AI Security Awareness | Khadijah Ellis</title>
+<meta name="description" content="Case study: an AI security awareness course built for any LMS. Five scored checkpoints, a SCORM 1.2 / 2004 adapter, a voiced instructor, and pre-written answers instead of a live chatbot.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://klosetk.github.io/interactive-training/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://klosetk.github.io/interactive-training/">
+<meta property="og:title" content="Interactive Training: AI Security Awareness | Khadijah Ellis">
+<meta property="og:description" content="An AI security awareness course that practices the decision, not the definition: five scored checkpoints, a SCORM 1.2 / 2004 adapter, and a voiced instructor.">
+<meta property="og:image" content="https://klosetk.github.io/og-image.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--ink); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, p { margin: 0; }
+  .eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; }
+  code { font-family: var(--mono); font-size: .86em; background: var(--chip-bg); padding: 1px 5px; border-radius: 4px; }
+
+  /* Intro */
+  .shell .intro h1 { max-width: 20ch; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.08; letter-spacing: -.035em; }
+  .shell .intro .positioning { max-width: 62ch; font-size: 1.0625rem; }
+
+  /* Stats strip */
+  .stats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 34px 0 0; border: 1px solid #000; border-radius: 14px; overflow: hidden; }
+  .stat { padding: 16px 18px; border-top: 1px solid var(--hairline); border-left: 1px solid var(--hairline); }
+  .stat:nth-child(-n+3) { border-top: 0; }
+  .stat:nth-child(3n+1) { border-left: 0; }
+  .stat .fig { display: block; font-size: 1.7rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+  .stat .cap { display: block; margin-top: 4px; font-size: .86rem; line-height: 1.4; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .9125rem; }
+  th, td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  th { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; }
+  td.n, th.n { text-align: right; white-space: nowrap; padding-right: 0; padding-left: 14px; font-variant-numeric: tabular-nums; }
+  td code { white-space: nowrap; }
+
+  /* Columns, principles, facts, callouts */
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+  .col { border-top: 2px solid #000; padding-top: 16px; }
+  .col h3 { font-size: 1.0625rem; letter-spacing: -.015em; }
+  .col p { margin-top: 8px; font-size: .9375rem; }
+  .col .num { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; }
+  ol.principles { list-style: none; counter-reset: p; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
+  ol.principles li { counter-increment: p; display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--hairline); }
+  ol.principles li::before { content: counter(p, decimal-leading-zero); font-family: var(--mono); font-size: 12px; padding-top: 4px; }
+  ol.principles strong { display: block; font-size: 1.0125rem; letter-spacing: -.01em; }
+  ol.principles span { font-size: .9375rem; }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--hairline); margin: 0; }
+  .fact { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--hairline); font-size: .9375rem; }
+  .fact:nth-child(odd) { padding-right: 24px; }
+  .fact dt { font-weight: 700; } .fact dd { margin: 0; }
+  .callout { margin-top: 22px; padding: 16px 18px; border-left: 3px solid #000; border-radius: 0 10px 10px 0; background: rgba(255,255,255,.4); font-size: .9375rem; }
+  .lede { margin-top: 10px; max-width: 62ch; }
+  .shell .cta a.solid { background: #000; color: #fff; border-color: #000; }
+
+  /* Journey (module -> checkpoint) */
+  .journey td:first-child { width: 42%; }
+  .journey .tag { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 2px 8px; border-radius: 5px; background: var(--chip-bg); }
+
+  /* Live checkpoint demo, rendered from the course's own data file */
+  .demo { border: 1px solid #000; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.35); }
+  .demo-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--hairline); }
+  .demo-top .eyebrow { margin-right: 6px; }
+  .demo-top button { font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid #000; border-radius: 999px; background: #fff; color: #000; cursor: pointer; }
+  .demo-top button[aria-pressed="true"] { background: #000; color: #fff; }
+  .demo-body { padding: 20px 22px 24px; }
+  .demo-intro { max-width: 64ch; font-size: .95rem; }
+  .sim-item { margin-top: 16px; padding: 16px 18px; border: 1px solid #000; border-radius: 12px; background: #F7F7F4; }
+  .sim-item .chan { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .sim-item h3 { margin: 6px 0; font-size: 1.1rem; line-height: 1.3; }
+  .sim-item .body { font-size: .95rem; }
+  .sim-item .meta { margin-top: 10px; font-size: .86rem; font-style: italic; }
+  .acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 16px; }
+  .acts button { text-align: left; font: inherit; padding: 10px 14px; border: 1px solid #000; border-radius: 10px; background: #fff; color: #000; cursor: pointer; }
+  .acts button b { display: block; }
+  .acts button small { display: block; margin-top: 2px; font-size: .82rem; line-height: 1.35; }
+  .acts button:hover:not(:disabled) { background: #F7F7F4; }
+  .acts button:disabled { cursor: default; }
+  .acts button.good { background: #ADEBB3; }
+  .acts button.bad { background: #F5B7B1; }
+  .fb { margin-top: 14px; padding: 14px 16px; border-left: 3px solid #000; background: #F7F7F4; border-radius: 0 10px 10px 0; font-size: .93rem; }
+  .fb .verdict { display: block; margin-bottom: 4px; font-weight: 700; }
+  .demo-next { margin-top: 14px; font: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 14px; border: 1px solid #000; border-radius: 8px; background: #fff; color: #000; cursor: pointer; }
+  .demo-fine { margin-top: 16px; font-size: .84rem; }
+
+  .shell footer { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+
+  @media (max-width: 1180px) { .grid3 { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat:nth-child(n) { border-left: 1px solid var(--hairline); border-top: 1px solid var(--hairline); } .stat:nth-child(2n+1) { border-left: 0; } .stat:nth-child(-n+2) { border-top: 0; } }
+  @media (max-width: 720px) { .facts { grid-template-columns: minmax(0, 1fr); } .fact { grid-template-columns: minmax(0, 1fr); gap: 2px; } .fact:nth-child(odd) { padding-right: 0; } }
+</style>
+<link rel="stylesheet" href="../theme.css?v=4">
+<link rel="stylesheet" href="../rail.css?v=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared.css?v=1">
+<link rel="stylesheet" href="../site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+
+  <header class="rail">
+    <div>
+      <p class="eyebrow">Austin, Texas · Healthcare IT</p>
+      <a class="name" href="../">Khadijah Ellis</a>
+      <p class="roles">AI Architect / IT Systems Engineer &amp; Administrator</p>
+    </div>
+    <nav class="tree" aria-label="Site">
+      <p class="eyebrow">Go to</p>
+      <a class="p" data-c="aqua" href="../">Home</a>
+      <a class="p" data-c="peach" href="../interactive-training/" aria-current="page">Interactive Training</a>
+      <div class="sub" aria-label="On this page">
+        <a href="#problem">Problem</a>
+        <a href="#objectives">Objectives</a>
+        <a href="#structure">Structure</a>
+        <a href="#practice">Practice</a>
+        <a href="#scoring">Scoring</a>
+        <a href="#scorm">SCORM adapter</a>
+        <a href="#voice">Voice</a>
+        <a href="#questions">Questions</a>
+        <a href="#access">Accessibility</a>
+        <a href="#build">Build</a>
+      </div>
+      <a class="p" data-c="mint" href="../encoder-gpt/">Encoder GPT on AWS</a>
+      <a class="p" data-c="grey" href="../interior-design-system/">Interior Design System</a>
+      <a class="ext gap" href="https://github.com/klosetk/it-automation-portfolio">Architecture write-ups &#8599;</a>
+    </nav>
+    <div class="links">
+      <p class="eyebrow">Contact</p>
+      <a href="mailto:khadijah.ellis@protonmail.com">khadijah.ellis@protonmail.com</a>
+      <a href="https://www.linkedin.com/in/khadijah-ellis-3a1a03b1/">LinkedIn</a>
+      <a href="https://github.com/klosetk">github.com/klosetk</a>
+    </div>
+  </header>
+
+<main id="main" tabindex="-1">
+
+  <div class="intro">
+    <p class="eyebrow">Case study &nbsp;&middot;&nbsp; Instructional design &nbsp;&middot;&nbsp; E-learning engineering</p>
+    <h1>A security course for the age when spotting fakes stopped working</h1>
+    <p class="positioning">
+      Awareness training usually teaches people to spot the tells: bad grammar, generic greetings, the wrong logo.
+      AI removed those tells. So I built a course of about twelve minutes that teaches what still works (verify the
+      request, protect the data, report early) and makes learners practice it on realistic items, including
+      legitimate ones. It runs in SCORM 1.2, SCORM 2004, or a plain browser.
+    </p>
+    <div class="cta">
+      <a class="solid" href="../ai-security-training/">Launch the course &rarr;</a>
+      <a href="#practice">Try one checkpoint here</a>
+      <a href="https://github.com/klosetk/klosetk.github.io/tree/main/ai-security-training" target="_blank" rel="noopener noreferrer">View the source</a>
+    </div>
+    <ul class="stats" aria-label="The course in numbers">
+      <li class="stat"><span class="fig">~12 min</span><span class="cap">of learner time, four attack vectors</span></li>
+      <li class="stat"><span class="fig">5</span><span class="cap">scored checkpoints, 10 items in all</span></li>
+      <li class="stat"><span class="fig">4 of 10</span><span class="cap">checkpoint items are legitimate</span></li>
+      <li class="stat"><span class="fig">5 of 10</span><span class="cap">bank questions drawn per attempt</span></li>
+      <li class="stat"><span class="fig">80%</span><span class="cap">required to pass, one combined score</span></li>
+      <li class="stat"><span class="fig">49</span><span class="cap">narration clips from one TTS script</span></li>
+    </dl>
+  </div>
+
+  <section id="problem">
+    <div class="sec-head">
+      <p class="eyebrow">The problem</p>
+      <h2>The skill the old training taught is the one AI took away</h2>
+      <p class="lede">A fluent email, a correct invoice number and a familiar voice are now cheap to produce. A course that still trains people to notice flaws is training the wrong reflex. This one is built around a different test: what is the message asking for?</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>The usual approach</th><th>This course</th></tr></thead>
+        <tbody>
+          <tr><td><strong>What it teaches</strong></td><td>Cues to spot: grammar, greetings, logos</td><td>A control tied to the request. Money, credentials or data triggers verification, however good the message looks</td></tr>
+          <tr><td><strong>Practice</strong></td><td>A quiz at the end</td><td>Scored checkpoints right after each module, then a knowledge check</td></tr>
+          <tr><td><strong>The safe answer</strong></td><td>"Report everything"</td><td>Legitimate items are in the mix, so over-reporting costs points and the security desk isn't drowned</td></tr>
+          <tr><td><strong>Context</strong></td><td>Work only</td><td>Every vector has a work version and a personal one, side by side</td></tr>
+          <tr><td><strong>Learner questions</strong></td><td>A generic FAQ, or a chatbot</td><td>Pre-written answers in the instructor's voice, nothing generated live</td></tr>
+          <tr><td><strong>Delivery</strong></td><td>One LMS standard</td><td>SCORM 1.2, SCORM 2004 or standalone from the same build</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="objectives">
+    <div class="sec-head">
+      <p class="eyebrow">Objectives</p>
+      <h2>Five objectives, and only one is about recognizing anything</h2>
+      <p class="lede">The other four are about what the learner does next. Each objective has two questions in the bank, and every attempt draws one per objective.</p>
+    </div>
+    <ol class="principles">
+      <li><div><strong>Recognize what no longer proves a message is safe</strong><span>Fluent writing and a familiar voice no longer mean a message is safe.</span></div></li>
+      <li><div><strong>Verify through a channel you already trusted</strong><span>Any request involving money, credentials or data gets checked separately.</span></div></li>
+      <li><div><strong>Decide what goes into an AI tool</strong><span>What may and may not be pasted, at work and at home.</span></div></li>
+      <li><div><strong>Spot an assistant acting on a document's instructions</strong><span>An AI assistant following instructions it took from a file, not from you.</span></div></li>
+      <li><div><strong>Report the same working day</strong><span>Report a suspected AI-enabled incident through the right channel, even if you've already acted on it.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="structure">
+    <div class="sec-head">
+      <p class="eyebrow">Structure</p>
+      <h2>Teach one vector, then practice it immediately</h2>
+      <p class="lede">Each checkpoint sits right after the module it tests, so the rule is practiced while it's fresh. Sixteen screens in all.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="journey">
+        <thead><tr><th>Module</th><th>Checkpoint</th><th class="n">Items</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Intro</strong> and <strong>The signal you lost</strong></td><td>Sets up why cues stopped working</td><td class="n">&ndash;</td></tr>
+          <tr><td><strong>Vector 1</strong> AI-written phishing and payment fraud</td><td>Two things in your queue</td><td class="n">2</td></tr>
+          <tr><td><strong>Vector 2</strong> Deepfakes and voice cloning</td><td>A call and an invoice</td><td class="n">2</td></tr>
+          <tr><td><strong>Vector 3</strong> What goes into AI tools</td><td>Paste it, or don't</td><td class="n">4</td></tr>
+          <tr><td><strong>Vector 4</strong> When your AI assistant is the target</td><td>Your assistant did something</td><td class="n">1</td></tr>
+          <tr><td><strong>Habits</strong> Four habits, then the fifth: report early</td><td>One you already did</td><td class="n">1</td></tr>
+          <tr><td><strong>Knowledge check</strong>, results and sources</td><td>Five questions drawn from a bank of ten</td><td class="n">5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout"><strong>Work and personal, side by side.</strong> Each vector screen is a two-tab card with a work scenario and a personal one, each with its own illustration. The technique and the defense are the same in both, and showing them together is what makes the habit transfer.</p>
+  </section>
+
+  <section id="practice">
+    <div class="sec-head">
+      <p class="eyebrow">Practice &nbsp;&middot;&nbsp; Try it</p>
+      <h2>Make the call, then read why</h2>
+      <p class="lede">These items and feedback are read straight from the course's own data file. Pick a checkpoint and choose a response. Notice that one item in each of the first two is completely routine.</p>
+    </div>
+    <div class="demo" id="demo">
+      <div class="demo-top"><span class="eyebrow">Checkpoint</span><span id="demo-chips" role="group" aria-label="Choose a checkpoint"></span></div>
+      <div class="demo-body" id="demo-body" aria-live="polite">
+        <p class="demo-intro">This demo needs JavaScript. You can also <a href="../ai-security-training/">open the full course</a>.</p>
+      </div>
+    </div>
+    <p class="demo-fine">Scoring is off here. In the live course each answer counts toward the pass mark.</p>
+  </section>
+
+  <section id="scoring">
+    <div class="sec-head">
+      <p class="eyebrow">Scoring</p>
+      <h2>One score that can't hide a weak half</h2>
+      <p class="lede">Checkpoint items and knowledge-check questions are summed into a single figure, 15 items on a full attempt, and compared to the 80% pass mark.</p>
+    </div>
+    <div class="grid3">
+      <div class="col"><p class="num">01</p><h3>Both halves are shown</h3><p>The results screen splits checkpoints from the knowledge check, so a learner who passed overall can still see which half was weak, and so can anyone reviewing the records.</p></div>
+      <div class="col"><p class="num">02</p><h3>Retakes draw new questions</h3><p>A retake draws a different set, one per objective. A separate option restarts from the first checkpoint and clears those scores too.</p></div>
+      <div class="col"><p class="num">03</p><h3>The reset closes a trap</h3><p>Because both halves count, a weak run through the checkpoints could put the pass mark out of reach however well the learner did on the questions. Resetting both removes that dead end.</p></div>
+    </div>
+    <dl class="facts" style="margin-top:28px">
+      <div class="fact"><dt>To the LMS</dt><dd>The percentage and pass/fail go out as the score. A small suspend record keeps whether it was attempted, the last score, and whether it passed.</dd></div>
+      <div class="fact"><dt>Resume</dt><dd>The learner returns to the screen they left, but never straight into the quiz.</dd></div>
+      <div class="fact"><dt>Checkpoint feedback</dt><dd>Each item has feedback for every possible response, so a wrong answer explains itself and so does a right one.</dd></div>
+      <div class="fact"><dt>Summary bands</dt><dd>Three bands (all of them, most of them, worth another pass) tell a learner whether they over-flagged or acted on something fraudulent.</dd></div>
+    </dl>
+  </section>
+
+  <section id="scorm">
+    <div class="sec-head">
+      <p class="eyebrow">SCORM adapter</p>
+      <h2>One build, two SCORM versions</h2>
+      <p class="lede">At start-up the course looks for an LMS API instead of assuming one. It checks for the SCORM 2004 API first, then SCORM 1.2, climbing the window hierarchy up to ten levels, then the opener, then the top window. Every call after that is mapped to whichever it found.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Concept</th><th>SCORM 1.2</th><th>SCORM 2004</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Open and close</strong></td><td><code>LMSInitialize</code> / <code>LMSFinish</code></td><td><code>Initialize</code> / <code>Terminate</code></td></tr>
+          <tr><td><strong>Status</strong></td><td><code>cmi.core.lesson_status</code></td><td><code>cmi.completion_status</code> and <code>cmi.success_status</code></td></tr>
+          <tr><td><strong>Score</strong></td><td><code>cmi.core.score.raw</code></td><td><code>cmi.score.raw</code></td></tr>
+          <tr><td><strong>Bookmark</strong></td><td><code>cmi.core.lesson_location</code></td><td><code>cmi.location</code></td></tr>
+          <tr><td><strong>Learner name</strong></td><td><code>cmi.core.student_name</code></td><td><code>cmi.learner_name</code></td></tr>
+          <tr><td><strong>Session time</strong></td><td>Written as <code>HH:MM:SS</code></td><td>Written as an ISO 8601 duration</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout"><strong>Fails soft.</strong> If no LMS is found, the adapter becomes a no-op with a console warning and the course still runs, for previews, QA and plain web hosting. The session also closes cleanly if the learner just shuts the tab.</p>
+  </section>
+
+  <section id="voice">
+    <div class="sec-head">
+      <p class="eyebrow">Voice</p>
+      <h2>A voiced instructor for about thirty cents</h2>
+      <p class="lede">One script generates every clip with an OpenAI text-to-speech voice. The full course costs roughly thirty cents to narrate.</p>
+    </div>
+    <ol class="principles">
+      <li><div><strong>The script teaches the idea, it doesn't read the slide</strong><span>Each entry has a body that explains the concept and a bridge that hands off to what's next.</span></div></li>
+      <li><div><strong>The voice direction is a colleague, not a compliance video</strong><span>Warm, unhurried, second person. The same direction is passed to the model on every clip so the voice stays consistent.</span></div></li>
+      <li><div><strong>Figures are spoken in words</strong><span>"Most employees" instead of a digit. When the annual statistics refresh, the audio doesn't need to be re-recorded.</span></div></li>
+      <li><div><strong>Audio is optional, the transcript is always there</strong><span>A missing audio file just means no player appears. The course is complete with no sound at all.</span></div></li>
+      <li><div><strong>Seat time that doesn't require sound</strong><span>Continue unlocks once the learner has listened through or kept the transcript open for the length of the clip, with a visible reading meter.</span></div></li>
+      <li><div><strong>Cheap to iterate</strong><span>A dry run lists all 49 clips without charges, and flags regenerate only the screens you name, to compare voices.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="questions">
+    <div class="sec-head">
+      <p class="eyebrow">Questions</p>
+      <h2>A question button that can't go off-script</h2>
+      <p class="lede">Every screen has a "I have a question about this screen" button. Behind it are answers written and approved in advance, optionally voiced. Nothing is generated at runtime.</p>
+    </div>
+    <div class="grid3">
+      <div class="col"><p class="num">WHY</p><h3>A live model is an attack surface</h3><p>A course that teaches prompt injection shouldn't put an LLM in front of the learner. Fixed answers can't be steered into saying something the author didn't choose.</p></div>
+      <div class="col"><p class="num">VOICE</p><h3>Honest, including when it's inconvenient</h3><p>Answers address the real question, never invent policy, and point to the right department when the answer depends on the organization.</p></div>
+      <div class="col"><p class="num">SCOPE</p><h3>Written per screen</h3><p>Each screen has its own set. The first one answers the question many learners have before they start: do I need a technical background?</p></div>
+    </div>
+  </section>
+
+  <section id="access">
+    <div class="sec-head">
+      <p class="eyebrow">Accessibility and honesty</p>
+      <h2>Built so it still works when something is missing</h2>
+      <p class="lede">These are the behaviors in the code, not a conformance claim.</p>
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>Keyboard and focus</dt><dd>A skip link, visible focus rings, and focus that moves to each checkpoint item and to the Next button after feedback.</dd></div>
+      <div class="fact"><dt>Announcements</dt><dd>A labeled progress bar, a polite live region for feedback, and tabs that follow the ARIA tab pattern.</dd></div>
+      <div class="fact"><dt>Motion and print</dt><dd>Reduced-motion preferences are respected, and the course has a print stylesheet.</dd></div>
+      <div class="fact"><dt>Honest imagery</dt><dd>Every illustration is labeled "AI generated" and has alt text describing the scenario it shows.</dd></div>
+      <div class="fact"><dt>Small screens</dt><dd>Layouts adapt at phone widths, so the course doesn't assume a desktop.</dd></div>
+      <div class="fact"><dt>No single point of failure</dt><dd>No LMS, no audio, or no images each degrade to a working, simpler course.</dd></div>
+    </dl>
+  </section>
+
+  <section id="build">
+    <div class="sec-head">
+      <p class="eyebrow">Build</p>
+      <h2>Built in a week, tested like software</h2>
+      <p class="lede">The content lives in data, not in markup, so the course and its companion slide deck can't drift apart.</p>
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>Content</dt><dd>One JSON file drives every screen. A build script generates the static screens and audits for leftover placeholders.</dd></div>
+      <div class="fact"><dt>Runtime</dt><dd>Plain JavaScript with no framework: navigation and scoring, the checkpoint simulator, the SCORM adapter, and the audio and Q&amp;A layer.</dd></div>
+      <div class="fact"><dt>Enhancement layer</dt><dd>Hero images, the work and personal tabs and the narration player are added on top of the generated HTML without changing it.</dd></div>
+      <div class="fact"><dt>One simulator</dt><dd>Each checkpoint declares its own set of actions, so the same renderer handles a triage decision and a paste-or-don't drill.</dd></div>
+      <div class="fact"><dt>Narration</dt><dd>Python and the OpenAI TTS API, with the script and the pre-written answers kept in their own JSON files.</dd></div>
+      <div class="fact"><dt>Testing</dt><dd>A Playwright walkthrough drives the course end to end.</dd></div>
+    </dl>
+    <p class="callout"><strong>Take it for a spin.</strong> <a href="../ai-security-training/">Launch the course &rarr;</a> or read the code on <a href="https://github.com/klosetk/klosetk.github.io/tree/main/ai-security-training" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  </section>
+
+  <footer>
+    <span>Khadijah Ellis · Austin, Texas · Healthcare IT</span>
+    <a href="mailto:khadijah.ellis@protonmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/khadijah-ellis-3a1a03b1/">LinkedIn</a>
+    <a href="https://github.com/klosetk">GitHub</a>
+  </footer>
+
+</main>
+</div>
+
+<script src="../ai-security-training/assets/course-data.js?v=3"></script>
+<script>
+(function () {
+  var D = window.COURSE_DATA;
+  if (!D || !D.checkpoints) return;
+  var chips = document.getElementById('demo-chips'), body = document.getElementById('demo-body');
+  var cps = D.checkpoints.slice(0, 5), cp = 0, idx = 0;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  function drawChips() {
+    chips.innerHTML = '';
+    cps.forEach(function (c, i) {
+      var b = el('button', '', String(i + 1));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', i === cp ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Checkpoint ' + (i + 1) + ': ' + c.title);
+      b.addEventListener('click', function () { cp = i; idx = 0; draw(); });
+      chips.appendChild(b);
+    });
+  }
+
+  function draw() {
+    drawChips();
+    var c = cps[cp], item = c.items[idx];
+    body.innerHTML = '';
+    var t = el('p', 'demo-intro');
+    t.appendChild(el('strong', '', c.title + '. '));
+    t.appendChild(document.createTextNode(c.intro || ''));
+    body.appendChild(t);
+    if (c.framing) body.appendChild(el('p', 'demo-intro', c.framing)).style.marginTop = '8px';
+
+    var card = el('article', 'sim-item');
+    card.appendChild(el('p', 'chan', (c.items.length > 1 ? 'Item ' + (idx + 1) + ' of ' + c.items.length + ' \u00b7 ' : '') + (item.context === 'work' ? 'At work' : 'Personal') + ' \u00b7 ' + item.channel + (item.from ? ' \u00b7 ' + item.from : '')));
+    card.appendChild(el('h3', '', item.subject));
+    card.appendChild(el('p', 'body', item.body));
+    if (item.meta) card.appendChild(el('p', 'meta', item.meta));
+    body.appendChild(card);
+
+    body.appendChild(el('p', 'eyebrow', 'What do you do?')).style.marginTop = '18px';
+    var acts = el('div', 'acts'); acts.setAttribute('role', 'group'); acts.setAttribute('aria-label', 'Choose a response');
+    var fbHost = el('div'); fbHost.setAttribute('role', 'status');
+    c.actions.forEach(function (a) {
+      var b = el('button'); b.type = 'button';
+      b.appendChild(el('b', '', a.label)); b.appendChild(el('small', '', a.sub));
+      b.addEventListener('click', function () {
+        [].forEach.call(acts.children, function (x, i) {
+          x.disabled = true;
+          if (c.actions[i].id === item.correct) x.classList.add('good');
+        });
+        var right = a.id === item.correct;
+        if (!right) b.classList.add('bad');
+        fbHost.innerHTML = '';
+        var fb = el('div', 'fb');
+        fb.appendChild(el('span', 'verdict', right ? 'Best response' : 'Not the best response'));
+        fb.appendChild(document.createTextNode((item.feedback && item.feedback[a.id]) || ''));
+        fbHost.appendChild(fb);
+        var more = idx + 1 < c.items.length;
+        var nb = el('button', 'demo-next', more ? 'Next item' : (cp + 1 < cps.length ? 'Next checkpoint' : 'Start over'));
+        nb.type = 'button';
+        nb.addEventListener('click', function () {
+          if (more) idx++; else { idx = 0; cp = (cp + 1) % cps.length; }
+          draw();
+          var h = body.querySelector('.sim-item h3'); if (h) { h.tabIndex = -1; h.focus(); }
+        });
+        fbHost.appendChild(nb); nb.focus();
+      });
+      acts.appendChild(b);
+    });
+    body.appendChild(acts); body.appendChild(fbHost);
+  }
+  draw();
+})();
+</script>
+<script src="../site.js?v=1"></script>
+</body>
+</html>

@@ -310,6 +310,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../shared.css?v=1">
+<link rel="stylesheet" href="../site.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -321,26 +322,27 @@
       <a class="name" href="../">Khadijah Ellis</a>
       <p class="roles">AI Architect / IT Systems Engineer &amp; Administrator</p>
     </div>
-    <nav aria-label="Sections">
-      <a href="#problem">Problem</a>
-      <a href="#try">Demo</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#bedrock">Bedrock</a>
-      <a href="#lambda">Lambda</a>
-      <a href="#terraform">Terraform</a>
-      <a href="#pipeline">Pipeline</a>
-      <a href="#agent">On-call agent</a>
-      <a href="#case-notes">Case notes</a>
-      <a href="#drift">Drift</a>
-      <a href="#next">Next</a>
+    <nav class="tree" aria-label="Site">
+      <p class="eyebrow">Go to</p>
+      <a class="p" data-c="aqua" href="../">Home</a>
+      <a class="p" data-c="peach" href="../interactive-training/">Interactive Training</a>
+      <a class="p" data-c="mint" href="../encoder-gpt/" aria-current="page">Encoder GPT on AWS</a>
+      <div class="sub" aria-label="On this page">
+        <a href="#problem">Problem</a>
+        <a href="#try">Demo</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#bedrock">Bedrock</a>
+        <a href="#lambda">Lambda</a>
+        <a href="#terraform">Terraform</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#agent">On-call agent</a>
+        <a href="#case-notes">Case notes</a>
+        <a href="#drift">Drift</a>
+        <a href="#next">Next</a>
+      </div>
+      <a class="p" data-c="grey" href="../interior-design-system/">Interior Design System</a>
+      <a class="ext gap" href="https://github.com/klosetk/it-automation-portfolio">Architecture write-ups &#8599;</a>
     </nav>
-    <div class="links">
-      <p class="eyebrow">More projects</p>
-      <a href="../">Portfolio home</a>
-      <a href="../encoder-gpt/" aria-current="page">Encoder GPT on AWS</a>
-      <a href="../interior-design-system/">Interior Design System</a>
-      <a href="https://github.com/klosetk/it-automation-portfolio">Architecture write-ups</a>
-    </div>
     <div class="links">
       <p class="eyebrow">Contact</p>
       <a href="mailto:khadijah.ellis@protonmail.com">khadijah.ellis@protonmail.com</a>
@@ -653,7 +655,6 @@
   }).catch(() => {});
 })();
 </script>
-<script src="../rail.js?v=1"></script>
-<script src="../shared.js?v=1"></script>
+<script src="../site.js?v=1"></script>
 </body>
 </html>
